@@ -196,8 +196,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 --|:-:|:-:
 📄 [Set Up Item Balls on a Map Without Needing New Scripts](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts)|⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span> 
 📙 [Plural giveitem](https://www.pokecommunity.com/showpost.php?p=10177314&postcount=107)|⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span> 
-📙 [DPPt 2-in-1 Bike & alternative](https://www.pokecommunity.com/showpost.php?p=10161144&postcount=74)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span> 
-📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10217718&postcount=172)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span> 
+📙 [DPPt 2-in-1 Bike](https://www.pokecommunity.com/showpost.php?p=10161144&postcount=74) and [Alternative Implementation](https://www.pokecommunity.com/showpost.php?p=10217718&postcount=172)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📄 [Proper Plural "giveitem" Command](https://github.com/pret/pokeemerald/wiki/Plural-Giveitem)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span> 
 📙 [Faster Berry Interactions](https://www.pokecommunity.com/showpost.php?p=10164065&postcount=82)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span> 
 📙 [Surfboard](https://www.pokecommunity.com/showpost.php?p=10201173&postcount=140)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span> 
