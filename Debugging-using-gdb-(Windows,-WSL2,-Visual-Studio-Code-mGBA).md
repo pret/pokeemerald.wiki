@@ -1,6 +1,6 @@
 Sometimes `DebugPrintf` as shown in <https://github.com/pret/pokeemerald/wiki/Debugging-using-printf> just is not enough and we want actual source level debugging.
 
-When developing in the C programming language we usually use `gdb`, the `GNU Debugger`. Luckily `mGBA` a popular emulator can run a gdb server for us.
+When developing in the C programming language we usually use `gdb`, the `GNU Debugger`. Luckily `mGBA`, a popular emulator, can run a gdb server for us.
 
 ## Prerequisites
 
@@ -10,11 +10,11 @@ When developing in the C programming language we usually use `gdb`, the `GNU Deb
  * Windows >= 10
  * WSL 2
 
-While you can probably setup `gdb` on native windows or using any other build environment, WSL 2 is the most recommended and this Tutorial covers WSL 2.
+While you can probably setup `gdb` on native Windows or using any other build environment, WSL 2 is the most recommended, and this tutorial covers WSL 2.
 
 ## Setting up Environment Variables
 
-We need to communicate between Windows <--> WSL 2 over a network interface. WSL changes its IP Address every time you start it (or your computer) - We can get `TODAYS_IP` by retrieving it from windows every time we start a shell. Run the following commands depending on the shell you are using, in case you are unsure, you are probably running bash. You should see your IP address (e.g. `172.30.0.1`) and it can from now on be used as an environment variable.
+We need to communicate between Windows <--> WSL 2 over a network interface. WSL changes its IP Address every time you start it (or your computer) - We can get `TODAYS_IP` by retrieving it from Windows every time we start a shell. Run the following commands depending on the shell you are using. In case you are unsure, you are probably running bash. You should see your IP address (e.g. `172.30.0.1`) and it can now be used as an environment variable.
 ### Bash
 ```sh
 echo "export MGBA_EXECUTABLE=/path/to/your/windows/mGBA.exe" >> ~/.bashrc
@@ -115,4 +115,4 @@ $MGBA_EXECUTABLE $1 -g
 
 ## Using the debugger
 
-Set any breakpoint in your Visual Studio Code editor (e.g. by clicking on a line number so it has a red dot) and press F5 to build, run and attach gdb. The program will halt at your breakpoint and you can investigate the environment.
+Set any breakpoint in your Visual Studio Code editor (e.g. by clicking on a line number so it has a red dot) and press F5 to build, run, and attach gdb. The program will halt at your breakpoint and you can investigate the environment.
