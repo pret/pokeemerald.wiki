@@ -187,6 +187,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Swapping Order of Genders in the Intro](https://www.pokecommunity.com/showpost.php?p=10217558&postcount=171)|⭐⭐|<span title="UI">📋</span> 
 📙 [Preset Playable Character Name](https://www.pokecommunity.com/showpost.php?p=10371002)|⭐⭐|<span title="UI">📋</span> 
 📙 [UI Helper](https://www.pokecommunity.com/showpost.php?p=10441093)|⭐⭐|<span title="UI">📋</span> 
+📙 [Return/Frustation power in summary screen](https://www.pokecommunity.com/showpost.php?p=10575976&postcount=420)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Item
