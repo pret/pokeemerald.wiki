@@ -286,7 +286,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Adding Footprints](https://www.pokecommunity.com/showpost.php?p=10410294)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📄 [Remove Warp Fadescreen with a Flag](https://github.com/pret/pokeemerald/wiki/Remove-Warp-Fadescreen)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📄 [Spawn an invisible Player](https://github.com/pret/pokeemerald/wiki/Spawn-Invisible-Player)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
-📄 [Adding new event object or overworld sprites](https://github.com/pret/pokeemerald/wiki/Adding-new-overworlds)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
+📄 [Adding new event object or overworld sprites](https://github.com/pret/pokeemerald/wiki/Adding-new-event-object-or-overworld-sprites)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Surviving Poison Outside of Battle with 1HP](https://www.pokecommunity.com/showpost.php?p=10068565&postcount=32)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Implement a metatile behavior for Feebas encounters](https://www.pokecommunity.com/showpost.php?p=10343498)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Let a Pokémon Forget Any Move](https://www.pokecommunity.com/showpost.php?p=10182839&postcount=119)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
