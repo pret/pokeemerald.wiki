@@ -13,7 +13,7 @@ In this tutorial, we will add a new Pokémon species to the game.
   * [1. Declare a species constant](#1-declare-a-species-constant)
   * [2. Devise a name](#2-devise-a-name)
   * [3. Define its Pokédex entry](#3-define-its-pokédex-entry)
-  * [4. Define its base stats](#4-define-its-base-stats)
+  * [4. Define its species information](#4-define-its-species-info)
   * [5. Delimit the moveset](#5-delimit-the-moveset)
   * [6. Define its cry](#6-define-its-cry)
   * [7. Define the Evolutions](#7-define-the-evolutions)
@@ -508,10 +508,10 @@ Edit [src/data/pokemon/pokedex_orders.h](../blob/master/src/data/pokemon/pokedex
  };
 ```
 
-## 4. Define its base stats
-Edit [src/data/pokemon/base_stats.h](../blob/master/src/data/pokemon/base_stats.h):
+## 4. Define its species info
+Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_info.h):
 ```diff
- const struct BaseStats gBaseStats[] =
+ const struct SpeciesInfo gSpeciesInfo[] =
  {
      [SPECIES_NONE] = {0},
      ...
@@ -548,7 +548,7 @@ Edit [src/data/pokemon/base_stats.h](../blob/master/src/data/pokemon/base_stats.
 +    },
  };
 ```
-The `.` is the structure reference operator in C to refer to the member object of the structure BaseStats.
+The `.` is the structure reference operator in C to refer to the member object of the structure SpeciesInfo.
 Notice how I also changed the ability to `ABILITY_INSOMNIA`, so our little monster doesn't even need to sleep anymore. You can find the abilities for example here [include/constants/abilities.h](../blob/master/include/constants/abilities.h) and here [src/data/text/abilities.h](../blob/master/src/data/text/abilities.h).
 
 ## 5. Delimit the moveset
