@@ -30,11 +30,19 @@ This table may come in handy once you can actually work with all 3 layers.
 
 ## Editing the Game Code
 
-The changes we need to make to the game's code are fairly simple. We need to modify `src/field_camera.c`.
+The changes we need to make to the game's code are fairly simple. First, we will change the value of `NUM_TILES_PER_METATILE` in `include/fieldmap.h`:
+
+```diff
+-#define NUM_TILES_PER_METATILE 8
++#define NUM_TILES_PER_METATILE 12
+```
+
+If your project is old enough that it doesn't have this constant you will need to compare your project to an up-to-date repo, see where the constant is used, and manually change those instances of 8 in your own project to 12.
+
 
 ### Basic functionality
 
-The first function we tackle is `DrawMetatile` which is responsible for rendering the metatiles to VRAM. We overwrite the function with the following:
+The first function we tackle is `DrawMetatile` in `src/field_camera.c`, which is responsible for rendering the metatiles to VRAM. We overwrite the function with the following:
 
 ```C
 static void DrawMetatile(s32 metatileLayerType, u16 *tiles, u16 offset)
@@ -89,14 +97,6 @@ static void DrawMetatile(s32 metatileLayerType, u16 *tiles, u16 offset)
     ScheduleBgCopyTilemapToVram(3);
 }
 ```
-### Handle the extra Data
-
-With 3 layers per metatile our data also grow, we need the game to handle 12 tile instances per metatile instead of 8 in the vanilla game. To do so we make the following change in `DrawMetatileAt`:
-
-```diff
-- DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * 8, offset);
-+ DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * 12, offset);
-```
 
 ### Fixing Doors
 
@@ -124,18 +124,6 @@ In `BuyMenuDrawMapBg`:
 +                metatileLayerType = 0;
              else
                  metatileLayerType = 1;
- 
-             if (metatile < NUM_METATILES_IN_PRIMARY)
-             {
--                BuyMenuDrawMapMetatile(i, j, (u16*)mapLayout->primaryTileset->metatiles + metatile * 8, metatileLayerType);
-+                BuyMenuDrawMapMetatile(i, j, (u16*)mapLayout->primaryTileset->metatiles + metatile * 12, metatileLayerType);
-             }
-             else
-             {
--                BuyMenuDrawMapMetatile(i, j, (u16*)mapLayout->secondaryTileset->metatiles + ((metatile - NUM_METATILES_IN_PRIMARY) * 8), metatileLayerType);
-+                BuyMenuDrawMapMetatile(i, j, (u16*)mapLayout->secondaryTileset->metatiles + ((metatile - NUM_METATILES_IN_PRIMARY) * 12), metatileLayerType);
-             }
-         }
 ```
 
 This will get the size of the metatiles correct and will also update the `metatileLayerType` which we will use to do some tile reordering later. Next have a look at `BuyMenuDrawMapMetatile`:
@@ -201,31 +189,6 @@ static bool8 IsMetatileLayerEmpty(const u16 *src)
 ```
 
 Note that when using the `pokemart` you have to absolutely make sure that no triple layer tiles are around the UI elements when the mart is open. The mart uses one BG layer for itself, which we need to take into account here.
-
-### Fixing Secret Bases
-
-This one is a bit easier. All those changes go to `src/decoration.c`
-
-In `PlaceDecorationGraphicsDataBuffer`:
-
-```diff
--        data->tiles[sDecorTilemaps[shape].tiles[i]] = GetMetatile(data->decoration->tiles[sDecorTilemaps[shape].y[i]] * 8 + sDecorTilemaps[shape].x[i]);
-+        data->tiles[sDecorTilemaps[shape].tiles[i]] = GetMetatile(data->decoration->tiles[sDecorTilemaps[shape].y[i]] * 12 + sDecorTilemaps[shape].x[i]);
-```
-
-In `PlaceDecorationGraphics`:
-
-```diff
--    CopyPalette(data->palette, ((u16 *)gTilesetPointer_SecretBaseRedCave->metatiles)[(data->decoration->tiles[0] * 8) + 7] >> 12);
-+    CopyPalette(data->palette, ((u16 *)gTilesetPointer_SecretBaseRedCave->metatiles)[(data->decoration->tiles[0] * 12) + 7] >> 12);
-```
-
-In `AddDecorationIconObjectFromObjectEvent`:
-
-```diff
--        CopyPalette(sPlaceDecorationGraphicsDataBuffer.palette, ((u16 *)gTilesetPointer_SecretBaseRedCave->metatiles)[(sPlaceDecorationGraphicsDataBuffer.decoration->tiles[0] * 8) + 7] >> 12);
-+        CopyPalette(sPlaceDecorationGraphicsDataBuffer.palette, ((u16 *)gTilesetPointer_SecretBaseRedCave->metatiles)[(sPlaceDecorationGraphicsDataBuffer.decoration->tiles[0] * 12) + 7] >> 12);
-```
 
 ## Updating existing tilesets
 
