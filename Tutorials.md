@@ -188,7 +188,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Preset Playable Character Name](https://www.pokecommunity.com/showpost.php?p=10371002)|⭐⭐|<span title="UI">📋</span> 
 📙 [UI Helper](https://www.pokecommunity.com/showpost.php?p=10441093)|⭐⭐|<span title="UI">📋</span> 
 📙 [Return/Frustation power in summary screen](https://www.pokecommunity.com/showpost.php?p=10575976&postcount=420)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
-📙 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="UI">⚔</span> 
+📙 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span>
 [⬆️ Back to the top](#list)
 
 ### Item
