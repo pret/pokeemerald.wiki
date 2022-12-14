@@ -103,8 +103,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Restoring the Shred Split Battle Transition](https://www.pokecommunity.com/showpost.php?p=10449556)|⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span>
 📄 [Improve the Loading of Battle Terrain](https://github.com/pret/pokeemerald/wiki/Improve-the-Loading-of-Battle-Terrain)|⭐⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span>
 📄 [Improving the WaitForVBlank function](https://github.com/pret/pokeemerald/wiki/Improving-the-WaitForVBlank-function)|⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Code">💻</span> <span title="RHH">🧬</span>
-📙 [Fixing Battle Factory opponent IV Glitch](https://www.pokecommunity.com/showpost.php?p=10188758)|⭐|<span title="Bugfix">🐛</span> <span title="Battle">⚔</span>
-📙 [Seeding the RNG properly on startup](https://www.pokecommunity.com/showpost.php?p=10211666&postcount=155)|⭐|<span title="Bugfix">🐛</span> <span title="Code">💻</span>
+📙 [Fixing Battle Factory opponent IV Glitch](https://www.pokecommunity.com/showpost.php?p=10188758)|⭐|<span title="Bugfix">🐛</span> <span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📙 [Seeding the RNG properly on startup](https://www.pokecommunity.com/showpost.php?p=10211666&postcount=155)|⭐|<span title="Bugfix">🐛</span> <span title="Code">💻</span> <span title="RHH">🧬</span>
 [⬆️ Back to the top](#list)
 
 ### UI
@@ -284,7 +284,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Custom Border Dimensions](https://github.com/pret/pokeemerald/wiki/Custom-Border-Dimensions)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Fog Blending](https://www.pokecommunity.com/showpost.php?p=10222192&postcount=177)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Sideways Stairs](https://www.pokecommunity.com/showpost.php?p=10183669&postcount=121)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
-📙 [Adding Footprints](https://www.pokecommunity.com/showpost.php?p=10410294)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
+📙 [Adding Footprints](https://www.pokecommunity.com/showpost.php?p=10410294)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> <span title="RHH">🧬</span>
 📄 [Remove Warp Fadescreen with a Flag](https://github.com/pret/pokeemerald/wiki/Remove-Warp-Fadescreen)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📄 [Spawn an invisible Player](https://github.com/pret/pokeemerald/wiki/Spawn-Invisible-Player)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📄 [Adding new event object or overworld sprites](https://github.com/pret/pokeemerald/wiki/Adding-new-event-object-or-overworld-sprites)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
@@ -299,15 +299,15 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10402238)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Randomizing the Player's party's moves](https://www.pokecommunity.com/showpost.php?p=10453539)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📄 [Speedy Pokecenter Healing](https://github.com/pret/pokeemerald/wiki/Speedy-Nurse-Joy)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
-📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
-📙 [Deactivate Wild Encounters With A Flag](https://www.pokecommunity.com/showthread.php?t=418935)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
-📄 [How to add a new ability](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-ability)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
+📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📙 [Deactivate Wild Encounters With A Flag](https://www.pokecommunity.com/showthread.php?t=418935)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📄 [How to add a new ability](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-ability)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Disabling Union Room check when entering Pokémon Centers](https://github.com/pret/pokeemerald/wiki/Disabling-Union-Room-check-when-entering-Pok%C3%A9mon-Centers)|⭐|<span title="Overworld">🌎</span><span title="Code">💻</span> 
-📄 [Add a debug menu](https://github.com/pret/pokeemerald/wiki/Add-a-debug-menu)|⭐|<span title="Overworld">🌎</span><span title="Code">💻</span> 
+📄 [Add a debug menu](https://github.com/pret/pokeemerald/wiki/Add-a-debug-menu)|⭐|<span title="Overworld">🌎</span><span title="Code">💻</span>  <span title="RHH">🧬</span>
 📄 [Enable the Reset RTC Feature](https://github.com/pret/pokeemerald/wiki/Enable-the-Reset-RTC-Feature)|⭐|<span title="Overworld">🌎</span><span title="Code">💻</span> 
 📄 [Triple-layer metatiles](https://github.com/pret/pokeemerald/wiki/Triple-layer-metatiles)|⭐⭐|<span title="Overworld">🌎</span><span title="Code">💻</span> 
 📙 [Rival Nicknaming](https://www.pokecommunity.com/showpost.php?p=10211189&postcount=153)|⭐|<span title="Overworld">🌎</span> 
-📄 [Allow running indoors](https://github.com/pret/pokeemerald/wiki/Allow-running-indoors)|⭐|<span title="Overworld">🌎</span> 
+📄 [Allow running indoors](https://github.com/pret/pokeemerald/wiki/Allow-running-indoors)|⭐|<span title="Overworld">🌎</span> <span title="RHH">🧬</span>
 📄 [Pokecenters disregard eggs](https://github.com/pret/pokeemerald/wiki/Pokecenters-Disregard-Eggs)|⭐|<span title="Overworld">🌎</span> 
 📙 [Auto-Run](https://www.pokecommunity.com/showpost.php?p=10161076&postcount=72)|⭐|<span title="Overworld">🌎</span> 
 📙 [Removing Badge Checks for HMs](https://www.pokecommunity.com/showpost.php?p=10036664)|⭐|<span title="Overworld">🌎</span> 
@@ -331,7 +331,7 @@ Look, feel, or display of the game. Has no bearing aside from visuals.
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
 📄 [Forcing Battle Anims for Major fights](https://github.com/pret/pokeemerald/wiki/Forcing-Battle-Animations-for-Major-Battles)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> 
-📄 [Trainer Class-Based Poké Balls](https://github.com/pret/pokeemerald/wiki/Trainer-Class-Based-Pok%C3%A9-Balls)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> 
+📄 [Trainer Class-Based Poké Balls](https://github.com/pret/pokeemerald/wiki/Trainer-Class-Based-Pok%C3%A9-Balls)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Enable the Opponent Trainers to throw Pokeball instead of dropping it directly to the battlefield.](https://www.pokecommunity.com/showpost.php?p=10546712&postcount=410)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📄 [Adding a New Trainer Class](https://github.com/pret/pokeemerald/wiki/Adding-a-New-Trainer-Class)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📄 [Battle music changes depending on the map the player is in](https://github.com/pret/pokeemerald/wiki/Map-Based-Trainer-Battle-Music)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> 
@@ -357,7 +357,7 @@ Anything involving battles, such as stats, attacks, encounters, etc.
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
 📄 [Change Time-Based Evolution Times](https://github.com/pret/pokeemerald/wiki/Change-Time-Based-Evolution-Times)|⭐⭐⭐|<span title="Battle">⚔</span><span title="Code">💻</span> 
-📄 [Remove badge boosts](https://github.com/pret/pokeemerald/wiki/Remove-badge-boosts)|⭐|<span title="Battle">⚔</span> 
+📄 [Remove badge boosts](https://github.com/pret/pokeemerald/wiki/Remove-badge-boosts)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Set a Trainer's Pokémon's abilities](https://www.pokecommunity.com/showpost.php?p=10127338)|⭐|<span title="Battle">⚔</span> 
 📙 [Make eggs hatch at level 1 instead of 5](https://www.pokecommunity.com/showpost.php?p=10154622)|⭐|<span title="Battle">⚔</span> 
 📙 [Always inherit nature when holding an Everstone](https://www.pokecommunity.com/showpost.php?p=10160374)|⭐|<span title="Battle">⚔</span> 
@@ -376,17 +376,17 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10101967)|⭐|<span title="Battle">⚔</span> 
 📙 [Improving Switching AI](https://www.pokecommunity.com/showpost.php?p=10263816)|⭐|<span title="Battle">⚔</span> 
 📙 [Register pokémon you battle at the Battle Frontier in the Pokédex](https://www.pokecommunity.com/showpost.php?p=10271410)|⭐|<span title="Battle">⚔</span> 
-📙 [Create Pokémon with Three Perfect IVs](https://www.pokecommunity.com/showpost.php?p=10410959)|⭐|<span title="Battle">⚔</span> 
+📙 [Create Pokémon with Three Perfect IVs](https://www.pokecommunity.com/showpost.php?p=10410959)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Inherit moves from both parents](https://www.pokecommunity.com/showpost.php?p=10416415)|⭐|<span title="Battle">⚔</span> 
 📙 [pokeemerald: Perfect IVs while breeding](https://www.pokecommunity.com/showpost.php?p=10449489)|⭐|<span title="Battle">⚔</span> 
 📙 [REMOVING LEVEL FROM COMBAT STATISTICS EMERALD](https://www.pokecommunity.com/showpost.php?p=10521173)|⭐|<span title="Battle">⚔</span> 
-📄 [Create Shiny Pokemon with a Flag](https://github.com/pret/pokeemerald/wiki/Shiny-Creation-With-a-Flag)|⭐|<span title="Battle">⚔</span> 
+📄 [Create Shiny Pokemon with a Flag](https://github.com/pret/pokeemerald/wiki/Shiny-Creation-With-a-Flag)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Change Starter Pokémon](https://github.com/pret/pokeemerald/wiki/Change-Starter-Pok%C3%A9mon)|⭐|<span title="Battle">⚔</span> 
 📙 [Adding EVs to Trainers](https://www.pokecommunity.com/showpost.php?p=10135792&postcount=57)|⭐⭐|<span title="Battle">⚔</span> 
 📙 [Improved Editing Trainer Parties](https://www.pokecommunity.com/showpost.php?p=10260418&postcount=200)|⭐⭐|<span title="Battle">⚔</span> 
 📙 [Improving Switching AI #2](https://www.pokecommunity.com/showpost.php?p=10264391)|⭐⭐|<span title="Battle">⚔</span> 
 📄 [How to Create a New Regular Trainer Battle](https://github.com/pret/pokeemerald/wiki/How-to-create-a-new-regular-trainer-battle)|⭐⭐|<span title="Battle">⚔</span> 
-📄 [How to add a new Pokémon species](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pok%C3%A9mon-species)|⭐⭐|<span title="Battle">⚔</span> 
+📄 [How to add a new Pokémon species](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pok%C3%A9mon-species)|⭐⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Smogon Stats](https://www.pokecommunity.com/showpost.php?p=10511734)|⭐⭐⭐|<span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
@@ -403,6 +403,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Enable trade with FRLG without beating the game](https://github.com/pret/pokeemerald/wiki/Enable-trade-with-FRLG-without-beating-the-game)|⭐|<span title="Code">💻</span> 
 📄 [Extra save space with two lines of code](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-two-lines-of-code)|⭐|<span title="Code">💻</span> 
 📄 [Uniquely Shuffle Arrays](https://github.com/pret/pokeemerald/wiki/Uniquely-Shuffle-Array)|⭐⭐|<span title="Code">💻</span> 
-📄 [Debugging using printf](https://github.com/pret/pokeemerald/wiki/Debugging-using-printf)|⭐|<span title="Code">💻</span> 
+📄 [Debugging using printf](https://github.com/pret/pokeemerald/wiki/Debugging-using-printf)|⭐|<span title="Code">💻</span> <span title="RHH">🧬</span>
 📄 [Debugging using gdb (Windows, WSL2, Visual Studio Code, mGBA)](https://github.com/pret/pokeemerald/wiki/Debugging-using-gdb-(Windows,-WSL2,-Visual-Studio-Code-mGBA))|⭐⭐⭐|<span title="Code">💻</span>
 [⬆️ Back to the top](#list)
