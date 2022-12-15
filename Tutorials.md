@@ -154,10 +154,10 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Make text autoscroll](https://www.pokecommunity.com/showpost.php?p=10266389)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
 📄 [Adding New Menu/Text Border Themes](https://github.com/pret/pokeemerald/wiki/New-Custom-Menu-Border-Themes-(Basic))|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
 📙 [Add a New Wallpaper to the Pokemon Storage Box](https://www.pokecommunity.com/showpost.php?p=10528227)|⭐⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
-📄 [Add Physical Special Split](https://github.com/pret/pokeemerald/wiki/add-physical-special-split)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
+📄 [Add Physical Special Split](https://github.com/pret/pokeemerald/wiki/add-physical-special-split)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Physical Special Split Icons In Battle](https://www.pokecommunity.com/showpost.php?p=10527471)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
-📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
+📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Learn moves upon evolution](https://github.com/pret/pokeemerald/wiki/Learn-moves-upon-evolution)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Remove Low Health Beeps](https://www.pokecommunity.com/showpost.php?p=10246778&postcount=194)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Show IVs/EVs in Summary Screen](https://www.pokecommunity.com/showpost.php?p=10161688&postcount=77)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
@@ -220,8 +220,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Only Buy TMs & HMs Once](https://www.pokecommunity.com/showpost.php?p=10182590&postcount=117)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
 📙 [Modifying TM & HM Moves](https://www.pokecommunity.com/showpost.php?p=10140674&postcount=60)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
 📙 [Item field effect functions to increase/decrease Individual Values](https://www.pokecommunity.com/showpost.php?p=10469674)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
-📄 [Disable Bag use In Battle](https://github.com/pret/pokeemerald/wiki/Disable-Bag-Use-In-Battle)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
-📄 [Disable Catching Pokemon](https://github.com/pret/pokeemerald/wiki/Disable-Catching-Pokemon)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
+📄 [Disable Bag use In Battle](https://github.com/pret/pokeemerald/wiki/Disable-Bag-Use-In-Battle)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📄 [Disable Catching Pokemon](https://github.com/pret/pokeemerald/wiki/Disable-Catching-Pokemon)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [More Trainer Items](https://www.pokecommunity.com/showpost.php?p=10131863&postcount=54)|⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
 📄 [Shuckle makes Berry Juice](https://github.com/pret/pokeemerald/wiki/Shuckle-makes-Berry-Juice)|⭐|<span title="Items">🎒</span> 
 📙 [Increase bag item capacity](https://www.pokecommunity.com/showpost.php?p=10523495)|⭐|<span title="Items">🎒</span> 
@@ -367,7 +367,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Power item and Destiny Knot breeding](https://www.pokecommunity.com/showpost.php?p=10488226)|⭐|<span title="Battle">⚔</span> 
 📙 [Inherit Nature when Holding an Everstone](https://www.pokecommunity.com/showpost.php?p=10159052&postcount=68)|⭐|<span title="Battle">⚔</span> 
 📙 [Gen 6-style Exp. Share](https://www.pokecommunity.com/showpost.php?p=10060538&postcount=26)|⭐|<span title="Battle">⚔</span> 
-📙 [Obtain exp. points per catch [EM/FR]](https://www.pokecommunity.com/showpost.php?p=10209772)|⭐|<span title="Battle">⚔</span> 
+📙 [Obtain exp. points per catch [EM/FR]](https://www.pokecommunity.com/showpost.php?p=10209772)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Gen. 8 Synchronize](https://www.pokecommunity.com/showpost.php?p=10097171)|⭐|<span title="Battle">⚔</span> 
 📙 [Forced Battle Style](https://www.pokecommunity.com/showpost.php?p=9997226&postcount=17)|⭐|<span title="Battle">⚔</span> 
 📙 [Managing Trainer Rematches](https://www.pokecommunity.com/showpost.php?p=10210036&postcount=151)|⭐|<span title="Battle">⚔</span> 
