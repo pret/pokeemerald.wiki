@@ -170,7 +170,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Mid-battle Evolutions](https://www.pokecommunity.com/showpost.php?p=10464666)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Move Relearner as an option in the Pokémon Party Screen](https://www.pokecommunity.com/showpost.php?p=10470602)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Show Type Effectiveness In Battle](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
-📙 [Show Type Effectiveness In Battle Using Pre Existing Function and Toggle in Option Menu](https://github.com/pret/pokeemerald/wiki/Show-Type-Effectiveness-In-Battle-Using-Pre-Existing--Function-and-Disable-in-Option-Menu)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
+📄 [Show Type Effectiveness In Battle Using Pre Existing Function and Toggle in Option Menu](https://github.com/pret/pokeemerald/wiki/Show-Type-Effectiveness-In-Battle-Using-Pre-Existing--Function-and-Disable-in-Option-Menu)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Change the limbo slots' hardcoded Unown cry](https://www.pokecommunity.com/showpost.php?p=10016137)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Change the Clock Time](https://www.pokecommunity.com/showpost.php?p=10481737)|⭐|<span title="UI">📋</span><span title="Code">💻</span> 
 📙 [Recover the R-button's Letter changing function of the naming screen.](https://www.pokecommunity.com/showpost.php?p=10541258&postcount=408)|⭐|<span title="UI">📋</span> 
@@ -189,8 +189,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Preset Playable Character Name](https://www.pokecommunity.com/showpost.php?p=10371002)|⭐⭐|<span title="UI">📋</span> 
 📙 [UI Helper](https://www.pokecommunity.com/showpost.php?p=10441093)|⭐⭐|<span title="UI">📋</span> 
 📙 [Return/Frustation power in summary screen](https://www.pokecommunity.com/showpost.php?p=10575976&postcount=420)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
-📙 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span>
-📙 [Make L Button Be Turbo A When L=A Option Is Set](https://github.com/pret/pokeemerald/wiki/Make-L-Button-Be-Turbo-A-When-L=A-Option-Is-Set)|⭐|<span title="UI">📋</span>
+📄 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span>
+📄 [Make L Button Be Turbo A When L=A Option Is Set](https://github.com/pret/pokeemerald/wiki/Make-L-Button-Be-Turbo-A-When-L=A-Option-Is-Set)|⭐|<span title="UI">📋</span>
 [⬆️ Back to the top](#list)
 
 ### Item
