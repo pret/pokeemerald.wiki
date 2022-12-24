@@ -19,7 +19,7 @@ Before continuing, make sure your setup will work. The easiest setup to get runn
 If you'd like to look at the directory in explorer, then go to it in the WSL, and type `explorer.exe .`  
 After having the repo in Linux, open VSCode by running `code .` VSCode should open. In the extensions tab, install `C/C++`. I also have `WSL` and `C/C++ Extension Pack` installed.
 
-Next, got to VSCode's terminal (Ctrl+`), and run `make DINFO=1 modern -j$(nproc)`. If it makes the game, then you're good to continue.
+Next, got to VSCode's terminal (`` Ctrl + ` ``), and run `make DINFO=1 modern -j$(nproc)`. If it makes the game, then you're good to continue.
 
 
 ## Setting up Environment Variables
@@ -48,7 +48,8 @@ By default Windows blocks incoming traffic from WSL. Start up an elevated PowerS
 ```powershell
 New-NetFirewallRule -DisplayName "WSL" -Direction Inbound -InterfaceAlias "vEthernet (WSL)"  -Action Allow
 ```
-NOTE: This adds a rule to your Windows Firewall. Be aware that messing with your firewall is a potential security risk and make sure you know what you are doing.
+NOTE: This adds a rule to your Windows Firewall. Be aware that messing with your firewall is a potential security risk and make sure you know what you are doing.  
+NOTE2: This step needs to be done every time you restart your PC. Otherwise everything compiles and mGBA opens, but nothing plays.
 
 ## Setting up Visual Studio Code
 
