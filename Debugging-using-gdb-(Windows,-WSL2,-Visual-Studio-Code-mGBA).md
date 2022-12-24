@@ -12,6 +12,16 @@ When developing in the C programming language we usually use `gdb`, the `GNU Deb
 
 While you can probably setup `gdb` on native Windows or using any other build environment, WSL 2 is the most recommended, and this tutorial covers WSL 2.
 
+## Check that your Build Setup is Good.
+Before continuing, make sure your setup will work. The easiest setup to get running to to have your code's repo live in Linux's directory rather than in Windows; so in `~/pokeemerald`, rather than `/mnt/c/User/<User>/Documents/pokeemerald`. `~` is `/home/<username>`.  
+**Do not copy the Windows path to the Linux path.** `cp -r /mnt/c/User/<User>/Documents/pokeemerald ~/pokeemerald` will cause lots permissions issues. Instead, clone the GIT repo directly to `~`.
+
+If you'd like to look at the directory in explorer, then go to it in the WSL, and type `explorer.exe .`  
+After having the repo in Linux, open VSCode by running `code .` VSCode should open. In the extensions tab, install `C/C++`. I also have `WSL` and `C/C++ Extension Pack` installed.
+
+Next, got to VSCode's terminal (Ctrl+`), and run `make DINFO=1 modern -j$(nproc)`. If it makes the game, then you're good to continue.
+
+
 ## Setting up Environment Variables
 
 We need to communicate between Windows <--> WSL 2 over a network interface. WSL changes its IP Address every time you start it (or your computer) - We can get `TODAYS_IP` by retrieving it from Windows every time we start a shell. Run the following commands depending on the shell you are using. In case you are unsure, you are probably running bash. You should see your IP address (e.g. `172.30.0.1`) and it can now be used as an environment variable.
