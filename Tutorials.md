@@ -292,6 +292,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding new event object or overworld sprites](https://github.com/pret/pokeemerald/wiki/Adding-new-event-object-or-overworld-sprites)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Surviving Poison Outside of Battle with 1HP](https://www.pokecommunity.com/showpost.php?p=10068565&postcount=32)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Implement a metatile behavior for Feebas encounters](https://www.pokecommunity.com/showpost.php?p=10343498)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
+📄 [Allow Feebas Fishing Anywhere in Route 119](https://github.com/pret/pokeemerald/wiki/Allow-Feebas-to-be-caught-on-any-Valid-Fishing-Spot-in-Route-119-rather-than-only-Three)|⭐|<span title="Overworld">🌎</span> 
 📙 [Let a Pokémon Forget Any Move](https://www.pokecommunity.com/showpost.php?p=10182839&postcount=119)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Scripted Evolution](https://www.pokecommunity.com/showpost.php?p=10552961&postcount=414)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Pokémon with Poison Heal Unaffected by Poison in the Overworld](https://www.pokecommunity.com/showpost.php?p=10349195&postcount=256)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
@@ -325,7 +326,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Allow player to change direction while moving](https://www.pokecommunity.com/showpost.php?p=10402610)|⭐|<span title="Overworld">🌎</span> 
 📄 [Run Custom Scripts on Trainer Sight](https://github.com/pret/pokeemerald/wiki/Trainer-Scripts)|⭐|<span title="Overworld">🌎</span> 
 📄 [Omnidirectional Jump Behavior](https://github.com/pret/pokeemerald/wiki/Omnidirectional-Jump)|⭐⭐|<span title="Overworld">🌎</span> 
-📄 [Allow Feebas Fishing Anywhere in Route 119](https://github.com/pret/pokeemerald/wiki/Allow-Feebas-to-be-caught-on-any-Valid-Fishing-Spot-in-Route-119-rather-than-only-Three)|⭐|<span title="Overworld">🌎</span> 
+📄 [Make Daycare Faster at Leveling Pokémon](https://github.com/pret/pokeemerald/wiki/Make-Daycare-Faster-at-Leveling-Pok%C3%A9mon)|⭐|<span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
