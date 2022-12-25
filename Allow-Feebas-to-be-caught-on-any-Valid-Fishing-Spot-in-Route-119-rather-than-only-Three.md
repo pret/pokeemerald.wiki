@@ -1,5 +1,6 @@
 In Wild_encounter.c, add the below lines `CheckFeebas` function.
-You can remove `feebasCatchAllTiles` and set set the function to always be true. I just wanted to show how a variable or flag can be there to turn this feature off.
+You can remove `feebasCatchAllTiles` and set set the function to always be true. I just wanted to show how a variable or flag can be there to turn this feature off.  
+Also, the odds of catching Feebas on any tile is 50, which is the original. THat's high now that it's allowed on any tile. lowering the 49 in `Random() % 100 > 49` will fix that if you care.
 
 ```diff
 static bool8 CheckFeebas(void)
