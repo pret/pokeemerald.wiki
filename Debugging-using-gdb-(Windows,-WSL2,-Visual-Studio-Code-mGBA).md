@@ -77,7 +77,7 @@ Open up your project in Visual Studio Code and create `.vscode/launch.json`:
             "linux": {
                 "MIMode": "gdb",
                 "miDebuggerPath": "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gdb",
-                "debugServerPath": "${workspaceFolder}/mgba-gdb-wrapper.sh"
+                "debugServerPath": "${workspaceFolder}/.vscode/mgba-gdb-wrapper.sh"
             }
         }
     ]
@@ -113,7 +113,7 @@ Additionally create `.vscode/tasks.json`:
 
 ## Creating a launch wrapper
 
-Create `mgba-gdb-wrapper.sh` in the root of your project:
+Create `mgba-gdb-wrapper.sh` in the `.vscode` folder of your project (so `.gitignore` will naturally ignore it):
 ```sh
 #!/bin/bash
 
