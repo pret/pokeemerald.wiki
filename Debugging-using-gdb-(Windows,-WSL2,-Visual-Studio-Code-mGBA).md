@@ -124,7 +124,7 @@ Create `mgba-gdb-wrapper.sh` in the root of your project:
 
 $MGBA_EXECUTABLE $1 -g
 ```
-Make it executable with `sudo chmod +x mgba-gdb-wrapper.sh`.
+Make it executable with `sudo chmod +x mgba-gdb-wrapper.sh`
 
 ## Using the debugger
 
