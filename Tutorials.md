@@ -93,7 +93,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make space for EWRAM Data for Summary screen](https://github.com/pret/pokeemerald/wiki/Make-space-for-EWRAM-Data-for-Summary-screen)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span> 💻 
 📄 [Not showing dex entries until getting the Pokédex](https://github.com/pret/pokeemerald/wiki/Not-showing-dex-entries-until-getting-the-Pok%C3%A9dex)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span> 
 📙 [Wrong Save Type Error Screen](https://www.pokecommunity.com/showpost.php?p=10449518)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span>
-📄 [Implement Missing Text Function RESET_SIZE](https://github.com/pret/pokeemerald/wiki/Implement-Missing-Text-Function-RESET_SIZE)|⭐|<span title="Bugfix">🐛</span> <span title="Script">📝</span> <span title="Overworld">🌎</span>
+📄 [Implement Missing Text Function RESET_FONT](https://github.com/pret/pokeemerald/wiki/Implement-Missing-Text-Function-RESET_FONT)|⭐|<span title="Bugfix">🐛</span> <span title="Script">📝</span> <span title="Overworld">🌎</span>
 📄 [Surf Dismount Ground Effects](https://github.com/pret/pokeemerald/wiki/Surfing-Dismount-Ground-Effects)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 📄 [Fix Snow Weather](https://github.com/pret/pokeemerald/wiki/Fix-Snow-Weather)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 📄 [Keep the Camera from Making Waves](https://github.com/pret/pokeemerald/wiki/Keep-the-Camera-from-Making-Waves)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
