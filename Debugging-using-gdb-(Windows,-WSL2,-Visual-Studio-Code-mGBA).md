@@ -49,7 +49,8 @@ By default Windows blocks incoming traffic from WSL. Start up an elevated PowerS
 New-NetFirewallRule -DisplayName "WSL" -Direction Inbound -InterfaceAlias "vEthernet (WSL)"  -Action Allow
 ```
 NOTE: This adds a rule to your Windows Firewall. Be aware that messing with your firewall is a potential security risk and make sure you know what you are doing.  
-NOTE2: This step needs to be done every time you restart your PC. Otherwise everything compiles and mGBA opens, but nothing plays.
+NOTE2: This step needs to be done every time you restart your PC. Otherwise everything compiles and mGBA opens, but nothing plays.  
+NOTE3: If you're trying to set up the debugger and getting "connection timed out", the mGBA rule in the Windows firewall settings needs to be enabled for domain networks as well.
 
 ## Setting up Visual Studio Code
 
@@ -62,21 +63,21 @@ Open up your project in Visual Studio Code and create `.vscode/launch.json`:
             "name": "Attach to mGBA",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceRoot}/pokeemerald_modern.elf",
+            "program": "${workspaceFolder}/pokeemerald_modern.elf",
             "args":[
                 "target remote ${env:TODAYS_IP}:2345"
             ],
             "stopAtEntry": true,
-            "cwd": "${workspaceRoot}",
+            "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
             "miDebuggerServerAddress": "${env:TODAYS_IP}:2345",
-            "debugServerArgs": "${workspaceRoot}/pokeemerald_modern.elf",
+            "debugServerArgs": "${workspaceFolder}/pokeemerald_modern.elf",
             "serverStarted": "started-mgba-server",
             "linux": {
                 "MIMode": "gdb",
                 "miDebuggerPath": "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gdb",
-                "debugServerPath": "${workspaceRoot}/mgba-gdb-wrapper.sh"
+                "debugServerPath": "${workspaceFolder}/mgba-gdb-wrapper.sh"
             }
         }
     ]
@@ -123,6 +124,7 @@ Create `mgba-gdb-wrapper.sh` in the root of your project:
 
 $MGBA_EXECUTABLE $1 -g
 ```
+Make it executable with `sudo chmod +x mgba-gdb-wrapper.sh`.
 
 ## Using the debugger
 
