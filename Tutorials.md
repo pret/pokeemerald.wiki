@@ -325,6 +325,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Allow player to change direction while moving](https://www.pokecommunity.com/showpost.php?p=10402610)|⭐|<span title="Overworld">🌎</span> 
 📄 [Run Custom Scripts on Trainer Sight](https://github.com/pret/pokeemerald/wiki/Trainer-Scripts)|⭐|<span title="Overworld">🌎</span> 
 📄 [Omnidirectional Jump Behavior](https://github.com/pret/pokeemerald/wiki/Omnidirectional-Jump)|⭐⭐|<span title="Overworld">🌎</span> 
+📄 [Allow Feebas Fishing Anywhere in Route 119](https://github.com/pret/pokeemerald/wiki/Allow-Feebas-to-be-caught-on-any-Valid-Fishing-Spot-in-Route-119-rather-than-only-Three)|⭐|<span title="Overworld">🌎</span> 
 [⬆️ Back to the top](#list)
 
 ### Graphics
