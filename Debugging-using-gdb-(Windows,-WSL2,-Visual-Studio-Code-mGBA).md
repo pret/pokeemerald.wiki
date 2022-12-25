@@ -124,7 +124,7 @@ Create `mgba-gdb-wrapper.sh` in the `.vscode` folder of your project (so `.gitig
 
 $MGBA_EXECUTABLE $1 -g
 ```
-Make it executable with `sudo chmod +x mgba-gdb-wrapper.sh`
+Make it executable with `chmod +x ./.vscode/mgba-gdb-wrapper.sh`
 
 ## Using the debugger
 
