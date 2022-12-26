@@ -395,7 +395,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [How to Create a New Regular Trainer Battle](https://github.com/pret/pokeemerald/wiki/How-to-create-a-new-regular-trainer-battle)|⭐⭐|<span title="Battle">⚔</span> 
 📄 [How to add a new Pokémon species](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pok%C3%A9mon-species)|⭐⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Smogon Stats](https://www.pokecommunity.com/showpost.php?p=10511734)|⭐⭐⭐|<span title="Battle">⚔</span> 
-📄 [Norman's Slaking Have Intimidate](https://github.com/pret/pokeemerald/wiki/Make-Norman's-Slaking-Have-Ability-Intimidate)|⭐⭐⭐|<span title="Battle">⚔</span> 
+📄 [Norman's Slaking Have Intimidate](https://github.com/pret/pokeemerald/wiki/Make-Norman's-Slaking-Have-Ability-Intimidate)|⭐|<span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Code
