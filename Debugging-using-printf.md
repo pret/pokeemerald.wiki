@@ -51,3 +51,16 @@ On newer versions of mgba you may want to disable some of the verbose logging to
 ## 5. Configuration
 
 Apart from enabling debugging you can also change the `LOG_HANDLER` and the `PRETTY_PRINT_HANDLER`. See the comments in `include/config.h`. Note that when using LIBC as your `PRETTY_PRINT_HANDLER` it was discovered that the devkitPro libc does not link well against it and it does not support the `%S` format extension.
+
+## Screenshots from Someone Who Followed This Tutorial.
+
+After following this tutorial, the biggest challenge found was setting up mGBA's logger correctly (either it's unintuitive or I'm dumb). Below are screenshots of how it's set up on my machine.  
+My mGBA version is 0.10.0.  I set it up so it'll log in with the error flags.
+
+Example of `DebugPrintf` being used in a file.
+![print statement](https://i.imgur.com/qO997Sm.png)
+
+Output of the logger and its setup:  
+![setting1](https://i.imgur.com/19FGzNN.png)
+![setting2](https://i.imgur.com/OWcrb5q.png)
+![setting3](https://i.imgur.com/LJYjR7w.png)
