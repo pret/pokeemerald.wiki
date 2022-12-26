@@ -1,4 +1,6 @@
-DThe Daycare levels your Pokemon up based off your step count. Adding the below code will multiply your step count for the daycare by `stepMult`. Thiat step multiplier won't affect other uses for the step count in the game.
+By devolov
+
+The Daycare levels your Pokemon up based off your step count. Adding the below code will multiply your step count for the daycare by `stepMult`. Thiat step multiplier won't affect other uses for the step count in the game.
 
 In `daycare.c`:
 
