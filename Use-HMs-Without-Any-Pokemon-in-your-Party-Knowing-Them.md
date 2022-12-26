@@ -5,7 +5,7 @@ If a Pokemon in your party knows the move, then the game will behave as normal.
 If not, then the game will check if the player has that HM in their item pocket. If so, it'll pretend the first Pokemon in your party does and continue.    
 
 **Warning:** Not tested on all HMs.
-I tested cut, rock smash, and surf. the rest follow the similar logic. If you find a bug, please update the Wiki and message me in Discord.
+I tested cut, rock smash, and surf. the rest follow the similar logic. If you find a bug, please update the Wiki and message me in Discord (devolov#4853).
 
 
 ![pokeemerald_modern-4](https://user-images.githubusercontent.com/36523934/209584693-6b9bc673-2d8d-47c2-8301-a47c6c45927e.png)
