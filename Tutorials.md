@@ -232,6 +232,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Changing the Beginning Amount of Money](https://www.pokecommunity.com/showpost.php?p=9967852&postcount=4)|⭐|<span title="Items">🎒</span> 
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span> 
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span> 
+📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒</span> 
 [⬆️ Back to the top](#list)
 
 ### Scripting
