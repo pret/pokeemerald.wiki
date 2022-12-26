@@ -1,3 +1,5 @@
+By devolov
+
 This addition makes it so that holding the L button is the same as turbo A, so getting through long blocks of text is now a breeze.
 
 In `src/main.c` find `static void ReadKeys(void)`, and go to `if (JOY_HELD(L_BUTTON))` (line 284 for me).
