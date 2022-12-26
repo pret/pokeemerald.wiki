@@ -1,3 +1,5 @@
+by devolov
+
 # Show Type Effectiveness in Battle
 ![Battle Effectiveness Showing](https://i.imgur.com/lGKT9kj.png)
 **Note:** This tutorial should accomplish what PokemonCrazy did a fantastic job implementing [here](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83).  
