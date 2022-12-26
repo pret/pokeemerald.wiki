@@ -1,3 +1,5 @@
+by devolov
+
 The current cleanse tag brings the encounter rate down by 1/3 and must be held by the first Pokemon in the party.
 Changing `ApplyCleanseTagEncounterRateMod` in `wild_encoutner.c` will make it block all wild battles if any Pokemon in the party is holding:
 
