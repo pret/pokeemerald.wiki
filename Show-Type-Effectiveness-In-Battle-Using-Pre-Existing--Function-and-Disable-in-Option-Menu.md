@@ -1,3 +1,5 @@
+# Show Type Effectiveness in Battle
+![Battle Effectiveness Showing](https://i.imgur.com/lGKT9kj.png)
 **Note:** This tutorial should accomplish what PokemonCrazy did a fantastic job implementing [here](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83).  
 But their implementation was created on top of the Battle Engine Upgrade from DizzyEgg, so I had the following issues:  
 1. There are several #DEFINEs and functions that were used that isn't in the base code.   
@@ -205,6 +207,10 @@ It's likely that #2's issue was a problem on my end, or due to a difference in t
 ```
 
 ****
+
+# Adding Show Effectiveness Toggle in Option Menu
+![Toggle in Options Menu](https://i.imgur.com/5isixIQ.png)
+
 If you'd like, this option can also be made as a toggle in th eoptions menu with the following:
 1. In `include/constants/flags.h`, add a flag for toggling this function. This will be used for toggling the color changing. I chose `flags.h` because there's plenty of unused flags and they're held in the save file. If you know what you're doing and prefer to use `gSaveBlock2Ptr` to keep this choice with the rest of the ones in the options menu, then go for it.
 
