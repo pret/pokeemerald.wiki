@@ -411,6 +411,10 @@ index 03aebb0ce..3a27720f7 100644
 +        FlagClear(FLAG_SYS_PC_FROM_POKENAV);
 +        return;
 +    }
+    switch (playerDirection)
+    {
+    case DIR_NORTH:
+        dx = 0;
 ```
 
 
