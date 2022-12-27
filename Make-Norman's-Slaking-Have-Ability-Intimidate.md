@@ -62,8 +62,8 @@ This is a fun addition to give Norman's Slaking legendary status and with [my Th
 ![Norman's Slaking Caught](https://i.imgur.com/ymRYive.png)
 
 ## Bonus: Allow Only Slakings whos ability is not Truant to learn a certain move at a certain level.
-This is a dumb addition, but I had fun with it since Slaking may be caught with a Thief Ball in my game.
-In `pokemon.c`, change `MonTryLearningNewMove` to the below, where it'll learn Fissure at level 100.
+This is a dumb addition, but I had fun with it since Slaking may be caught with a Thief Ball in my game.  
+In `pokemon.c`, change `MonTryLearningNewMove` to the below, where it'll learn Fissure at level 100.  
 Note: More code would be needed if you'd like it to be able to relearn the move at the move relearner.
 
 ```diff
