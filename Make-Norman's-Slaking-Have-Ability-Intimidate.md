@@ -60,3 +60,54 @@ index 7f73cb01e..f3cbce599 100644
 
 This is a fun addition to give Norman's Slaking legendary status and with [my Thief Ball hack](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball), makes it an interesting legendary encounter.
 ![Norman's Slaking Caught](https://i.imgur.com/ymRYive.png)
+
+## Bonus: Allow Only Slakings whos ability is not Truant to learn a certain move at a certain level.
+This is a dumb addition, but I had fun with it since Slaking may be caught with a Thief Ball in my game.
+In `pokemon.c`, change `MonTryLearningNewMove` to the below, where it'll learn Fissure at level 100.
+Note: More code would be needed if you'd like it to be able to relearn the move at the move relearner.
+
+```diff
+u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firstMove)
+ {
+     u32 retVal = MOVE_NONE;
+     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+     u8 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
++    u32 ability = GetBoxMonData(&mon->box, MON_DATA_ABILITY_NUM, NULL);
++    bool8 slakingLearningDeathMove = (species == SPECIES_SLAKING && ability == 1 && level == 100);
+ 
+     // since you can learn more than one move per level
+     // the game needs to know whether you decided to
+     // learn it or keep the old set to avoid asking
+     // you to learn the same move over and over again
+     if (firstMove)
+     {
+         sLearningMoveTableID = 0;
+ 
+-        while ((gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_LV) != (level << 9))
++        while ((gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_LV) != (level << 9) && !slakingLearningDeathMove)
+         {
+             sLearningMoveTableID++;
+             if (gLevelUpLearnsets[species][sLearningMoveTableID] == LEVEL_UP_END)
+                 return MOVE_NONE;
+         }
+     }
+ 
+-    if ((gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_LV) == (level << 9))
++    if (slakingLearningDeathMove){
++        gMoveToLearn = MOVE_FISSURE;
++        sLearningMoveTableID++;
++        retVal = GiveMoveToMon(mon, gMoveToLearn);
++        if (retVal == MON_ALREADY_KNOWS_MOVE)
++            return MOVE_NONE;
++    }
++
++    else if ((gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_LV) == (level << 9))
+     {
+         gMoveToLearn = (gLevelUpLearnsets[species][sLearningMoveTableID] & LEVEL_UP_MOVE_ID);
+         sLearningMoveTableID++;
+         retVal = GiveMoveToMon(mon, gMoveToLearn);
+     }
+ 
+     return retVal;
+ }
+``` 
