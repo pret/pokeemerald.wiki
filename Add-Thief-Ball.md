@@ -627,34 +627,12 @@ index 622d7613e..eeb7b1e7b 100644
 ```diff
 ------------------------- src/battle_script_commands.c -------------------------
 index b22577455..b8605454e 100644
-@@ -326,8 +326,9 @@ static void Cmd_subattackerhpbydmg(void);
- static void Cmd_removeattackerstatus1(void);
- static void Cmd_finishaction(void);
- static void Cmd_finishturn(void);
- static void Cmd_trainerslideout(void);
-+static bool32 OppMonsFainted(void);
- 
- void (* const gBattleScriptingCommandsTable[])(void) =
- {
-     Cmd_attackcanceler,                          //0x0
-@@ -577,9 +578,9 @@ void (* const gBattleScriptingCommandsTable[])(void) =
-     Cmd_subattackerhpbydmg,                      //0xF4
-     Cmd_removeattackerstatus1,                   //0xF5
-     Cmd_finishaction,                            //0xF6
-     Cmd_finishturn,                              //0xF7
--    Cmd_trainerslideout                          //0xF8
-+    Cmd_trainerslideout,                         //0xF8
- };
- 
- struct StatFractions
- {
 @@ -3234,13 +3235,17 @@ static void Cmd_getexp(void)
      u16 *exp = &gBattleStruct->expValue;
  
      gBattlerFainted = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
      sentIn = gSentPokesToOpponent[(gBattlerFainted & 2) >> 1];
--
-+    
+    
      switch (gBattleScripting.getexpState)
      {
      case 0: // check if should receive exp at all
@@ -802,22 +780,6 @@ index b22577455..b8605454e 100644
  
      gBattlescriptCurrInstr += 2;
  }
-+
-+static bool32 OppMonsFainted(void)
-+{
-+    int i;
-+    struct Pokemon *pokemon = gEnemyParty;
-+    u16 species;
-+    for (i = 0; i < PARTY_SIZE; i++, pokemon++)
-+    {
-+        u16 species = GetMonData(pokemon, MON_DATA_SPECIES2);
-+        if (species == SPECIES_NONE || species == SPECIES_EGG)
-+            continue;
-+        if (GetMonData(pokemon, MON_DATA_HP) != 0)
-+            return FALSE;
-+    }
-+    return TRUE;
-+}
 
 --------------------------- data/battle_scripts_2.s ---------------------------
 index b7f0f693f..d1881fcf0 100644
