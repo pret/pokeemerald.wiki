@@ -191,7 +191,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Return/Frustation power in summary screen](https://www.pokecommunity.com/showpost.php?p=10575976&postcount=420)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📄 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span>
 📄 [Make L Button Be Turbo A When L=A Option Is Set](https://github.com/pret/pokeemerald/wiki/Make-L-Button-Be-Turbo-A-When-L=A-Option-Is-Set)|⭐|<span title="UI">📋</span> 
-📄 [Allow All Pokemon to Evolve Without Trading](https://github.com/pret/pokeemerald/wiki/Allow-All-Pokemon-to-Evolve-Without-Trading)|⭐|<span title="UI">📋</span> 
+📄 [Allow All Pokemon to Evolve Without Trading](https://github.com/pret/pokeemerald/wiki/Allow-All-Pokemon-to-Evolve-Without-Trading)|⭐|<span title="UI">🌎📋</span> 
 [⬆️ Back to the top](#list)
 
 ### Item
@@ -233,7 +233,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Changing the Beginning Amount of Money](https://www.pokecommunity.com/showpost.php?p=9967852&postcount=4)|⭐|<span title="Items">🎒</span> 
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span> 
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span> 
-📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒</span> 
+📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒⚔📝🎨</span> 
 [⬆️ Back to the top](#list)
 
 ### Scripting
@@ -330,7 +330,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Run Custom Scripts on Trainer Sight](https://github.com/pret/pokeemerald/wiki/Trainer-Scripts)|⭐|<span title="Overworld">🌎</span> 
 📄 [Omnidirectional Jump Behavior](https://github.com/pret/pokeemerald/wiki/Omnidirectional-Jump)|⭐⭐|<span title="Overworld">🌎</span> 
 📄 [Make Daycare Faster at Leveling Pokémon](https://github.com/pret/pokeemerald/wiki/Make-Daycare-Faster-at-Leveling-Pok%C3%A9mon)|⭐|<span title="Overworld">🌎</span>
-📄 [Add PC Access in PokeNav](https://github.com/pret/pokeemerald/wiki/Add-PC-Access-in-PokeNav)|⭐⭐|<span title="Overworld">🌎</span> 
+📄 [Add PC Access in PokeNav](https://github.com/pret/pokeemerald/wiki/Add-PC-Access-in-PokeNav)|⭐⭐|<span title="Overworld">🌎🎨</span> 
 📄 [Use HMs Without Any Pokemon in your Party Knowing Them](https://github.com/pret/pokeemerald/wiki/Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them)|⭐|<span title="Overworld">🌎</span> 
 📄 [Get Match Calls Only If Caller Wants a Rematch](https://github.com/pret/pokeemerald/wiki/Get-Match-Calls-Only-If-Caller-Wants-a-Rematch)|⭐|<span title="Overworld">🌎</span> 
 [⬆️ Back to the top](#list)
