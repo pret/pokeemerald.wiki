@@ -329,3 +329,60 @@ index 38ed000e4..cbf287213 100644
 + }
 
 ```
+
+## Changing odds to only raising the original odds instead of compouding continuously
+
+Given the example above, if you'd prefer your odds to be:  
+1st Shake: 55  
+2nd Shake: 50  
+3rd Shake: 55  
+
+Then you just need to make these small changes to the above code:
+
+
+```diff
+---------------------------- include/battle_main.h ----------------------------
+index edc818004..9f62a5958 100644
+@@ -25,8 +25,9 @@ struct MultiPartnerMenuPokemon
+ struct BattleOddsModifierButtonPress
+ {
+     u8 ballShakesArray;
+     u32 odds;
++    u32 oddsOriginal;
+     u8 shakes;
+ };
+ 
+ /*
+
+--------------------------- src/battle_anim_throw.c ---------------------------
+index 9b3a8acf3..f0f624d69 100755
+@@ -1260,9 +1260,12 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
+         gBallShakesBData.ballShakesArray &= 0x3F;  //b0011.1111 to clear the ball count bits
+         gBallShakesBData.ballShakesArray |= shakes << 6;
+         // If the B button wasn't held at the beginning and a new B button was pressed when the ball was shaking, increase the odds
+         if (((gBallShakesBData.ballShakesArray >> ((shakes - 1) * 2)) & 0x03) == 0x03){
+-            gBallShakesBData.odds = (BALL_SHAKE_BUTTON_MULT * gBallShakesBData.odds) / 10;
++            gBallShakesBData.odds = (BALL_SHAKE_BUTTON_MULT * gBallShakesBData.oddsOriginal  ) / 10;
++        }
++        else{
++            gBallShakesBData.odds = gBallShakesBData.oddsOriginal;
+         }
+         gBallShakesBData.shakes += CalcShakesFromOdds(gBallShakesBData.odds);
+         gBattleSpritesDataPtr->animationData->ballThrowCaseId = gBallShakesBData.shakes;
+         DebugPrintf("gBattleSpritesDataPtr->animationData: %d", gBattleSpritesDataPtr->animationData->ballThrowCaseId);
+
+------------------------- src/battle_script_commands.c -------------------------
+index 7e1360e36..9f44a9fb8 100644
+@@ -9932,9 +9932,9 @@ static void Cmd_handleballthrow(void)
+                     gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL]++;
+             }
+         }
+ 
+-        gBallShakesBData.odds = odds;
++        gBallShakesBData.odds = gBallShakesBData.oddsOriginal = odds;
+         gBallShakesBData.shakes = CalcShakesFromOdds(gBallShakesBData.odds);
+         BtlController_EmitBallThrowAnim(BUFFER_A, gBallShakesBData.shakes);
+         MarkBattlerForControllerExec(gActiveBattler);
+         gBattlescriptCurrInstr = BattleScript_ChangeOdds;
+```
+
