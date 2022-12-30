@@ -270,7 +270,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Check for a Specific Pokémon Species](https://www.pokecommunity.com/showpost.php?p=10213715&postcount=167)|⭐|<span title="Script">📝</span> 
 📙 [Full National Dex](https://www.pokecommunity.com/showpost.php?p=10091614)|⭐|<span title="Script">📝</span><span title="RHH">🧬</span>
 📙 [Use variables with setmonmove](https://www.pokecommunity.com/showpost.php?p=10237041)|⭐|<span title="Script">📝</span> 
-📙 [Only change nicknames of self caught mons!](https://www.pokecommunity.com/showpost.php?p=10376476)|⭐|<span title="Script">📝</span> 
 📙 [Text shortcut to print a Pokémon's nickname](https://www.pokecommunity.com/showpost.php?p=10498042)|⭐|<span title="Script">📝</span> 
 📄 [Useful scripting commands](https://github.com/pret/pokeemerald/wiki/Useful-Scripting-Specials)|⭐|<span title="Script">📝</span> 
 📄 [Dynamic Trade Names](https://github.com/pret/pokeemerald/wiki/Dynamic-Trade-Names)|⭐|<span title="Script">📝</span> 
