@@ -359,7 +359,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Using Affine Animations](https://www.pokecommunity.com/showthread.php?t=419851)|⭐⭐⭐|<span title="GFX">🎨</span>  
 📙 [ Print the Icons of the Player's Party Pokemon on the Back Side of the Trainer Card](https://www.pokecommunity.com/showpost.php?p=10566704&postcount=416)|⭐|<span title="GFX">🎨</span> 
 📄 [Lanette's PC from the Start of the Game](https://github.com/pret/pokeemerald/wiki/Change-Someone's-PC-to-Lanette's-PC-from-the-Start-of-the-Game)|⭐|<span title="GFX">🎨</span> 
-📄 [Make the Person in the Intro Match the the Save File](https://github.com/pret/pokeemerald/wiki/Make-the-Person-in-the-Intro-Match-the-the-Save-File)|⭐|<span title="GFX">🎨</span> 
+📄 [Make the Person in the Intro Match the Save File](https://github.com/pret/pokeemerald/wiki/Make-the-Person-in-the-Intro-Match-the-the-Save-File)|⭐|<span title="GFX">🎨</span> 
 📄 [Get Rid of Battery Run Dry Error Message](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Battery-Run-Dry-Error-Message)|⭐|<span title="GFX">🎨</span> 
 [⬆️ Back to the top](#list)
 
