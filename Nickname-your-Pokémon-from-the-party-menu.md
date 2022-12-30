@@ -1,6 +1,6 @@
 ###### In Pokémon Let's Go, Pikachu/Eevee, you can nickname your Pokémon from the party menu. Let's implement that feature into pokeemerald!
 
-
+The credits for [this feature](https://www.pokecommunity.com/showthread.php?p=10120389#post10120389) go to the following users: Shinny456, TheXaman, Lunos and Zadien.
 
 In **[include/strings.h](https://github.com/pret/pokeemerald/blob/master/include/strings.h)**:
 
@@ -13,7 +13,8 @@ In **[include/strings.h](https://github.com/pret/pokeemerald/blob/master/include
   //pokedex text
   extern const u8 gText_CryOf[];
 ```
-In **[src/data/party_menu.h](https://github.com/pret/pokeemerald/blob/master/src/data/party_menu.h)**:
+
+In **[src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_menu.c)**:
 
 ```diff
 enum
@@ -24,18 +25,6 @@ enum
     MENU_CANCEL1,
     MENU_ITEM,
 ```
-
-```diff
-} static const sCursorOptions[] =
-{
-    [MENU_SUMMARY] = {gText_Summary5, CursorCb_Summary},
-+   [MENU_NICKNAME] = {gText_Nickname, CursorCb_Nickname},
-    [MENU_SWITCH] = {gText_Switch2, CursorCb_Switch},
-    [MENU_CANCEL1] = {gText_Cancel2, CursorCb_Cancel1},
-    [MENU_ITEM] = {gText_Item, CursorCb_Item},
-```
-
-In **[src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_menu.c)**:
 
 ```diff
   static void BlitBitmapToPartyWindow_LeftColumn(u8, u8, u8, u8, u8, u8);
@@ -72,35 +61,59 @@ static void CB2_ShowPokemonSummaryScreen(void)
     if (gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
 ```
 
-In **[src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_menu.c)**:
-
 Around Line 125:
 
 ```diff
 - u8 actions[8];
-+ u8 actions [9];
++ u8 actions[9];
 ```
 
-Finally, in [src/strings.c](https://github.com/pret/pokeemerald/blob/master/src/strings.c):
+In **[src/data/party_menu.h](https://github.com/pret/pokeemerald/blob/master/src/data/party_menu.h)**:
+
+```diff
+} static const sCursorOptions[] =
+{
+    [MENU_SUMMARY] = {gText_Summary5, CursorCb_Summary},
++   [MENU_NICKNAME] = {gText_Nickname, CursorCb_Nickname},
+    [MENU_SWITCH] = {gText_Switch2, CursorCb_Switch},
+    [MENU_CANCEL1] = {gText_Cancel2, CursorCb_Cancel1},
+    [MENU_ITEM] = {gText_Item, CursorCb_Item},
+```
+
+And finally, in [src/strings.c](https://github.com/pret/pokeemerald/blob/master/src/strings.c):
 
 ```diff
 const u8 gText_PokeBalls[] = _("POKé BALLS");
 const u8 gText_Berry[] = _("BERRY");
 const u8 gText_Berries[] = _("BERRIES");
-+ const u8 gText_Nickname[] = _("NICKNAME");
-+     
++const u8 gText_Nickname[] = _("NICKNAME");
 ```
-
 
 ## Optional additions:
 
 Technically, you could stop here. But there are a few changes you can make to this feature that will make it better:
 
-# Make it exit to the party screen
+# Disable the ability to assign nicknames to Pokémon with a different OT ID
 
-This is a pretty simple change, and it makes the experience way better.
+Normally, the Player is not allowed to change the nickname of Pokémon that were originally owned by another trainer and received through a link trade.
 
-In [src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_menu.c):
+In order to do this, and have a more faithful mechanic implemented in our project, we just need to perform a simple change inside the `SetPartyMonFieldSelectionActions` function of [src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_menu.c)
+
+```diff
+sPartyMenuInternal->numActions = 0;
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
+-   AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_NICKNAME);
++   if (!IsTradedMon(&mons[slotId]))
++       AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_NICKNAME);
+
+    if (!InBattlePike())
+```
+
+# Return to the party screen after assigning a nickname
+
+This is a pretty simple change, and it improves upon the feature. Who would want to be thrown back into the overworld after giving a nickname to a Pokémon, specially when you're likely to have more business to attend to inside of the party screen, right?
+
+To do this, we'll make the following changes inside [src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_menu.c):
 
 ```diff
  #include "constants/party_menu.h"
@@ -139,4 +152,18 @@ In [src/party_menu.c](https://github.com/pret/pokeemerald/blob/master/src/party_
      Task_ClosePartyMenu(taskId);
  }
 ```
- 
+
+Now, when you're returned to the party screen after assigning a nickname to a Pokémon, you will notice that the party slot that is highlighted is the slot of the Pokémon whose summary screen data you last saw, instead of the slot of the Pokémon you just changed the nickname of, as anyone would expect.
+
+This happens as a result of reusing the `CB2_ReturnToPartyMenuFromSummaryScreen` function, which sets the currently highlighted slot stored in the global variable `gPartyMenu.slotId`, to the same value held by another global variable, `gLastViewedMonIndex`, used by the summary screen.
+
+Thus, in order to correct this, we just need to remove its usage from the `CB2_ReturnToPartyMenuFromSummaryScreen` function.
+
+```diff
+static void CB2_ReturnToPartyMenuFromSummaryScreen(void)
+{
+    gPaletteFade.bufferTransferDisabled = TRUE;
+-   gPartyMenu.slotId = gLastViewedMonIndex;
+    InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
+}
+```
