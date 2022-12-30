@@ -317,14 +317,11 @@ index 38ed000e4..cbf287213 100644
 +bool8 CalcNextShakeFromOdds(u32 odds)
 +{
 +    u8 shakes = 0;
-+    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL){ // mon caught
-+        shakes = TRUE;
-+    }
-+    else{
-+        odds = Sqrt(Sqrt(16711680 / odds));
-+        odds = 1048560 / odds;
-+        shakes = Random() < odds;
-+    }
++    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL)
++        return TRUE;
++    odds = Sqrt(Sqrt(16711680 / odds));
++    odds = 1048560 / odds;
++    shakes = Random() < odds;
 +    return shakes;
 +}
 
