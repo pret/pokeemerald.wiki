@@ -70,8 +70,7 @@ index 1cc5f829e..314d3e721 100644
  extern u8 gMultiUsePlayerCursor;
  extern u8 gNumberOfMovesToChoose;
  extern u8 gBattleControllerData[MAX_BATTLERS_COUNT];
-+u8 CalcShakesFromOdds(u32 odds);
-+
++bool8 CalcNextShakeFromOdds(u32 odds);
  
  #endif // GUARD_BATTLE_H
 
@@ -165,7 +164,7 @@ index f0fcee89c..13c170140 100755
 +        if (((gBallShakesBData.ballShakesArray >> ((shakes - 1) * 2)) & 0x03) == 0x03){
 +            gBallShakesBData.odds = (BALL_SHAKE_BUTTON_MULT * gBallShakesBData.odds) / 10;
 +        }
-+        gBallShakesBData.shakes += CalcShakesFromOdds(gBallShakesBData.odds);
++        gBallShakesBData.shakes += CalcNextShakeFromOdds(gBallShakesBData.odds);
 +        gBattleSpritesDataPtr->animationData->ballThrowCaseId = gBallShakesBData.shakes;
          if (shakes == gBattleSpritesDataPtr->animationData->ballThrowCaseId)
          {
@@ -274,7 +273,7 @@ index 38ed000e4..cbf287213 100644
 -            }
 -        }
 +        gBallShakesBData.odds = odds;
-+        gBallShakesBData.shakes = CalcShakesFromOdds(gBallShakesBData.odds);
++        gBallShakesBData.shakes = CalcNextShakeFromOdds(gBallShakesBData.odds);
 +        BtlController_EmitBallThrowAnim(BUFFER_A, gBallShakesBData.shakes);
 +        MarkBattlerForControllerExec(gActiveBattler);
 +        gBattlescriptCurrInstr = BattleScript_ChangeOdds;
@@ -315,18 +314,19 @@ index 38ed000e4..cbf287213 100644
 +    gBallShakesBData.shakes = 0;
 +}
 +
-+ u8 CalcShakesFromOdds(u32 odds)
-+ {
-+        u8 shakesNextSucceeds = 0;
-+        if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL) // mon caught
-+        {
-+            return BALL_3_SHAKES_SUCCESS;
-+        }
++bool8 CalcNextShakeFromOdds(u32 odds)
++{
++    u8 shakes = 0;
++    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL){ // mon caught
++        shakes = TRUE;
++    }
++    else{
 +        odds = Sqrt(Sqrt(16711680 / odds));
 +        odds = 1048560 / odds;
-+        shakesNextSucceeds = Random() < odds;
-+        return shakesNextSucceeds;
-+ }
++        shakes = Random() < odds;
++    }
++    return shakes;
++}
 
 ```
 
@@ -362,12 +362,12 @@ index 9b3a8acf3..f0f624d69 100755
          // If the B button wasn't held at the beginning and a new B button was pressed when the ball was shaking, increase the odds
          if (((gBallShakesBData.ballShakesArray >> ((shakes - 1) * 2)) & 0x03) == 0x03){
 -            gBallShakesBData.odds = (BALL_SHAKE_BUTTON_MULT * gBallShakesBData.odds) / 10;
-+            gBallShakesBData.odds = (BALL_SHAKE_BUTTON_MULT * gBallShakesBData.oddsOriginal  ) / 10;
++            gBallShakesBData.odds = (BALL_SHAKE_BUTTON_MULT * gBallShakesBData.oddsOriginal) / 10;
 +        }
 +        else{
 +            gBallShakesBData.odds = gBallShakesBData.oddsOriginal;
          }
-         gBallShakesBData.shakes += CalcShakesFromOdds(gBallShakesBData.odds);
+         gBallShakesBData.shakes += CalcNextShakeFromOdds(gBallShakesBData.odds);
          gBattleSpritesDataPtr->animationData->ballThrowCaseId = gBallShakesBData.shakes;
          DebugPrintf("gBattleSpritesDataPtr->animationData: %d", gBattleSpritesDataPtr->animationData->ballThrowCaseId);
 
