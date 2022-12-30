@@ -1,6 +1,6 @@
 ###### In Pokémon Let's Go, Pikachu/Eevee, you can nickname your Pokémon from the party menu. Let's implement that feature into pokeemerald!
 
-The credits for [this feature](https://www.pokecommunity.com/showthread.php?p=10120389#post10120389) go to the following users: Shinny456, TheXaman, Lunos and Zadien.
+###### The credits for [this feature](https://www.pokecommunity.com/showthread.php?p=10120389#post10120389) go to the following users: Shinny456, TheXaman, Lunos and Zadien.
 
 In **[include/strings.h](https://github.com/pret/pokeemerald/blob/master/include/strings.h)**:
 
