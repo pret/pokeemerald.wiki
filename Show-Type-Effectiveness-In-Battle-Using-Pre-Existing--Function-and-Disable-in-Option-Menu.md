@@ -507,16 +507,48 @@ If you'd like, this option can also be made as a toggle in th eoptions menu with
 +    }
      moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
 ```
-6. **Optional:* Have FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW be on by default when a new game is started by adding this into `data/scripts/new_game.inc`
+6. **Optional:* Have FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW be on by default when a new game is started by adding this into `src/new_game.c`
 ```diff
-@@ -272,5 +272,7 @@ EventScript_ResetAllMapFlags::
- 	setflag FLAG_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT
- 	setflag FLAG_HIDE_SKY_PILLAR_WALLACE
- 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
-+	setflag FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW
-+	
- 	call EventScript_ResetAllBerries
- 	end
+@@ -43,8 +43,9 @@
+ #include "field_specials.h"
+ #include "berry_powder.h"
+ #include "mystery_gift.h"
+ #include "union_room_chat.h"
++#include "constants/flags.h"
+ 
+ extern const u8 EventScript_ResetAllMapFlags[];
+ 
+ static void ClearFrontierRecord(void);
+@@ -94,8 +95,9 @@ static void SetDefaultOptions(void)
+     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
+     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
+     gSaveBlock2Ptr->regionMapZoom = FALSE;
+     gSaveBlock2Ptr->optionsButtonMode = OPTIONS_BUTTON_MODE_L_EQUALS_A;
++    FlagSet(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW);
+ }
+ 
+ static void ClearPokedexFlags(void)
+ {
+@@ -146,8 +148,9 @@ void ResetMenuAndMonGlobals(void)
+ }
+ 
+ void NewGameInitData(void)
+ {
++    bool8 typeEffectPrev = FlagGet(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW);
+     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+         RtcReset();
+ 
+     gDifferentSaveFile = TRUE;
+@@ -202,8 +205,9 @@ void NewGameInitData(void)
+     ClearMysteryGift();
+     WipeTrainerNameRecords();
+     ResetTrainerHillResults();
+     ResetContestLinkResults();
++    typeEffectPrev ? FlagSet(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW) : FlagClear(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW);
+ }
+ 
+ static void ResetMiniGamesRecords(void)
+ {
 ```
 
 
