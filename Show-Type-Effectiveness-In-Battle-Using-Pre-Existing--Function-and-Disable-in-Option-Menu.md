@@ -95,13 +95,18 @@ It's likely that #2's issue was a problem on my end, or due to a difference in t
              if (gAbsentBattlerFlags & gBitTable[gMultiUsePlayerCursor])
                  i = 0;
 @@ -528,6 +532,7 @@ static void HandleInputChooseMove(void)
-         }
-         else
-         {
-+            MoveSelectionDisplayMoveTypeDoubles(GetBattlerPosition(gMultiUsePlayerCursor));
-             gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseTarget;
- 
              if (moveTarget & (MOVE_TARGET_USER | MOVE_TARGET_USER_OR_SELECTED))
+                 gMultiUsePlayerCursor = gActiveBattler;
+             else if (gAbsentBattlerFlags & gBitTable[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)])
+                 gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+             else
+                 gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+
++            MoveSelectionDisplayMoveTypeDoubles(GetBattlerPosition(gMultiUsePlayerCursor));
+
+             gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+         }
+     }
 @@ -1493,9 +1498,48 @@ static void MoveSelectionDisplayPpNumber(void)
      BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
  }
