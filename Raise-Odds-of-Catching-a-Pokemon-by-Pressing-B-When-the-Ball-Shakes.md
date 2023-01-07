@@ -217,7 +217,18 @@ index 38ed000e4..cbf287213 100644
  
      if (gBattleControllerExecFlags)
          return;
- 
+@@ -9872,9 +9872,10 @@ static void Cmd_handleballthrow(void)
+         gBattlescriptCurrInstr = BattleScript_TrainerBallBlock;
+     }
+     else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL)
+     {
+-        BtlController_EmitBallThrowAnim(BUFFER_A, BALL_3_SHAKES_SUCCESS);
++        gBallShakesBData.shakes = CalcNextShakeFromOdds(gBallShakesBData.odds);
++        BtlController_EmitBallThrowAnim(BUFFER_A, gBallShakesBData.shakes);
+         MarkBattlerForControllerExec(gActiveBattler);
+         gBattlescriptCurrInstr = BattleScript_WallyBallThrow;
+     }
+     else
 @@ -9929,62 +9932,13 @@ static void Cmd_handleballthrow(void)
                      gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL]++;
              }
@@ -316,7 +327,7 @@ index 38ed000e4..cbf287213 100644
 +
 +bool8 CalcNextShakeFromOdds(u32 odds)
 +{
-+    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL)
++    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL || gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL){ // mon caught
 +        return TRUE;
 +    odds = Sqrt(Sqrt(16711680 / odds));
 +    odds = 1048560 / odds;
