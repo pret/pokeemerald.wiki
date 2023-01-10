@@ -135,6 +135,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Allow specifying multi-choice options in scripts](https://www.pokecommunity.com/showpost.php?p=10158928)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span> 
 📙 [Multichoice2 - Improved Multichoice Command](https://www.pokecommunity.com/showpost.php?p=10521985)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span> 
 📙 [Simplistic Battle Intro](https://www.pokecommunity.com/showpost.php?p=10473117)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
+📄 [Quickly Run from Wild Battle by Holding Right](https://github.com/pret/pokeemerald/wiki/Quickly-Run-from-a-Battle-by-Holding-Right-While-the-Wild-Pok%C3%A9mon's-Name-Appears)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Gender-based Field Textboxes](https://www.pokecommunity.com/showpost.php?p=10383926&postcount=286)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Remove Map Popups On Maps With The Same Map Section](https://www.pokecommunity.com/showpost.php?p=10449889)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📄 [Chain Fishing](https://github.com/pret/pokeemerald/wiki/Chain-Fishing)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="Battle">⚔</span> 
