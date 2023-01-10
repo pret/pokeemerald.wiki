@@ -1,6 +1,6 @@
 By Devolov
 
-**Goal:** To allow th eplayer to jump over both sides of a ledge with the Acro Bike.
+**Goal:** To allow the player to jump over both sides of a ledge with the Acro Bike.
 
 ![joop](https://user-images.githubusercontent.com/36523934/210288569-705db8f0-6ea7-4d5e-9388-63028c4476ff.gif)
 
