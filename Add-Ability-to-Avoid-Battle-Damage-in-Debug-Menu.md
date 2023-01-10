@@ -39,8 +39,7 @@ index 9b47e5e86..5bcdcef68 100644
  }
  
  static void Cmd_healthbarupdate(void)
--{
-+{ 
+{
 +    #if TX_DEBUG_SYSTEM_ENABLE == TRUE
 +    u8 side = GetBattlerSide(gBattlerTarget);
 +    if (FlagGet(FLAG_SYS_NO_BATTLE_DMG) && side == B_SIDE_PLAYER)
