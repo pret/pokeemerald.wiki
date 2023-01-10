@@ -9,7 +9,7 @@ By devolov
 The rules for the Nuzlocke challenge:
 * If a Pokemon faints, they cannot be revived.
 * Only the first Pokemon in a route can be caught.
-  * I did add in code that ignores all duplicate encounters [shown at the bottom](#dups).
+  * I did add in code that ignores all duplicate encounters [shown at the bottom](#if-youd-like-to-ignore-duplicate-encounters-make-the-following-changes-dups).
 
 The challenge is chosen at a new game right after chosing your gender.
 Routes where Pokemon catches are monitored can be seen in the function `currLocConvertForNuzlocke` and `HasWildPokmnOnThisRouteBeenSeen`.
@@ -1192,7 +1192,7 @@ index a398d8457..dc7f8365b 100644
 ```
 
 
-### If you'd Like to ignore duplicate encounters, make the following changes: {#dups}
+### If you'd Like to ignore duplicate encounters, make the following changes:
 ```diff
 ---------------------------- include/battle_setup.h ----------------------------
 index 9126aeeb4..feaa30c00 100644
