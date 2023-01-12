@@ -194,6 +194,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span>
 📄 [Make L Button Be Turbo A When L=A Option Is Set](https://github.com/pret/pokeemerald/wiki/Make-L-Button-Be-Turbo-A-When-L=A-Option-Is-Set)|⭐|<span title="UI">📋</span> 
 📄 [Allow All Pokemon to Evolve Without Trading](https://github.com/pret/pokeemerald/wiki/Allow-All-Pokemon-to-Evolve-Without-Trading)|⭐|<span title="UI">🌎📋</span> 
+📄 [Show Species That You're Switching For in the Party Menu](https://github.com/pret/pokeemerald/wiki/Show-Species-That-You're-Switching-For-in-the-Party-Menu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Item
