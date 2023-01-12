@@ -809,6 +809,7 @@ index b7f0f693f..d1881fcf0 100644
  	givecaughtmon
  	printfromtable gCaughtMonStringIds
  	waitmessage B_WAIT_TIME_LONG
+ 	goto BattleScript_SuccessBallThrowEnd
  BattleScript_GiveCaughtMonEnd::
  	givecaughtmon
  BattleScript_SuccessBallThrowEnd::
