@@ -408,7 +408,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Smogon Stats](https://www.pokecommunity.com/showpost.php?p=10511734)|⭐⭐⭐|<span title="Battle">⚔</span> 
 📄 [Norman's Slaking Have Intimidate](https://github.com/pret/pokeemerald/wiki/Make-Norman's-Slaking-Have-Ability-Intimidate)|⭐|<span title="Battle">⚔</span> 
 📄 [Raise Catch Odds by Pressing B As Ball Shakes](https://github.com/pret/pokeemerald/wiki/Raise-Odds-of-Catching-a-Pokemon-by-Pressing-B-When-the-Ball-Shakes)|⭐⭐|<span title="Battle">⚔📝</span> 
-📄 [Shifting to Pokémon Already in Battle Exits the Shift Menu](https://github.com/pret/pokeemerald/wiki/Shifting-to-Pok%C3%A9mon-Already-in-Battle-Exits-the-Shift-Menu)|⭐⭐|<span title="Battle">⚔📝</span> 
+📄 [Shifting to Pokémon Already in Battle Exits the Shift Menu](https://github.com/pret/pokeemerald/wiki/Shifting-to-Pok%C3%A9mon-Already-in-Battle-Exits-the-Shift-Menu)|⭐|<span title="Battle">⚔📝</span> 
 [⬆️ Back to the top](#list)
 
 ### Code
