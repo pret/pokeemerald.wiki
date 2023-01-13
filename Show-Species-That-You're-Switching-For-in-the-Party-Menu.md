@@ -1,6 +1,6 @@
 By devolov
 
-**Goal:** Show the Pokemon you'd be switching your Pokemon into in shift battle mode.
+**Goal:** Show the Pokemon you'd be switching your Pokemon into.
 
 ### Was:
 ![pokeemerald_modern-1](https://user-images.githubusercontent.com/36523934/212075521-3cd7320e-ee5c-4a14-9851-b3f57389d761.png)
@@ -16,15 +16,18 @@ index 3840ca57d..70225f4fc 100755
  
          if (stringId == PARTY_MSG_CHOOSE_MON)
          {
-+            u8 enemyNextMonID = *(gBattleStruct->monToSwitchIntoId + gBattlerTarget);
++            u8 enemyNextMonID = *(gBattleStruct->monToSwitchIntoId + B_SIDE_OPPONENT);
 +            u16 species = GetMonData(&gEnemyParty[enemyNextMonID], MON_DATA_SPECIES);
              if (sPartyMenuInternal->chooseHalf)
                  stringId = PARTY_MSG_CHOOSE_MON_AND_CONFIRM;
              else if (!ShouldUseChooseMonText())
                  stringId = PARTY_MSG_CHOOSE_MON_OR_CANCEL;
-+            // If monToSwitchIntoId is valid. in the overworld and when switching in other situations, it's not by default.
++            // Checks if the opponent is sending out a new Pokemon after their last one fainted.
 +            else if (species >= NUM_SPECIES ||  species == SPECIES_NONE)
-+                stringId = PARTY_MSG_CHOOSE_MON_2;  // Originally used for Daycare texts, but it's the same as the main switch text.
++                species = gBattleMons[B_SIDE_OPPONENT].species;
++                // Now tries to check if there's any opposing pokemon on the field
++                if (species >= NUM_SPECIES ||  species == SPECIES_NONE || gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
++                    stringId = PARTY_MSG_CHOOSE_MON_2;
 +            else
 +                StringCopy(gStringVar2, gSpeciesNames[species]);
          }
