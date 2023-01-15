@@ -337,6 +337,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Use HMs Without Any Pokemon in your Party Knowing Them](https://github.com/pret/pokeemerald/wiki/Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them)|⭐|<span title="Overworld">🌎</span> 
 📄 [Get Match Calls Only If Caller Wants a Rematch](https://github.com/pret/pokeemerald/wiki/Get-Match-Calls-Only-If-Caller-Wants-a-Rematch)|⭐|<span title="Overworld">🌎</span> 
 📄 [Allow Jumping Over Ledges with Acro Bike](https://github.com/pret/pokeemerald/wiki/Allow-Jumping-Over-Ledges-with-Acro-Bike)|⭐|<span title="Overworld">🌎</span> 
+📄 [Trainers No Longer Spin to Face You Right As You Pass Them](https://github.com/pret/pokeemerald/wiki/Trainers-No-Longer-Spin-to-Face-You-Right-As-You-Pass-Them)|⭐| <span title="Overworld">🌎</span>  
 📄 [Nuzlocke Challenge](https://github.com/pret/pokeemerald/wiki/Add-Nuzlocke-Challenge)|⭐⭐⭐| <span title="Overworld">🌎</span> <span title="UI">📋</span> <span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
