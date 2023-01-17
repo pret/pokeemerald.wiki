@@ -410,7 +410,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Norman's Slaking Have Intimidate](https://github.com/pret/pokeemerald/wiki/Make-Norman's-Slaking-Have-Ability-Intimidate)|⭐|<span title="Battle">⚔</span> 
 📄 [Raise Catch Odds by Pressing B As Ball Shakes](https://github.com/pret/pokeemerald/wiki/Raise-Odds-of-Catching-a-Pokemon-by-Pressing-B-When-the-Ball-Shakes)|⭐⭐|<span title="Battle">⚔</span><span title="Script">📝</span> 
 📄 [Shifting to Pokémon Already in Battle Exits the Shift Menu](https://github.com/pret/pokeemerald/wiki/Shifting-to-Pok%C3%A9mon-Already-in-Battle-Exits-the-Shift-Menu)|⭐|<span title="Battle">⚔</span> 
-📄 [Get Rid of Pokemon Disobeying You](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Pokemon-Disobeying-You)|⭐|<span title="Battle">⚔</span> 
+📄 [Get Rid of Pokemon Disobeying You](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Pokemon-Disobeying-You)|⭐|<span title="Battle">⚔</span>  
+📄 [Make Pokemon that Require a Fateful Encounter to be Legal to Always Be Set to Legal](https://github.com/pret/pokeemerald/wiki/Make-Pokemon-that-Require-a-Fateful-Encounter-to-be-Legal-to-Always-Be-Set-to-Legal)|⭐|<span title="Battle">⚔</span>  
 [⬆️ Back to the top](#list)
 
 ### Code
