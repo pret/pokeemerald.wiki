@@ -49,3 +49,17 @@ index 64e10598f..f2373d500 100644
  const u8 gText_UseOnWhichPokemon[] = _("Use on which POKÃ©MON?");
  const u8 gText_GiveToWhichPokemon[] = _("Give to which POKÃ©MON?");
 ```
+```diff
+------------------------------ src/battle_main.c ------------------------------
+index 4d534b447..707c211fd 100644
+@@ -5212,8 +5212,10 @@ static void HandleEndTurn_MonFled(void)
+ 
+ static void HandleEndTurn_FinishBattle(void)
+ {
++    gBattleMons[B_SIDE_OPPONENT].species = SPECIES_NONE;  // So the "Choose a Pkmn message doesn't include the last mon battled outside of battle."
++    *(gBattleStruct->monToSwitchIntoId + B_SIDE_OPPONENT) = SPECIES_NONE;  // Should already be none at the end of a battle, but better to be explicit
+     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
+     {
+         if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK
+                                   | BATTLE_TYPE_RECORDED_LINK
+```
