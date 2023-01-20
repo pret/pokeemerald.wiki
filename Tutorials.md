@@ -335,6 +335,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make Daycare Faster at Leveling Pokémon](https://github.com/pret/pokeemerald/wiki/Make-Daycare-Faster-at-Leveling-Pok%C3%A9mon)|⭐|<span title="Overworld">🌎</span>
 📄 [Add PC Access in PokeNav](https://github.com/pret/pokeemerald/wiki/Add-PC-Access-in-PokeNav)|⭐⭐|<span title="Overworld">🌎🎨</span> 
 📄 [Use HMs Without Any Pokemon in your Party Knowing Them](https://github.com/pret/pokeemerald/wiki/Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them)|⭐|<span title="Overworld">🌎</span> 
+📄 [Allow Both Latios and Latias Appear](https://github.com/pret/pokeemerald/wiki/Allow-Both-Latios-and-Latias-Appear.)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>  
 📄 [Get Match Calls Only If Caller Wants a Rematch](https://github.com/pret/pokeemerald/wiki/Get-Match-Calls-Only-If-Caller-Wants-a-Rematch)|⭐|<span title="Overworld">🌎</span> 
 📄 [Allow Jumping Over Ledges with Acro Bike](https://github.com/pret/pokeemerald/wiki/Allow-Jumping-Over-Ledges-with-Acro-Bike)|⭐|<span title="Overworld">🌎</span> 
 📄 [Trainers No Longer Spin to Face You Right As You Pass Them](https://github.com/pret/pokeemerald/wiki/Trainers-No-Longer-Spin-to-Face-You-Right-As-You-Pass-Them)|⭐| <span title="Overworld">🌎</span>  
