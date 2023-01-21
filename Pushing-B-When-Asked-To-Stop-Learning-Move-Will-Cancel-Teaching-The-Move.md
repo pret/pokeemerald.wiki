@@ -170,7 +170,7 @@ index 2fabcb426..5586bf198 100644
              break;
          case T_MVSTATE_HANDLE_YES_NO:
 -            switch (Menu_ProcessInputNoWrapClearOnChoose())
-+            s8 var = Menu_ProcessInputNoWrapClearOnChoose();
++            var = Menu_ProcessInputNoWrapClearOnChoose();
 +            if (var == MENU_B_PRESSED){
 +                var = !gTasks[taskId].tStopLearningMove;
 +            }
