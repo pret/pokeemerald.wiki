@@ -152,7 +152,7 @@ It's likely that #2's issue was a problem on my end, or due to a difference in t
  static void MoveSelectionDisplayMoveType(void)
  {
      u8 *txtPtr;
-+    u8 typeColor = IsDoubleBattle() ? 10 : TypeEffectiveness(GetBattlerAtPosition(BATTLE_OPPOSITE(GetBattlerPosition(gActiveBattler))));
++    u8 typeColor = IsDoubleBattle() ? B_WIN_MOVE_TYPE : TypeEffectiveness(GetBattlerAtPosition(BATTLE_OPPOSITE(GetBattlerPosition(gActiveBattler))));
      struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
  
      txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
