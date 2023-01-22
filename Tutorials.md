@@ -320,6 +320,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Allow running indoors](https://github.com/pret/pokeemerald/wiki/Allow-running-indoors)|⭐|<span title="Overworld">🌎</span> <span title="RHH">🧬</span>
 📄 [Pokecenters disregard eggs](https://github.com/pret/pokeemerald/wiki/Pokecenters-Disregard-Eggs)|⭐|<span title="Overworld">🌎</span> 
 📙 [Auto-Run](https://www.pokecommunity.com/showpost.php?p=10161076&postcount=72)|⭐|<span title="Overworld">🌎</span> 
+📄 [Push B to Toggle Running Shoes](https://github.com/pret/pokeemerald/wiki/Push-B-to-Toggle-Running-Shoes)|⭐|<span title="Overworld">🌎</span> 
 📙 [Removing Badge Checks for HMs](https://www.pokecommunity.com/showpost.php?p=10036664)|⭐|<span title="Overworld">🌎</span> 
 📙 [Flying Taxis](https://www.pokecommunity.com/showpost.php?p=10262538)|⭐|<span title="Overworld">🌎</span> 
 📙 [Fast Surfing](https://www.pokecommunity.com/showpost.php?p=10137446&postcount=59)|⭐|<span title="Overworld">🌎</span> 
