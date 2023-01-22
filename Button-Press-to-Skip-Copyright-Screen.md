@@ -10,7 +10,7 @@ index bbbe0556c..95d99680a 100644
          UpdatePaletteFade();
          gMain.state++;
          GameCubeMultiBoot_Main(&gMultibootProgramStruct);
-+        if ((JOY_NEW(A_BUTTON)) || (JOY_NEW(START_BUTTON)))
++        if ((JOY_NEW(A_BUTTON)) || (JOY_NEW(L_BUTTON)) || (JOY_NEW(START_BUTTON)))
 +            gMain.state = 140;
          break;
      case 140:
