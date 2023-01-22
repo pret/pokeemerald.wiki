@@ -336,7 +336,7 @@ index 38ed000e4..cbf287213 100644
 
 ```
 
-## Changing odds to only raising the original odds instead of compouding continuously
+## Changing odds to only raising the original odds instead of compounding continuously
 
 Given the example above, if you'd prefer your odds to be:  
 1st Shake: 55  
