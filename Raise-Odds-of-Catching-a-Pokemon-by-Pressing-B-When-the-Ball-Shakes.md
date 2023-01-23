@@ -29,7 +29,7 @@ index ccb887327..cb1dcdc96 100644
  	.byte \position
  	.endm
  
-+	.macro 	handlechangeodds
++	.macro 	ballthrowend
 +	.byte 0xf9
 +	.endm
 +
@@ -45,8 +45,8 @@ index d1881fcf0..3b167e846 100644
  	printstring STRINGID_PLAYERUSEDITEM
  	handleballthrow
  
-+BattleScript_ChangeOdds::
-+	handlechangeodds
++BattleScript_BallThrowEnd::
++	ballthrowend
 +
  BattleScript_BallThrowByWally::
  	printstring STRINGID_WALLYUSEDITEM
@@ -112,7 +112,7 @@ index 7f3610f33..c5f3def92 100644
  extern const u8 BattleScript_ActionWatchesCarefully[];
  extern const u8 BattleScript_ActionGetNear[];
  extern const u8 BattleScript_ActionThrowPokeblock[];
-+extern const u8 BattleScript_ChangeOdds[];
++extern const u8 BattleScript_BallThrowEnd[];
  extern u8 gUsingThiefBall;
  
  #endif // GUARD_BATTLE_SCRIPTS_H
@@ -191,7 +191,7 @@ index 38ed000e4..cbf287213 100644
  static void Cmd_finishaction(void);
  static void Cmd_finishturn(void);
  static void Cmd_trainerslideout(void);
-+static void Cmd_handlechangeodds(void);
++static void Cmd_ballthrowend(void);
  
  void (* const gBattleScriptingCommandsTable[])(void) =
  {
@@ -203,7 +203,7 @@ index 38ed000e4..cbf287213 100644
      Cmd_finishturn,                              //0xF7
 -    Cmd_trainerslideout                          //0xF8
 +    Cmd_trainerslideout,                         //0xF8
-+    Cmd_handlechangeodds                         //0xF9
++    Cmd_ballthrowend                             //0xF9
  };
  
  struct StatFractions
@@ -287,7 +287,7 @@ index 38ed000e4..cbf287213 100644
 +        gBallShakesBData.shakes = CalcNextShakeFromOdds(gBallShakesBData.odds);
 +        BtlController_EmitBallThrowAnim(BUFFER_A, gBallShakesBData.shakes);
 +        MarkBattlerForControllerExec(gActiveBattler);
-+        gBattlescriptCurrInstr = BattleScript_ChangeOdds;
++        gBattlescriptCurrInstr = BattleScript_BallThrowEnd;
      }
  }
  
@@ -298,7 +298,7 @@ index 38ed000e4..cbf287213 100644
      gBattlescriptCurrInstr += 2;
  }
 +
-+static void Cmd_handlechangeodds(void)
++static void Cmd_ballthrowend(void)
 +{
 +    u8 shakes = gBallShakesBData.shakes;
 +    if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
@@ -389,6 +389,6 @@ index 7e1360e36..9f44a9fb8 100644
          gBallShakesBData.shakes = CalcShakesFromOdds(gBallShakesBData.odds);
          BtlController_EmitBallThrowAnim(BUFFER_A, gBallShakesBData.shakes);
          MarkBattlerForControllerExec(gActiveBattler);
-         gBattlescriptCurrInstr = BattleScript_ChangeOdds;
+         gBattlescriptCurrInstr = BattleScript_BallThrowEnd;
 ```
 
