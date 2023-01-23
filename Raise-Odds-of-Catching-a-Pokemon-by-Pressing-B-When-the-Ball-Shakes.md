@@ -327,7 +327,7 @@ index 38ed000e4..cbf287213 100644
 +
 +bool8 CalcNextShakeFromOdds(u32 odds)
 +{
-+    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL || gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL){ // mon caught
++    if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL || gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL) // mon caught
 +        return TRUE;
 +    odds = Sqrt(Sqrt(16711680 / odds));
 +    odds = 1048560 / odds;
