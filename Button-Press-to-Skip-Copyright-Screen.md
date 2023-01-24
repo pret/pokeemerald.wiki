@@ -1,6 +1,7 @@
 By devolov
 
-**Goal:** Be able to skip past the copyright screen the same way that you can skip past the rest of the intro.
+**Goal:** Be able to skip past the copyright screen the same way that you can skip past the rest of the intro.  
+Normally, the copyright screen will display the same length regardless of button presses.
 
 ```diff
 --------------------------------- src/intro.c ---------------------------------
