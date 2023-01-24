@@ -161,6 +161,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Learn moves upon evolution](https://github.com/pret/pokeemerald/wiki/Learn-moves-upon-evolution)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>  
+📄 [Instead of Asking to Stop learning a New Move, You'll be Asked to Continue Learning](https://github.com/pret/pokeemerald/wiki/Instead-of-Asking-to-Stop-learning-a-New-Move,-You'll-be-Asked-to-Continue-Learning)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>  
 📄 [Pushing B When Asked To Stop Learning Move Will Cancel Teaching The Move](https://github.com/pret/pokeemerald/wiki/Pushing-B-When-Asked-To-Stop-Learning-Move-Will-Cancel-Teaching-The-Move)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>  
 📙 [Remove Low Health Beeps](https://www.pokecommunity.com/showpost.php?p=10246778&postcount=194)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Show IVs/EVs in Summary Screen](https://www.pokecommunity.com/showpost.php?p=10161688&postcount=77)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
