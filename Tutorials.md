@@ -231,6 +231,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [More Trainer Items](https://www.pokecommunity.com/showpost.php?p=10131863&postcount=54)|⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
 📄 [Shuckle makes Berry Juice](https://github.com/pret/pokeemerald/wiki/Shuckle-makes-Berry-Juice)|⭐|<span title="Items">🎒</span> 
 📙 [Increase bag item capacity](https://www.pokecommunity.com/showpost.php?p=10523495)|⭐|<span title="Items">🎒</span> 
+📄 [Item Automatically Goes to PC if Bag is Full](https://github.com/pret/pokeemerald/wiki/Item-Automatically-Goes-to-PC-if-Bag-is-Full)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>   
 📄 [Changing the Money Limit](https://github.com/pret/pokeemerald/wiki/Increase-money-limit)|⭐|<span title="Items">🎒</span> 
 📄 [LGPE-Style Bonus Premier Balls](https://github.com/pret/pokeemerald/wiki/LGPE-Style-Bonus-Premier-Balls)|⭐|<span title="Items">🎒</span> 
 📙 [New PokéBalls with Unique Images](https://www.pokecommunity.com/showpost.php?p=9998013&postcount=18)|⭐|<span title="Items">🎒</span> 
