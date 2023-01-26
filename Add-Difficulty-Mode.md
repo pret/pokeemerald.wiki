@@ -203,7 +203,7 @@ index 0f16660f1..cfd4265a5 100644
 ## Remove Badge Boosts on Hard Difficulty If You'd Like
 ```diff
 ------------------------------ src/battle_main.c ------------------------------
-index cfd4265a5..b92ae84b8 100644
+index cfd4265a5..06cfb2a0e 100644
 @@ -4755,8 +4755,9 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
  
      // badge boost
@@ -213,6 +213,16 @@ index cfd4265a5..b92ae84b8 100644
          && GetBattlerSide(battler1) == B_SIDE_PLAYER)
      {
          speedBattler1 = (speedBattler1 * 110) / 100;
+     }
+@@ -4789,8 +4790,9 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
+ 
+     // badge boost
+     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+         && FlagGet(FLAG_BADGE03_GET)
++        && (VarGet(VAR_DIFFICULTY) != DIFFICULTY_HARD)
+         && GetBattlerSide(battler2) == B_SIDE_PLAYER)
+     {
+         speedBattler2 = (speedBattler2 * 110) / 100;
      }
 ```
 
