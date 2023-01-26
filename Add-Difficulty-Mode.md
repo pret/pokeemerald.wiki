@@ -14,7 +14,7 @@ For a given badge count and difficulty setting, the level addition to the traine
 Ex: At 5 badges and a `HARD` setting, a normal level 16 trainer Pokemon will be 19.
 
 If you already have a menu in your game, then [adding the logic](https://github.com/pret/pokeemerald/wiki/_new#add-difficulty-mode-logic) is all you need along with setting `VAR_DIFFICULTY ` in your menu (0 = Normal, 1 =  Hard, 2 = Easy).  
-If you don't then you can follow my method, which is [allowing the setting to be changed at One of Prof Birch's PCs]https://github.com/pret/pokeemerald/wiki/_new#adding-a-place-to-set-the-difficulty).
+If you don't then you can follow my method, which is [allowing the setting to be changed at One of Prof Birch's PCs](https://github.com/pret/pokeemerald/wiki/_new#adding-a-place-to-set-the-difficulty).
 
 # Add Difficulty Mode Logic
 ## Declare a var that will hold the challenge
