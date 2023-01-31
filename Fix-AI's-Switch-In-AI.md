@@ -1,6 +1,6 @@
 by devolov
 
-You may notice that `battle_ai_switch_items.c` has the comment:
+You may notice that `battle_ai_switch_items.c` has [this comment](https://github.com/pret/pokeemerald/blob/master/src/battle_ai_switch_items.c#L712):
 ```
 /* Possible bug: this comparison gives the type that takes the most damage, when
 a "good" AI would want to select the type that takes the least damage. Unknown if this
