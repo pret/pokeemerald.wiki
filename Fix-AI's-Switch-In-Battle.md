@@ -13,7 +13,7 @@ Let's get rid of that possible bug.
 2. See if it has a super effective move
 3. If not, then remove it from the options.
 4. repeat 1-3.
-5. If none have a super effective move, then use the one with the move damaging attack.  
+5. If none have a super effective move, then use the one with the most damaging attack.  
 
 ## Fixing the Main Possible Bug.
 There are a few issues I see with this. The largest is `Check for worst type Pokémon`. Obviously, we'd like to prioritize sending out the best typing.  
@@ -91,6 +91,6 @@ This is not as crucial, but we'd still like to prioritize a super effective typi
  4. repeat 1-3.
 +5. if none have a super effective move, then flag that no pokemon have a super effective move and find the best type pokemon again.
 +6 If it's typing is super effective or better, then send it out.
--5. If none have a super effective move, then use the one with the move damaging attack.
-+7. If none have a super effective type, then use the one with the move damaging attack.
+-5. If none have a super effective move, then use the one with the most damaging attack.
++7. If none have a super effective type, then use the one with the most damaging attack.
 ```
