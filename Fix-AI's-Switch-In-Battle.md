@@ -92,5 +92,5 @@ This is not as crucial, but we'd still like to prioritize a super effective typi
 +5. if none have a super effective move, then flag that no pokemon have a super effective move and find the best type pokemon again.
 +6 If it's typing is super effective or better, then send it out.
 -5. If none have a super effective move, then use the one with the move damaging attack.
-+7. If none have a super effective type, use the one with the move damaging attack.
++7. If none have a super effective type, then use the one with the move damaging attack.
 ```
