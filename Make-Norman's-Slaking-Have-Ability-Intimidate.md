@@ -20,24 +20,7 @@ index 5af84df1f..9fa175ca4 100644
 ```
 
 ## 2. Force Norman's Slaking's ability to be the second in the ability array.
-```diff
--------------------------------- src/pokemon.c --------------------------------
-index 7f73cb01e..f3cbce599 100644
-@@ -2284,9 +2284,10 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV,
-         iv = (value & (MAX_IV_MASK << 10)) >> 10;
-         SetBoxMonData(boxMon, MON_DATA_SPDEF_IV, &iv);
-     }
- 
--    if (gSpeciesInfo[species].abilities[1])
-+    if (gSpeciesInfo[species].abilities[1]  && species != SPECIES_SLAKING)
-+    // Ignoring Slaking b/c it's set to get intimidate with Norman.
-     {
-         value = personality & 1;
-         SetBoxMonData(boxMon, MON_DATA_ABILITY_NUM, &value);
-     }
-```
 
-## 3: Force all other Slaking's abilities to be the first in the ability array.
 ```diff
 @@ -2004,12 +2012,11 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 fir
      u32 personalityValue;
@@ -56,6 +39,24 @@ index 7f73cb01e..f3cbce599 100644
 +                    SetMonData(&party[i], MON_DATA_ABILITY_NUM, &abilityIfNormansSlaking);
                  
                  SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
+```
+
+## 3: Force all other Slaking's abilities to be the first in the ability array.
+```diff
+-------------------------------- src/pokemon.c --------------------------------
+index 7f73cb01e..f3cbce599 100644
+@@ -2284,9 +2284,10 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV,
+         iv = (value & (MAX_IV_MASK << 10)) >> 10;
+         SetBoxMonData(boxMon, MON_DATA_SPDEF_IV, &iv);
+     }
+ 
+-    if (gSpeciesInfo[species].abilities[1])
++    if (gSpeciesInfo[species].abilities[1]  && species != SPECIES_SLAKING)
++    // Ignoring Slaking b/c it's set to get intimidate with Norman.
+     {
+         value = personality & 1;
+         SetBoxMonData(boxMon, MON_DATA_ABILITY_NUM, &value);
+     }
 ```
 
 This is a fun addition to give Norman's Slaking legendary status and with [my Thief Ball hack](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball), makes it an interesting legendary encounter.
