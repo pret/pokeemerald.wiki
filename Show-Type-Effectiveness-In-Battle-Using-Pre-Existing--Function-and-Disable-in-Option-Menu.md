@@ -7,23 +7,35 @@ But their implementation was created on top of the Battle Engine Upgrade from Di
 1. There are several #DEFINEs and functions that were used that isn't in the base code.   
 Those are able to be added in easily enough, so #2 is the issue I really saw.
 2. Their code remakes the type effectiveness logic and there have been times where the type effectiveness was incorrect, where it would show the move not having any effect, but still working.  
+3. At low PP, moves with no effect will show orange instead of grey.  
 
 It's likely that #2's issue was a problem on my end, or due to a difference in the DizzyEgg Engine, but remaking the type-effectiveness logic is not necessary. `AI_TypeCalc` is a great function that exists in `src/battle_script_commands.c`, and what this tutorial will be using.
 
 1. Download the text.zip that has the color palettes we want from [PokemonCrazy's post](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83). Extract it and place `text.pal` in `graphics/battle_interface/`, where it'll replace the original palette.  
 1A. Or , change `graphics/battle_interface/text.pal` in a text editor.
 ```diff
-@@ -6,8 +6,8 @@ JASC-PAL
- 131 0 0
- 255 164 98
- 131 82 49
+JASC-PAL
+0100
+16
+0 0 0
+255 0 0
+131 0 0
+255 164 98
+131 82 49
+-0 0 0
 -0 0 0
 -0 0 0
 +172 230 172
 +123 205 115
- 0 0 0
- 0 0 0
- 0 0 0
++131 131 131
+0 0 0
+0 0 0
+0 0 0
+131 131 131
+74 74 74
+74 74 74
+255 255 255
+213 213 205
 ```
 2. In `src/battle_bg.c`, at the end of `static const struct WindowTemplate sStandardBattleWindowTemplates[]`, place the following:
 ```diff
@@ -204,9 +216,9 @@ It's likely that #2's issue was a problem on my end, or due to a difference in t
 +        .letterSpacing = 0,
 +        .lineSpacing = 0,
 +        .speed = 0,
-+        .fgColor = 11,
++        .fgColor = 7,
 +        .bgColor = 14,
-+        .shadowColor = 11,
++        .shadowColor = 15,
 +    },
  };
  
