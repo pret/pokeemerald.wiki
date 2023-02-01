@@ -346,6 +346,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Nuzlocke Challenge](https://github.com/pret/pokeemerald/wiki/Add-Nuzlocke-Challenge)|⭐⭐⭐| <span title="Overworld">🌎</span> <span title="UI">📋</span> <span title="Battle">⚔</span><span title="Script">📝</span>  
 📄 [Add Difficulty Mode](https://github.com/pret/pokeemerald/wiki/Add-Difficulty-Mode)|⭐| <span title="Overworld">🌎</span> <span title="UI">📋</span> <span title="Battle">⚔</span><span title="Script">📝</span>
 📄 [Change Trainer Parties Depending on Difficulty (Easy/Challenge mode)](https://github.com/pret/pokeemerald/wiki/Change-Enemy-Trainer-Parties-Depending-on-Difficulty)|⭐⭐| <span title="UI">📋</span> <span title="Battle">⚔</span>    
+📄 [How to delete a map](https://github.com/pret/pokeemerald/wiki/How-to-delete-a-map)|⭐⭐| <span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
