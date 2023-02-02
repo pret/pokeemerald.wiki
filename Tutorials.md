@@ -171,6 +171,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Make the game read the dynamic type of Hidden Power in battles](https://www.pokecommunity.com/showpost.php?p=10269149)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Have the game display Hidden Power's true base power (for pre - Gen VI power calculations)](https://www.pokecommunity.com/showpost.php?p=10269828)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Shortcut to run quickly from wild battles](https://www.pokecommunity.com/showpost.php?p=10460247)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
+📄 [Push B in wild battle moves to Run](https://github.com/pret/pokeemerald/wiki/Push-B-in-wild-battle-moves-to-Run)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Mid-battle Evolutions](https://www.pokecommunity.com/showpost.php?p=10464666)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Move Relearner as an option in the Pokémon Party Screen](https://www.pokecommunity.com/showpost.php?p=10470602)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Show Type Effectiveness In Battle](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
