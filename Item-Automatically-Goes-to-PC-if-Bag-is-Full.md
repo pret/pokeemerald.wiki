@@ -240,7 +240,7 @@ index 37788a8ff..0e5d85cda 100644
  
  gText_TooBadBagIsFull::
  	.string "Too bad!\n"
- 	.string "The BAG is fullâ€¦$"
+ 	.string "The BAG is full…$¦$"
  
 +gText_TooBadBagAndPCAreFull::
 +	.string "Too bad!\n"
