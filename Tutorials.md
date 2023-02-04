@@ -425,6 +425,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Get Rid of Pokemon Disobeying You](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Pokemon-Disobeying-You)|⭐|<span title="Battle">⚔</span>  
 📄 [Make Pokemon that Require a Fateful Encounter to be Legal to Always Be Set to Legal](https://github.com/pret/pokeemerald/wiki/Make-Pokemon-that-Require-a-Fateful-Encounter-to-be-Legal-to-Always-Be-Set-to-Legal)|⭐|<span title="Battle">⚔</span>  
 📙 [Adding Hyper Training Stats](https://www.pokecommunity.com/showpost.php?p=10597632&postcount=446)|⭐|<span title="Code">💻</span>
+📙 [Catch a Trainer's Pokémon](https://www.pokecommunity.com/showpost.php?p=10492545&postcount=2)|⭐|<span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Code
