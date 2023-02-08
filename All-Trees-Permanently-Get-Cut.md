@@ -31,7 +31,7 @@ index 55106baae..63b491195 100644
 -#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
 -#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
 -#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
-+#define FLAG_TREE_PETALBURGWOODS_1                                  0x4DA // Unused Flag
++#define FLAG_TREE_PETALBURGWOODS_1                                  0x4DA
 +#define FLAG_TREE_PETALBURGWOODS_2                                  0x4DB
 +#define FLAG_TREE_ROUTE103_1                                        0x4DC
 +#define FLAG_TREE_ROUTE103_2                                        0x4DD
