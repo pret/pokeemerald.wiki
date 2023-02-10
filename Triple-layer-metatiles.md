@@ -19,12 +19,14 @@ The following table shows some information about each layer when the player is o
 |----------|-------------|------------------------|------------------|
 | 0        | 0           | [13,14]                | User Interface   |
 | 1        | 1           | [4,6,8,10,12]          | Top Map Layer    |
-| 2        | 2           | [0,1,2,3,5,7,9,11,15]  | Middle Map Layer |
+| 2        | 2           | [1,2,3,5,7,9,11]       | Middle Map Layer |
 | 3        | 3           | []                     | Bottom Map Layer |
 
 An NPC sprite will be rendered on top of a layer if its corresponding elevation (Also called Z Coordinate) is greater than the priority of the respective layer. This may sound confusing, so here's an example:
 
-The player starts with a Z Coordinate of 0, meaning it will be covered by the Top Map Layer as well as the User Interface. Once the player transitions to an elevation of 4 it will be rendered above all the map layers but still below the User interface. Once the player transitions to an elevation of 13 it will be rendered even above the User interface.
+The player starts with a Z Coordinate of 3 (the default), meaning it will be covered by the Top Map Layer as well as the User Interface. Once the player transitions to an elevation of 4 it will be rendered above all the map layers but still below the User interface. Once the player transitions to an elevation of 13 it will be rendered even above the User interface.
+
+* Note: Elevations 0 and 15 are special. If the player steps onto a tile that's elevation 0 or 15, they will stay at the previous elevation that they left from (or were set at by the game on a warp, which is elevation 3 in that case). The player can step from an elevation 0 tile to another elevation tile, so elevation 0 is used to transition from one elevation to another. The player *cannot* step from an elevation 15 tile to a different elevation than they left from. Elevation 15 is used most often for bridges.
 
 This table may come in handy once you can actually work with all 3 layers.
 
