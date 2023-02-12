@@ -1,8 +1,10 @@
 By devolov
 
-**Goal:** Change the effect of EXP Share, where all Pokemon not in battle will gain half of the total experience given. It can be toggled as a key item.  
+**Goal:** Change the effect of EXP Share, where all Pokemon not in battle will gain half of the total experience given. It can be toggled as a key item. 
 
-![vvvvv](https://user-images.githubusercontent.com/36523934/218327234-9f40c114-7fa4-4e32-a7d6-be219a9fb52a.gif)
+Credit goes to [Lunos for the original method](https://www.pokecommunity.com/showpost.php?p=10060538&postcount=26). The biggest difference for this one is that the message that states the amount of Exp given from Exp Share is shown as a single message so a party of 6 won't show an Exp message 6 times.
+
+![Exp Share Change](https://user-images.githubusercontent.com/36523934/218327234-9f40c114-7fa4-4e32-a7d6-be219a9fb52a.gif)
 
 
 ```diff
