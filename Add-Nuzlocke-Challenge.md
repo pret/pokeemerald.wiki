@@ -1640,7 +1640,7 @@ index 41441d6cd..399052cfb 100644
  const u8 gText_Coins[] = _("{STR_VAR_1} COINS");
  const u8 gText_CloseBag[] = _("CLOSE BAG");
  const u8 gText_Var1IsSelected[] = _("{STR_VAR_1} is\nselected.");
-+const u8 gText_Var1NuzlockePrevents[] = _("Nuzlocke prevents\nusing {STR_VAR_1}.");
++const u8 gText_Var1NuzlockePrevents[] = _("Nuzlocke challenge\nprevents using\n{STR_VAR_1}.");
  const u8 gText_CantWriteMail[] = _("You can't write\nMAIL here.");
  const u8 gText_NoPokemon[] = _("There is no\nPOKéMON.");
  const u8 gText_MoveVar1Where[] = _("Move the\n{STR_VAR_1}\nwhere?");
