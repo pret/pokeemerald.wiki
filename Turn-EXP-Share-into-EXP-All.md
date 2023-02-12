@@ -1,6 +1,8 @@
 By devolov
 
-**Goal:** Change the effect of EXP Share. If any Pokemon in the party is holding it, give half of the EXP from battle with all non-fainted Pokemon in the party.
+**Goal:** Change the effect of EXP Share. If any Pokemon in the party is holding it, give half of the EXP from battle with all non-fainted Pokemon in the party.  
+
+**Bug:** If multiple Pokemon are used in battle, the message that discusses EXP All appears after each one's EXP is mentioned.
 
 ```diff
 ------------------------- src/battle_script_commands.c -------------------------
