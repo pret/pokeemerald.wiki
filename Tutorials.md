@@ -241,6 +241,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span> 
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span> 
 📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒⚔📝🎨</span> 
+📄 [Turn EXP Share into EXP All](https://github.com/pret/pokeemerald/wiki/Turn-EXP-Share-into-EXP-All)|⭐|<span title="Items">🎒⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Scripting
