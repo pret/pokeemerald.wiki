@@ -231,9 +231,10 @@ index 8ee0cb369..2be1d969b 100644
      "but reduces SPEED.");
  
  static const u8 sExpShareDesc[] = _(
-     "A hold item that\n"
+-     "A hold item that\n"
 -    "gets EXP. points\n"
 -    "from battles.");
++    "Turning this on\n"
 +    "gives all in party\n"
 +    "EXP. points.");
  
@@ -252,10 +253,10 @@ index ebf9044c5..3dc3a4fcf 100644
  RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
 -	.string "MR. STONE: A POKéMON holding that\n"
 -	.string "EXP. SHARE will be given some of the\l"
-+	.string "MR. STONE: If any POKéMON in your party\n"
-+	.string "holds EXP. SHARE, all POKéMON in the\l"
-+	.string "party will gain half the\l"
- 	.string "EXP Points from battle.\p"
+-	.string "EXP Points from battle.\p"
++	.string "MR. STONE: If you turn EXP. SHARE on,\n"
++	.string "all POKéMON in the party will gain\l"
++	.string "half the EXP Points from battle.\p"
 -	.string "It will get EXP Points even if it didn't\n"
 -	.string "actually battle.\p"
  	.string "I would say EXP. SHARE is quite useful\n"
