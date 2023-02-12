@@ -241,7 +241,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span> 
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span> 
 📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒⚔📝🎨</span> 
-📄 [Turn EXP Share into EXP All](https://github.com/pret/pokeemerald/wiki/Turn-EXP-Share-into-EXP-All)|⭐|<span title="Items">🎒⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Scripting
@@ -397,6 +396,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Power item and Destiny Knot breeding](https://www.pokecommunity.com/showpost.php?p=10488226)|⭐|<span title="Battle">⚔</span> 
 📙 [Inherit Nature when Holding an Everstone](https://www.pokecommunity.com/showpost.php?p=10159052&postcount=68)|⭐|<span title="Battle">⚔</span> 
 📙 [Gen 6-style Exp. Share](https://www.pokecommunity.com/showpost.php?p=10060538&postcount=26)|⭐|<span title="Battle">⚔</span> 
+📄 [Gen 6-style Exp. Share - Alternative Option](https://github.com/pret/pokeemerald/wiki/Turn-EXP-Share-into-EXP-All)|⭐|<span title="Items">🎒⚔</span> 
 📙 [Obtain exp. points per catch [EM/FR]](https://www.pokecommunity.com/showpost.php?p=10209772)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Gen. 8 Synchronize](https://www.pokecommunity.com/showpost.php?p=10097171)|⭐|<span title="Battle">⚔</span> 
 📙 [Forced Battle Style](https://www.pokecommunity.com/showpost.php?p=9997226&postcount=17)|⭐|<span title="Battle">⚔</span> 
