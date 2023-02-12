@@ -1,6 +1,9 @@
 By devolov
 
-**Goal:** Change the effect of EXP Share. If any Pokemon in the party is holding it, give half of the EXP from battle with all non-fainted Pokemon in the party.  
+**Goal:** Change the effect of EXP Share, where all Pokemon not in battle will gain half of the total experience given. It can be toggled as a key item.  
+
+![vvvvv](https://user-images.githubusercontent.com/36523934/218327234-9f40c114-7fa4-4e32-a7d6-be219a9fb52a.gif)
+
 
 ```diff
 ------------------------- src/battle_script_commands.c -------------------------
@@ -179,7 +182,7 @@ index 09571efb9..ae058777a 100644
 ----------------------------- src/battle_message.c -----------------------------
 index a9dc15a38..11f7f8d5f 100644
 @@ -56,8 +56,9 @@ EWRAM_DATA struct BattleMsgData *gBattleMsgDataPtr = NULL;
- static const u8 sText_PlayerLostToEnemyTrainer[] = _("{B_PLAYER_NAME} is out of\nusable POKÃ©MON!\pPlayer lost against\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME}!{PAUSE_UNTIL_PRESS}");
+ static const u8 sText_PlayerLostToEnemyTrainer[] = _("{B_PLAYER_NAME} is out of\nusable POKéMON!\pPlayer lost against\n{B_TRAINER1_CLASS} {B_TRAINER1_NAME}!{PAUSE_UNTIL_PRESS}");
  static const u8 sText_PlayerPaidPrizeMoney[] = _("{B_PLAYER_NAME} paid Â¥{B_BUFF1} as the prize\nmoneyâ€¦\p{B_PLAYER_NAME} whited out!{PAUSE_UNTIL_PRESS}");
  static const u8 sText_Trainer1LoseText[] = _("{B_TRAINER1_LOSE_TEXT}");
  static const u8 sText_PkmnGainedEXP[] = _("{B_BUFF1} gained{B_BUFF2}\n{B_BUFF3} EXP. Points!\p");
@@ -245,16 +248,16 @@ index ebf9044c5..3dc3a4fcf 100644
  	.string "It should help you, a TRAINER.$"
  
  RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
--	.string "MR. STONE: A POKÃ©MON holding that\n"
+-	.string "MR. STONE: A POKéMON holding that\n"
 -	.string "EXP. SHARE will be given some of the\l"
-+	.string "MR. STONE: If any POKÃ©MON in your party\n"
-+	.string "holds EXP. SHARE, all POKÃ©MON in the\l"
++	.string "MR. STONE: If any POKéMON in your party\n"
++	.string "holds EXP. SHARE, all POKéMON in the\l"
 +	.string "party will gain half the\l"
  	.string "EXP Points from battle.\p"
 -	.string "It will get EXP Points even if it didn't\n"
 -	.string "actually battle.\p"
  	.string "I would say EXP. SHARE is quite useful\n"
- 	.string "for raising weak POKÃ©MON.$"
+ 	.string "for raising weak POKéMON.$"
  
  RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 ```
