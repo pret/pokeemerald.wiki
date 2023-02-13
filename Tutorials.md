@@ -380,6 +380,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Lanette's PC from the Start of the Game](https://github.com/pret/pokeemerald/wiki/Change-Someone's-PC-to-Lanette's-PC-from-the-Start-of-the-Game)|⭐|<span title="GFX">🎨</span> 
 📄 [Make the Person in the Intro Match the Save File](https://github.com/pret/pokeemerald/wiki/Make-the-Person-in-the-Intro-Match-the-the-Save-File)|⭐|<span title="GFX">🎨</span> 
 📄 [Get Rid of Battery Run Dry Error Message](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Battery-Run-Dry-Error-Message)|⭐|<span title="GFX">🎨</span> 
+📄 [Fixing the aspect ratio of the Pokémon logo on the title screen](https://github.com/pret/pokeemerald/wiki/Fixing-the-aspect-ratio-of-the-Pok%C3%A9mon-logo-on-the-title-screen)|⭐|<span title="GFX">🎨</span> 
 [⬆️ Back to the top](#list)
 
 ### Battling
