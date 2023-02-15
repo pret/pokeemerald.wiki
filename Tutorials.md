@@ -146,7 +146,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Scrolling Multichoice Boxes for Scripts CHECK UPDATE](https://www.pokecommunity.com/showpost.php?p=9988938&postcount=12)|⭐⭐⭐|<span title="UI">📋</span><span title="Overworld">🌎</span> 
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10172069&postcount=95)|⭐⭐⭐|<span title="UI">📋</span><span title="Overworld">🌎</span> 
 📙 [Disable Pokémon Animations](https://www.pokecommunity.com/showpost.php?p=10239948&postcount=189)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
-📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(And on Prof. Birch's intro Pokémon](https://github.com/pret/pokeemerald/wiki/Disable-Pok%C3%A9mon-animation-on-Birch's-intro-Pok%C3%A9mon)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
+📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(And on Prof. Birch's intro Pokémon)](https://github.com/pret/pokeemerald/wiki/Disable-Pok%C3%A9mon-animation-on-Birch's-intro-Pok%C3%A9mon)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📄 [Spinda Second Frame Spot Addition](https://github.com/pret/pokeemerald/wiki/Spinda-Second-Frame-Spot-Addition)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📙 [Improving the Pace of Battles](https://www.pokecommunity.com/showpost.php?p=10266925)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📙 [Hidden Power type in summary screen](https://www.pokecommunity.com/showpost.php?p=10269132)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
