@@ -59,7 +59,6 @@ index 1cc5f829e..314d3e721 100644
  extern s32 gHpDealt;
  extern s32 gTakenDmg[MAX_BATTLERS_COUNT];
  extern u16 gLastUsedItem;
- extern u8 gUsingThiefBall;
 +extern struct BattleOddsModifierButtonPress gBallShakesBData;
  extern u8 gLastUsedAbility;
  extern u8 gBattlerAttacker;
@@ -113,7 +112,6 @@ index 7f3610f33..c5f3def92 100644
  extern const u8 BattleScript_ActionGetNear[];
  extern const u8 BattleScript_ActionThrowPokeblock[];
 +extern const u8 BattleScript_BallThrowEnd[];
- extern u8 gUsingThiefBall;
  
  #endif // GUARD_BATTLE_SCRIPTS_H
 
@@ -122,7 +120,7 @@ index f0fcee89c..13c170140 100755
 @@ -139,8 +139,11 @@ static const struct CaptureStar sCaptureStars[] =
  #define TAG_PARTICLES_TIMERBALL   55029
  #define TAG_PARTICLES_LUXURYBALL  55030
- #define TAG_PARTICLES_THIEFBALL   55031
+ #define TAG_PARTICLES_PREMIERBALL 55031
  
 +#define BALL_SHAKE_BUTTON_MULT    11  // 10 * (BALL_SHAKE_BUTTON_MULT - 10)  is the amount we multiply 
 +// our catch odds with each time the B button is successfully pressed
@@ -177,7 +175,6 @@ index 39e694937..54ff4d614 100644
  EWRAM_DATA s32 gHpDealt = 0;
  EWRAM_DATA s32 gTakenDmg[MAX_BATTLERS_COUNT] = {0};
  EWRAM_DATA u16 gLastUsedItem = 0;
- EWRAM_DATA u8 gUsingThiefBall = THIEF_BALL_NOT_USING;
 +EWRAM_DATA struct BattleOddsModifierButtonPress gBallShakesBData = {0};
  EWRAM_DATA u8 gLastUsedAbility = 0;
  EWRAM_DATA u8 gBattlerAttacker = 0;
@@ -238,8 +235,6 @@ index 38ed000e4..cbf287213 100644
 -        {
 -            BtlController_EmitBallThrowAnim(BUFFER_A, BALL_3_SHAKES_SUCCESS);
 -            MarkBattlerForControllerExec(gActiveBattler);
--            if (gUsingThiefBall == THIEF_BALL_CATCHING){
--                gUsingThiefBall = THIEF_BALL_CAUGHT;
 -            }
 -            gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
 -            SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
@@ -265,9 +260,6 @@ index 38ed000e4..cbf287213 100644
 -            MarkBattlerForControllerExec(gActiveBattler);
 -            if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
 -            {
--                if (gUsingThiefBall == THIEF_BALL_CATCHING){
--                    gUsingThiefBall = THIEF_BALL_CAUGHT;
--                }
 -                gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
 -                SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
 -
@@ -278,7 +270,6 @@ index 38ed000e4..cbf287213 100644
 -            }
 -            else // not caught
 -            {
--                gUsingThiefBall = THIEF_BALL_NOT_USING;
 -                gBattleCommunication[MULTISTRING_CHOOSER] = shakes;
 -                gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
 -            }
@@ -303,9 +294,6 @@ index 38ed000e4..cbf287213 100644
 +    u8 shakes = gBallShakesBData.shakes;
 +    if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
 +    {
-+        if (gUsingThiefBall == THIEF_BALL_CATCHING){
-+            gUsingThiefBall = THIEF_BALL_CAUGHT;
-+        }
 +        gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
 +        SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
 +
@@ -316,7 +304,6 @@ index 38ed000e4..cbf287213 100644
 +    }
 +    else // not caught
 +    {
-+        gUsingThiefBall = THIEF_BALL_NOT_USING;
 +        gBattleCommunication[MULTISTRING_CHOOSER] = shakes;
 +        gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
 +    }
