@@ -61,12 +61,13 @@ Replace:
 ## 4. Update the mapjson tool
 The tool that converts layouts.json to data needs to know what to do with these fields. Update `generate_layout_headers_text` in [tools/mapjson/mapjson.cpp](https://github.com/pret/pokeemerald/blob/master/tools/mapjson/mapjson.cpp).
 ```diff
-              << "\t.4byte " << json_to_string(layout, "primary_tileset") << "\n"
--             << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n\n";
-+             << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n"
-+             << "\t.byte " << json_to_string(layout, "border_width") << "\n"
-+             << "\t.byte " << json_to_string(layout, "border_height") << "\n"
-+             << "\t.2byte 0\n\n";
+             << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n";
+-        if (version == "firered") {
+            text << "\t.byte " << json_to_string(layout, "border_width") << "\n"
+                 << "\t.byte " << json_to_string(layout, "border_height") << "\n"
+                 << "\t.2byte 0\n";
+-        }
+        text << "\n";
 ```
 Note the `.2byte 0` is because structs are aligned to 4 byte boundaries. The new border width/height fields are 1 byte each, so we need an additional 2 bytes of padding. This may not be true if you've already made other changes to `struct MapLayout`, or if you use different sizes for the new dimension fields.
 
