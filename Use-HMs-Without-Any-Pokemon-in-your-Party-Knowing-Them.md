@@ -24,39 +24,41 @@ index 984d965f2..9e74f20fa 100644
  
 +bool8 PlayerHasMove(u16 move)
 +{
++    u16 item;
 +    switch (move)
 +    {
 +    case MOVE_SECRET_POWER:
-+        return CheckBagHasItem(ITEM_TM43, 1);
++        item = ITEM_TM43;
 +        break;
 +    case MOVE_CUT:
-+        return CheckBagHasItem(ITEM_HM01, 1);
++        item = ITEM_HM01;
 +        break;
 +    case MOVE_FLY:
-+        return CheckBagHasItem(ITEM_HM02, 1);
++        item = ITEM_HM02;
 +        break;
 +    case MOVE_SURF:
-+        return CheckBagHasItem(ITEM_HM03, 1);
++        item = ITEM_HM03;
 +        break;
 +    case MOVE_STRENGTH:
-+        return CheckBagHasItem(ITEM_HM04, 1);
++        item = ITEM_HM04;
 +        break;
 +    case MOVE_FLASH:
-+        return CheckBagHasItem(ITEM_HM05, 1);
++        item = ITEM_HM05;
 +        break;
 +    case MOVE_ROCK_SMASH:
-+        return CheckBagHasItem(ITEM_HM06, 1);
++        item = ITEM_HM06;
 +        break;
 +    case MOVE_WATERFALL:
-+        return CheckBagHasItem(ITEM_HM07, 1);
++        item = ITEM_HM07;
 +        break;
 +    case MOVE_DIVE:
-+        return CheckBagHasItem(ITEM_HM09, 1);
++        item = ITEM_HM08;
 +        break;
 +    default:
 +        return FALSE;
 +        break;
 +    }
++    return CheckBagHasItem(item, 1);
 +}
 +
  static void DisplayLearnMoveMessage(const u8 *str)
