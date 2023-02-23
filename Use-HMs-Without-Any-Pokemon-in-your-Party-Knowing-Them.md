@@ -14,249 +14,91 @@ I tested cut, rock smash, and surf. the rest follow the similar logic. If you fi
 ![pokeemerald_modern-7](https://user-images.githubusercontent.com/36523934/209584704-3dd1ef31-315e-4d2e-b459-fa9c90d1d31c.png)
 ![pokeemerald_modern-8](https://user-images.githubusercontent.com/36523934/209584711-d7588763-be93-4220-aaf8-42dadd686d43.png)
 
+```diff
+------------------------------- src/party_menu.c -------------------------------
+index 984d965f2..9e74f20fa 100644
+@@ -4695,8 +4695,51 @@ bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
+     }
+     return FALSE;
+ }
+ 
++bool8 PlayerHasMove(u16 move)
++{
++    switch (move)
++    {
++    case MOVE_SECRET_POWER:
++        return CheckBagHasItem(ITEM_TM43, 1);
++        break;
++    case MOVE_CUT:
++        return CheckBagHasItem(ITEM_HM01, 1);
++        break;
++    case MOVE_FLY:
++        return CheckBagHasItem(ITEM_HM02, 1);
++        break;
++    case MOVE_SURF:
++        return CheckBagHasItem(ITEM_HM03, 1);
++        break;
++    case MOVE_STRENGTH:
++        return CheckBagHasItem(ITEM_HM04, 1);
++        break;
++    case MOVE_FLASH:
++        return CheckBagHasItem(ITEM_HM05, 1);
++        break;
++    case MOVE_ROCK_SMASH:
++        return CheckBagHasItem(ITEM_HM06, 1);
++        break;
++    case MOVE_WATERFALL:
++        return CheckBagHasItem(ITEM_HM07, 1);
++        break;
++    case MOVE_DIVE:
++        return CheckBagHasItem(ITEM_HM09, 1);
++        break;
++    default:
++        return FALSE;
++        break;
++    }
++}
++
+ static void DisplayLearnMoveMessage(const u8 *str)
+ {
+     StringExpandPlaceholders(gStringVar4, str);
+     DisplayPartyMenuMessage(gStringVar4, TRUE);
+```
 
 ```diff
---------------------- data/scripts/field_move_scripts.inc ---------------------
-index d87f36e2e..b7c1706ca 100644
-@@ -1,11 +1,12 @@
- @ Interact with cuttable tree
- EventScript_CutTree::
- 	lockall
- 	checkpartymove MOVE_CUT
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CutWithoutPokemon
- 	setfieldeffectargument 0, VAR_RESULT
- 	bufferpartymonnick STR_VAR_1, VAR_RESULT
-+EventScript_CutTreeContinue::
- 	buffermovename STR_VAR_2, MOVE_CUT
- 	msgbox Text_WantToCut, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
- 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
-@@ -14,8 +15,16 @@ EventScript_CutTree::
- 	waitstate
- 	goto EventScript_CutTreeDown
- 	end
+--------------------------------- src/scrcmd.c ---------------------------------
+index f36987570..048853f11 100644
+@@ -1756,8 +1757,12 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
+             gSpecialVar_0x8004 = species;
+             break;
+         }
+     }
++    if (gSpecialVar_Result == PARTY_SIZE && PlayerHasMove(moveId)){  // If no mon have the move, but the player has the HM in bag, use the first mon
++            gSpecialVar_Result = 0;
++            gSpecialVar_0x8004 = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES, NULL);
++    }
+     return FALSE;
+ }
  
-+EventScript_CutWithoutPokemon::
-+	checkitem ITEM_HM01_CUT
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_CheckTreeCantCut
-+	setfieldeffectargument 0, 0
-+	bufferpartymonnick STR_VAR_1, 0
-+	goto EventScript_CutTreeContinue
-+	end
-+
- @ Use cut from party menu
- EventScript_UseCut::
- 	lockall
- 	dofieldeffect FLDEFF_USE_CUT_ON_TREE
-@@ -59,11 +68,12 @@ Text_CantCut:
- @ Interact with smashable rock
- EventScript_RockSmash::
- 	lockall
- 	checkpartymove MOVE_ROCK_SMASH
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_RockSmashWithoutPokemon
- 	setfieldeffectargument 0, VAR_RESULT
- 	bufferpartymonnick STR_VAR_1, VAR_RESULT
-+EventScript_RockSmashContinue::
- 	buffermovename STR_VAR_2, MOVE_ROCK_SMASH
- 	msgbox Text_WantToSmash, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
- 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
-@@ -72,8 +82,16 @@ EventScript_RockSmash::
- 	waitstate
- 	goto EventScript_SmashRock
- 	end
- 
-+EventScript_RockSmashWithoutPokemon::
-+	checkitem ITEM_HM06_ROCK_SMASH
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantSmashRock
-+	setfieldeffectargument 0, 0
-+	bufferpartymonnick STR_VAR_1, 0
-+	goto EventScript_RockSmashContinue
-+	end
-+
- @ Use rock smash from party menu
- EventScript_UseRockSmash::
- 	lockall
- 	dofieldeffect FLDEFF_USE_ROCK_SMASH
-@@ -122,18 +140,26 @@ Text_CantSmash:
- EventScript_StrengthBoulder::
- 	lockall
- 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
- 	checkpartymove MOVE_STRENGTH
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_StrengthWithoutPokemon
- 	setfieldeffectargument 0, VAR_RESULT
-+EventScript_StrengthContinue::
- 	msgbox Text_WantToStrength, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
- 	closemessage
- 	dofieldeffect FLDEFF_USE_STRENGTH
- 	waitstate
- 	goto EventScript_ActivateStrength
- 	end
- 
-+EventScript_StrengthWithoutPokemon::
-+	checkitem ITEM_HM04_STRENGTH
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantStrength
-+	setfieldeffectargument 0, 0
-+	goto EventScript_StrengthContinue
-+	end
-+
- EventScript_UseStrength::
- 	lockall
- 	dofieldeffect FLDEFF_USE_STRENGTH
- 	waitstate
-@@ -181,17 +207,27 @@ Text_StrengthActivated:
- 
- EventScript_UseWaterfall::
- 	lockall
- 	checkpartymove MOVE_WATERFALL
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_WaterfallWithoutPokemon
- 	bufferpartymonnick STR_VAR_1, VAR_RESULT
- 	setfieldeffectargument 0, VAR_RESULT
-+EventScript_WaterfallContinue::
- 	msgbox Text_WantToWaterfall, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
- 	msgbox Text_MonUsedWaterfall, MSGBOX_DEFAULT
- 	dofieldeffect FLDEFF_USE_WATERFALL
- 	goto EventScript_EndWaterfall
- 
-+EventScript_WaterfallWithoutPokemon::
-+	checkitem ITEM_HM07_WATERFALL
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantWaterfall
-+	bufferpartymonnick STR_VAR_1, 0
-+	setfieldeffectargument 0, 0
-+	goto EventScript_WaterfallContinue
-+	end
-+
-+
- EventScript_CannotUseWaterfall::
- 	lockall
- 
- EventScript_CantWaterfall::
-@@ -214,19 +250,28 @@ Text_MonUsedWaterfall:
- 
- EventScript_UseDive::
- 	lockall
- 	checkpartymove MOVE_DIVE
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_DiveWithoutPokemon
- 	bufferpartymonnick STR_VAR_1, VAR_RESULT
- 	setfieldeffectargument 0, VAR_RESULT
-+EventScript_DiveContinue::
- 	setfieldeffectargument 1, 1
- 	msgbox Text_WantToDive, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_EndDive
- 	msgbox Text_MonUsedDive, MSGBOX_DEFAULT
- 	dofieldeffect FLDEFF_USE_DIVE
- 	goto EventScript_EndDive
- 	end
- 
-+EventScript_DiveWithoutPokemon::
-+	checkitem ITEM_HM08_DIVE
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantDive
-+	bufferpartymonnick STR_VAR_1, 0
-+	setfieldeffectargument 0, 0
-+	goto EventScript_DiveContinue
-+	end
-+
- EventScript_CantDive::
- 	msgbox Text_CantDive, MSGBOX_DEFAULT
- 	releaseall
- 	end
-@@ -237,19 +282,29 @@ EventScript_EndDive::
- 
- EventScript_UseDiveUnderwater::
- 	lockall
- 	checkpartymove MOVE_DIVE
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_DiveUnderwaterWithoutPokemon
- 	bufferpartymonnick STR_VAR_1, VAR_RESULT
- 	setfieldeffectargument 0, VAR_RESULT
-+EventScript_DiveUnderwaterContinue::
- 	setfieldeffectargument 1, 1
- 	msgbox Text_WantToSurface, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_EndSurface
- 	msgbox Text_MonUsedDive, MSGBOX_DEFAULT
- 	dofieldeffect FLDEFF_USE_DIVE
- 	goto EventScript_EndSurface
- 	end
- 
-+EventScript_DiveUnderwaterWithoutPokemon::
-+	checkitem ITEM_HM08_DIVE
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantSurface
-+	bufferpartymonnick STR_VAR_1, 0
-+	setfieldeffectargument 0, 0
-+	goto EventScript_DiveContinue
-+	end
-+
-+
- EventScript_CantSurface::
- 	lockall
- 	msgbox Text_CantSurface, MSGBOX_DEFAULT
- 	goto EventScript_EndSurface
+ bool8 ScrCmd_addmoney(struct ScriptContext *ctx)
+```
 
-------------------------- data/scripts/secret_base.inc -------------------------
-index 918a9d630..5a9113dbb 100644
-@@ -28,8 +28,11 @@ SecretBase_EventScript_CheckEntrance::
- 	special GetSecretBaseTypeInFrontOfPlayer
- 	special CheckPlayerHasSecretBase
- 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_AlreadyHasSecretBase
- 	checkpartymove MOVE_SECRET_POWER
-+	goto_if_lt VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_EventScript_CheckEntranceCont
-+	setvar VAR_RESULT, 0
-+SecretBase_EventScript_EventScript_CheckEntranceCont::
- 	setfieldeffectargument 0, VAR_RESULT
- 	buffermovename STR_VAR_2, MOVE_SECRET_POWER
- 	goto_if_eq VAR_0x8007, SECRET_BASE_RED_CAVE, SecretBase_EventScript_Cave
- 	goto_if_eq VAR_0x8007, SECRET_BASE_BROWN_CAVE, SecretBase_EventScript_Cave
-@@ -186,9 +189,11 @@ SecretBase_EventScript_EnterPlayersBase::
- 	end
- 
- SecretBase_EventScript_AlreadyHasSecretBase::
- 	checkpartymove MOVE_SECRET_POWER
--	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_NoSecretPower
-+	goto_if_lt VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_AlreadyHasSecretBaseCont
-+	setvar VAR_RESULT, 0
-+SecretBase_EventScript_AlreadyHasSecretBaseCont::
- 	setfieldeffectargument 0, VAR_RESULT
- 	setorcopyvar VAR_0x8004, VAR_RESULT
- 	lockall
- 	special GetSecretBaseNearbyMapName
+```diff
+----------------------------- include/party_menu.h -----------------------------
+index b53bcb5c3..b49e44b90 100644
+@@ -54,8 +54,9 @@ void ItemUseCB_PPRecovery(u8 taskId, TaskFunc task);
+ void ItemUseCB_PPUp(u8 taskId, TaskFunc task);
+ u16 ItemIdToBattleMoveId(u16 item);
+ bool8 IsMoveHm(u16 move);
+ bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
++bool8 PlayerHasMove(u16 move);
+ void ItemUseCB_TMHM(u8 taskId, TaskFunc task);
+ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
+ void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
+ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task);
+```
 
----------------------------- data/scripts/surf.inc ----------------------------
-index edb116f99..77a97bb97 100644
-@@ -1,9 +1,10 @@
- EventScript_UseSurf::
- 	checkpartymove MOVE_SURF
--	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_EndUseSurf
-+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_SurfWithoutPokemon
- 	bufferpartymonnick STR_VAR_1, VAR_RESULT
- 	setfieldeffectargument 0, VAR_RESULT
-+EventScript_SurfContinue::
- 	lockall
- 	msgbox gText_WantToUseSurf, MSGBOX_YESNO
- 	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
- 	msgbox gText_PlayerUsedSurf, MSGBOX_DEFAULT
-@@ -11,4 +12,14 @@ EventScript_UseSurf::
- EventScript_ReleaseUseSurf::
- 	releaseall
- EventScript_EndUseSurf::
- 	end
-+
-+EventScript_SurfWithoutPokemon::
-+	checkitem ITEM_HM03_SURF
-+	goto_if_eq VAR_RESULT, FALSE, EventScript_EndUseSurf
-+	bufferpartymonnick STR_VAR_1, 0
-+	setfieldeffectargument 0, 0
-+	goto EventScript_SurfContinue
-+	end
-+
-+
-
+```diff
 -------------------------- src/field_control_avatar.c --------------------------
 index 3fb9be576..6b7ee9e35 100644
 @@ -34,8 +34,9 @@
@@ -264,7 +106,7 @@ index 3fb9be576..6b7ee9e35 100644
  #include "constants/map_types.h"
  #include "constants/songs.h"
  #include "constants/trainer_hill.h"
-+#include "constants/ITEMS.h"
++#include "constants/items.h"
  
  static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
  static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
