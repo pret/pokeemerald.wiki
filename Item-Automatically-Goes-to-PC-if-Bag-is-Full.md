@@ -7,14 +7,17 @@ By devolov
 ----------------------------- asm/macros/event.inc -----------------------------
 index 76dc9a839..ac3bd3e62 100644
 @@ -1734,8 +1734,16 @@
- 	.macro zerofanfare
- 	.byte 0xe3
- 	.endm
+	.macro bufferitemnameplural stringVarId:req, item:req, quantity:req
+	.byte 0xe2
+	stringvar \stringVarId
+	.2byte \item
+	.2byte \quantity
+	.endm
  
 +	@ Checks if the player has enough space in their PC to hold quantity more of the specified item. Sets VAR_RESULT to
 +	@ TRUE if there is room, or FALSE is there is no room.
 +	.macro checkpcspace itemId:req, quantity=1
-+	.byte 0xe4
++	.byte 0xe3
 +	.2byte \itemId
 +	.2byte \quantity
 +	.endm
@@ -32,8 +35,7 @@ index 7578b6832..41e233e71 100644
  	.4byte ScrCmd_warpwhitefade             @ 0xe0
  	.4byte ScrCmd_buffercontestname         @ 0xe1
  	.4byte ScrCmd_bufferitemnameplural      @ 0xe2
- 	.4byte ScrCmd_zerofanfare               @ 0xe3
-+	.4byte ScrCmd_checkpcspace              @ 0xe4
++	.4byte ScrCmd_checkpcspace              @ 0xe3
  
  gScriptCmdTableEnd::
  	.4byte ScrCmd_nop
