@@ -440,7 +440,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Delete save file](https://www.pokecommunity.com/showpost.php?p=10264952)|⭐|<span title="Code">💻</span> 
 📙 [Remove Pokemon Data Encryption](https://www.pokecommunity.com/showpost.php?p=10114674)|⭐|<span title="Code">💻</span> 
 📙 [Saveblock Cleansing](https://www.pokecommunity.com/showpost.php?p=10168472)|⭐|<span title="Code">💻</span> 
-📙 [Faster Soft Resets](https://www.pokecommunity.com/showpost.php?p=10414167)|⭐|<span title="Code">💻</span> 
+📙 [Faster Soft Resets](https://www.pokecommunity.com/showpost.php?p=10414167)|⭐|<span title="Code">💻</span>
+📄 [How to Support Backwards Compatibility](https://github.com/pret/pokeemerald/wiki/How-to-Support-Backwards-Compatibility )|⭐⭐|<span title="Code">💻</span> 
 📄 [Version Identification](https://github.com/pret/pokeemerald/wiki/Adding-Support-for-Connectivity-with-Other-Hacks-Whilst-Maintaining-Connectivity-with-Vanilla)|⭐|<span title="Code">💻</span> 
 📄 [Enable trade with FRLG without beating the game](https://github.com/pret/pokeemerald/wiki/Enable-trade-with-FRLG-without-beating-the-game)|⭐|<span title="Code">💻</span> 
 📄 [Extra save space with two lines of code](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-two-lines-of-code)|⭐|<span title="Code">💻</span> 
