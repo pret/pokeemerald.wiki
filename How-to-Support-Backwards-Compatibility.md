@@ -360,7 +360,7 @@ Structs that are not changed can be directly assigned:
 
 Finally, one last consideration: One of the most common changes between versions is changes in maps. And the save game keeps a lot of information about the current map view so that the game can resume right where the player left off, including event object locations/templates and even map tiles around the player. If your player loads up in a changed map and starts walking around, they may find themselves stuck, with the location where they were loaded up a strange vestige of the last version of the game.
 
-Because of this, it's best if we don't let the game use that data when it loads up, so it loads up a fresh copy of the map. But we can't guarantee that the player saved someplace that didn't change either, so we can't just load up wherever the player saved.
+Because of this, it's best if we don't let the game use that data when it loads up, so it loads up a fresh copy of the map. But we can't guarantee that the player saved someplace that didn't change; we don't want them loading up into a newly built wall or out of bounds somewhere! So we can't just load up wherever the player saved.
 
 So instead, we're going to use the game's already built-in "Continue Game Warp" that gets used after the player enters the Hall of Fame:
 
@@ -374,7 +374,7 @@ This will put the player back at the last heal location they've used, as if they
 Remember to return `TRUE` at the bottom of the function, so that the `UpdateSaveFile` function knows the update worked! Or return `FALSE` at any point if the update fails for whatever reason (just know that that'll mean your players' save files won't survive the version update).
 
 
-# Step 5: One last thing
+# Step 6: One last thing
 
 Everything is in place, but there's one last thing we need to fix before you go ripping out all your most hated and unwanted Emerald features [insert shaking fist at the Walda phrases].
 
