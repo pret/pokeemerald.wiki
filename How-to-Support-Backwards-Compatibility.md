@@ -241,7 +241,7 @@ We grab the version from the already loaded save block. Next, we make some space
     sOldSaveBlock = AllocZeroed(SECTOR_DATA_SIZE * NUM_SECTORS_PER_SLOT);
 ```
 
-We're going to copy the way `UpdateSaveAddresses` loads the save data into RAM and use it to load the save block into the heap. (There's probably a better way to do this, but this is good enough for our use right now.)
+We're going to copy the way `UpdateSaveAddresses` loads the save data into RAM and use it to load the save block into the heap. (There's probably a better way to assign the data pointers, but this is good enough for our use right now.)
 
 ```c
     {
