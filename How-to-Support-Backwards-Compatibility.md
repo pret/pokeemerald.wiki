@@ -450,8 +450,15 @@ The more correct way to fix this is to make it so only the verification checksum
 # The end
 
 And that's it! That's the basics of doing save versioning and backwards compatibility. 
+
+Things to remember:
 - Going forward, you'll want to make a new save version at least every time you release with any changes to the save block. 
 - The functions which update the save block should be updated to always make the old version into the latest version, so someone with a save version 3 behind the current version can still migrate their save forward to the latest version. (You could set up incremental updates from one version to the next, but beware that that'll require more heap space and processor time to update things.)
+- If you shuffle maps around in your ROM, remember that the save file saves the `lastHealLocation` as a map warp and not a heal location id. You will probably want to keep a map of where the previous heal locations were so you can map the heal locations to the new map warps on upgrade. (And do this before you set the continue game warp to the last heal location.)
+    - If all else fails, you can just set the heal location to the player's bedroom or something.
+- If you decide to change the IDs of things, like pokemon species IDs or item IDs, between save versions, be ready to map all of those from save-to-save. I'd probably do it as a big look-up table, where you index into the table with the original id and retrieve the new ID.
+- Be wary of how the meaning of variables or flags can change between saves.
+    - Remember that it's a pretty common practice in game design to make quest state IDs jump by 100 each step, so that it's easier to insert a state in the middle if you need to fix something.
 
 Once again, if you want an example, [my branch is there to peruse](https://github.com/tustin2121/pokeemerald/tree/examples/save-versioning). Happy coding!
 
