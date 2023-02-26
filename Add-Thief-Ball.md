@@ -100,17 +100,6 @@ index e3e0cb7ea..54c0e6785 100644
  
  extern const struct SpriteTemplate gUnusedBattleInitSprite;
 
---------------------------- include/battle_scripts.h ---------------------------
-index cf39de3c4..7f3610f33 100644
-@@ -221,6 +221,7 @@ extern const u8 BattleScript_TrainerBallBlock[];
- extern const u8 BattleScript_RunByUsingItem[];
- extern const u8 BattleScript_ActionWatchesCarefully[];
- extern const u8 BattleScript_ActionGetNear[];
- extern const u8 BattleScript_ActionThrowPokeblock[];
-+extern u8 gUsingThiefBall;
- 
- #endif // GUARD_BATTLE_SCRIPTS_H
-
 -------------------------- include/constants/battle.h --------------------------
 index ac83feb3a..462fc3812 100644
 @@ -97,8 +97,14 @@
@@ -137,10 +126,11 @@ index 56e45cb8e..18d495d79 100644
  #define STRINGID_PLAYERLOSTTOENEMYTRAINER   381
  #define STRINGID_PLAYERPAIDPRIZEMONEY       382
 +#define STRINGID_CANTWITHTHIEF              383
-+#define STRINGID_GOTCHAPKMNCAUGHTNOBGM      384
++#define STRINGID_TOOMANYWITNESSES           384
++#define STRINGID_GOTCHAPKMNCAUGHTNOBGM      385
  
 -#define BATTLESTRINGS_COUNT                 383
-+#define BATTLESTRINGS_COUNT                 385
++#define BATTLESTRINGS_COUNT                 386
  
  // This is the string id that gBattleStringsTable starts with.
  // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,
@@ -418,6 +408,7 @@ index 8ec34b0fe..dfad229c0 100644
  static const u8 sText_TrainerBlockedBall[] = _("The TRAINER blocked the BALL!");
  static const u8 sText_DontBeAThief[] = _("Don't be a thief!");
 +static const u8 sText_CantWithThief[] = _("Thief balls don't work in\nthis kind of battle!");
++static const u8 sText_TooManyWitnesses[] = _("There's too many\nwitnesses...");
  static const u8 sText_ItDodgedBall[] = _("It dodged the thrown BALL!\nThis POKÃ©MON can't be caught!");
  static const u8 sText_YouMissedPkmn[] = _("You missed the POKÃ©MON!");
  static const u8 sText_PkmnBrokeFree[] = _("Oh, no!\nThe POKÃ©MON broke free!");
@@ -438,6 +429,7 @@ index 8ec34b0fe..dfad229c0 100644
      [STRINGID_PLAYERLOSTTOENEMYTRAINER - BATTLESTRINGS_TABLE_START] = sText_PlayerLostToEnemyTrainer,
      [STRINGID_PLAYERPAIDPRIZEMONEY - BATTLESTRINGS_TABLE_START] = sText_PlayerPaidPrizeMoney,
 +    [STRINGID_CANTWITHTHIEF - BATTLESTRINGS_TABLE_START] = sText_CantWithThief,
++    [STRINGID_TOOMANYWITNESSES - BATTLESTRINGS_TABLE_START] = sText_TooManyWitnesses,
 +    [STRINGID_GOTCHAPKMNCAUGHTNOBGM - BATTLESTRINGS_TABLE_START] = sText_GotchaPkmnCaughtNoBgm,
  };
  
@@ -833,8 +825,11 @@ index b7f0f693f..d1881fcf0 100644
  	printstring STRINGID_DONTBEATHIEF
 +	goto BattleScript_TrainerBallBlockEnd
 +BattleScript_TrainerBallBlockThiefBall::
-+	printstring STRINGID_CANTWITHTHIEF
 +	setbyte gUsingThiefBall, THIEF_BALL_NOT_USING
++	printstring STRINGID_CANTWITHTHIEF
++	jumpifnotbattletype BATTLE_TYPE_DOUBLE, BattleScript_TrainerBallBlockEnd
++	waitmessage B_WAIT_TIME_LONG
++	printstring STRINGID_TOOMANYWITNESSES
 +BattleScript_TrainerBallBlockEnd::
  	waitmessage B_WAIT_TIME_LONG
  	finishaction
