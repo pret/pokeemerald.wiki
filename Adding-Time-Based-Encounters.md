@@ -37,7 +37,7 @@ All the encounter groups (note that an encounter group can have up to 5 encounte
 
 At the moment, the first one (being _gRoute101_Morning _in this case) will be the only one accessible by the game, to fix that we need to edit the **GetCurrentMapWildMonHeaderId()** function in _src/wild_encounter.c_.
 
-In summary, what that function does is to loop through all the encounter groups, if it encounters an undefined map group, it stops. It'll continue looping till it reaches the current map our player is in. Here, it will check if the current map is Altering Cave (since it has up to 9 encounter groups, see **NUM_ALTERING_CAVE_TABLES**), if so it shifts the index forward (depending on the value of **VAR_ALTERING_CAVE_WILD_SET**) to the seperate encounter table. The function then returns the index to the required encounter group.
+In summary, what that function does is to loop through all the encounter groups, if it encounters an undefined map group, it stops. It'll continue looping till it reaches the current map our player is in. Here, it will check if the current map is Altering Cave (since it has up to 8 encounter groups, see **NUM_ALTERING_CAVE_TABLES**), if so it shifts the index forward (depending on the value of **VAR_ALTERING_CAVE_WILD_SET**) to the seperate encounter table. The function then returns the index to the required encounter group.
 
 We're going to do something similar to the Altering Cave check but with the variable we made instead. This makes it very easy to switch between encounter groups when needed. Add these 2 lines just before the Altering Cave check:
 
