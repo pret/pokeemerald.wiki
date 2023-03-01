@@ -310,7 +310,7 @@ index d81b532c5..f0fcee89c 100755
      [BALL_TIMER]   = 5,
      [BALL_LUXURY]  = 4,
 -    [BALL_PREMIER] = 4,
-+    [BALL_THIEF] = 4,
++    [BALL_THIEF]   = 4,
  };
  
  static const TaskFunc sBallParticleAnimationFuncs[POKEBALL_COUNT] =
@@ -701,7 +701,6 @@ index b22577455..b8605454e 100644
  
              BtlController_EmitBallThrowAnim(BUFFER_A, shakes);
              MarkBattlerForControllerExec(gActiveBattler);
--
              if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
              {
 +                if (gUsingThiefBall == THIEF_BALL_CATCHING){
@@ -762,7 +761,7 @@ index b22577455..b8605454e 100644
      case 0:
          BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
          gBattleCommunication[0]++;
--        break;
+         break;
      case 1:
          if (!gPaletteFade.active)
          {
@@ -866,7 +865,6 @@ index b28b41f3b..59c07b924 100644
  #include "constants/songs.h"
  #include "constants/trainers.h"
  #include "cable_club.h"
-+#include "new_game.h"
  
  extern const struct BgTemplate gBattleBgTemplates[];
  extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -1010,7 +1008,6 @@ index b28b41f3b..59c07b924 100644
              case 0:
              {
                  const struct TrainerMonNoItemDefaultMoves *partyData = gTrainers[trainerNum].party.NoItemDefaultMoves;
--
 +                if (checkStolenPokemon(trainerNum, partyData[i].species) & VarGet(VAR_RIVAL_PKMN_STOLE)){
 +                    continue;
 +                }
@@ -1098,7 +1095,6 @@ index b28b41f3b..59c07b924 100644
                  personalityValue += nameHash << 8;
                  fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
 -                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
--
 +                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_PRESET, fixedOTID);
 +                SetMonData(&party[i], MON_DATA_OT_GENDER, &otGender);
 +                SetMonData(&party[i], MON_DATA_OT_NAME, gTrainers[trainerNum].trainerName);
