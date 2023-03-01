@@ -302,6 +302,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding new event object or overworld sprites](https://github.com/pret/pokeemerald/wiki/Adding-new-event-object-or-overworld-sprites)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Surviving Poison Outside of Battle with 1HP](https://www.pokecommunity.com/showpost.php?p=10068565&postcount=32)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Implement a metatile behavior for Feebas encounters](https://www.pokecommunity.com/showpost.php?p=10343498)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
+📄 [Fish Will Now Always Get on Hook](https://github.com/pret/pokeemerald/wiki/Fish-Will-Now-Always-Get-on-Hook)|⭐|<span title="Overworld">🌎</span> 
 📄 [Allow Feebas Fishing Anywhere in Route 119](https://github.com/pret/pokeemerald/wiki/Allow-Feebas-to-be-caught-on-any-Valid-Fishing-Spot-in-Route-119-rather-than-only-Three)|⭐|<span title="Overworld">🌎</span> 
 📙 [Let a Pokémon Forget Any Move](https://www.pokecommunity.com/showpost.php?p=10182839&postcount=119)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Scripted Evolution](https://www.pokecommunity.com/showpost.php?p=10552961&postcount=414)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
