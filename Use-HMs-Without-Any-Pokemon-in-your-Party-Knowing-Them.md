@@ -1,11 +1,13 @@
-By devolov
+By devolov  
+If you find a bug, message me in Discord (devolov#4853).
 
 **Goal:** Make it so all HMs can be used without a Pokemon knowing them.  
 If a Pokemon in your party knows the move, then the game will behave as normal.  
 If not, then the game will check if the player has that HM in their item pocket. If so, it'll pretend the first Pokemon in your party does and continue.    
 
-**Warning:** Not tested on all HMs.
-I tested cut, rock smash, and surf. the rest follow the similar logic. If you find a bug, please update the Wiki and message me in Discord (devolov#4853).
+[Any Pokemon can Use Field Move so Long as HM is in Bag](#any-pokemon-can-use-field-move-so-long-as-hm-is-in-bag)  
+[Only Pokemon that can Learn HM can Use Field Move so Long as HM is in Bag](#only-pokemon-that-can-learn-hm-can-use-field-move-so-long-as-hm-is-in-bag)  
+[Pokemon who can Learn Fly and Flash Can Use it if the HM is in the Bag](#flash-and-fly-arent-included-they-behave-differently-for-those-i-followed-this-tutorial-that-scyrousfx-did-a-great-job-making-but-the-tutorial-doesnt-include-an-hm-checking-the-bag-so-i-added-it)
 
 
 ![pokeemerald_modern-4](https://user-images.githubusercontent.com/36523934/209584693-6b9bc673-2d8d-47c2-8301-a47c6c45927e.png)
@@ -14,6 +16,7 @@ I tested cut, rock smash, and surf. the rest follow the similar logic. If you fi
 ![pokeemerald_modern-7](https://user-images.githubusercontent.com/36523934/209584704-3dd1ef31-315e-4d2e-b459-fa9c90d1d31c.png)
 ![pokeemerald_modern-8](https://user-images.githubusercontent.com/36523934/209584711-d7588763-be93-4220-aaf8-42dadd686d43.png)
 
+## Any Pokemon can Use Field Move so Long as HM is in Bag
 ```diff
 ------------------------------- src/party_menu.c -------------------------------
 index 984d965f2..9e74f20fa 100644
@@ -68,6 +71,21 @@ index 984d965f2..9e74f20fa 100644
 ```
 
 ```diff
+----------------------------- include/party_menu.h -----------------------------
+index b53bcb5c3..b49e44b90 100644
+@@ -54,8 +54,9 @@ void ItemUseCB_PPRecovery(u8 taskId, TaskFunc task);
+ void ItemUseCB_PPUp(u8 taskId, TaskFunc task);
+ u16 ItemIdToBattleMoveId(u16 item);
+ bool8 IsMoveHm(u16 move);
+ bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
++bool8 PlayerHasMove(u16 move);
+ void ItemUseCB_TMHM(u8 taskId, TaskFunc task);
+ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
+ void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
+ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task);
+```
+
+```diff
 --------------------------------- src/scrcmd.c ---------------------------------
 index f36987570..048853f11 100644
 @@ -1756,8 +1757,12 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
@@ -83,21 +101,6 @@ index f36987570..048853f11 100644
  }
  
  bool8 ScrCmd_addmoney(struct ScriptContext *ctx)
-```
-
-```diff
------------------------------ include/party_menu.h -----------------------------
-index b53bcb5c3..b49e44b90 100644
-@@ -54,8 +54,9 @@ void ItemUseCB_PPRecovery(u8 taskId, TaskFunc task);
- void ItemUseCB_PPUp(u8 taskId, TaskFunc task);
- u16 ItemIdToBattleMoveId(u16 item);
- bool8 IsMoveHm(u16 move);
- bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
-+bool8 PlayerHasMove(u16 move);
- void ItemUseCB_TMHM(u8 taskId, TaskFunc task);
- void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
- void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
- void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task);
 ```
 
 ```diff
@@ -125,8 +128,144 @@ index 3fb9be576..6b7ee9e35 100644
      if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
 ```
 
+## Only Pokemon that can Learn HM can Use Field Move so Long as HM is in Bag
 
-Flash and Fly aren't included. They behave differently. For those, I followed [this tutorial](https://www.pokecommunity.com/showpost.php?p=10420068) that [ScyrousFX](https://www.pokecommunity.com/member.php?u=980149) did a great job making. But the tutorial doesn't include an HM checking the bag, so I added it.
+```diff
+------------------------------- src/party_menu.c -------------------------------
+index 984d965f2..c180c93dc 100644
+@@ -4695,8 +4695,51 @@ bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
+     }
+     return FALSE;
+ }
+ 
++int MoveToHM(u16 move)
++{
++    u8 i;
++    int item;
++    switch (move)
++    {
++    case MOVE_SECRET_POWER:
++        item = ITEM_TM43;
++        break;
++    case MOVE_CUT:
++        item = ITEM_HM01;
++        break;
++    case MOVE_FLY:
++        item = ITEM_HM02;
++        break;
++    case MOVE_SURF:
++        item = ITEM_HM03;
++        break;
++    case MOVE_STRENGTH:
++        item = ITEM_HM04;
++        break;
++    case MOVE_FLASH:
++        item = ITEM_HM05;
++        break;
++    case MOVE_ROCK_SMASH:
++        item = ITEM_HM06;
++        break;
++    case MOVE_WATERFALL:
++        item = ITEM_HM07;
++        break;
++    case MOVE_WHIRLPOOL:
++        item = ITEM_HM08;
++        break;
++    case MOVE_DIVE:
++        item = ITEM_HM09;
++        break;
++    default:
++        item = 0;
++        break;
++    }
++    return item;
++}
++
+ static void DisplayLearnMoveMessage(const u8 *str)
+ {
+     StringExpandPlaceholders(gStringVar4, str);
+     DisplayPartyMenuMessage(gStringVar4, TRUE);
+```
+
+```diff
+----------------------------- include/party_menu.h -----------------------------
+index b53bcb5c3..1ae49e1da 100644
+@@ -54,8 +54,9 @@ void ItemUseCB_PPRecovery(u8 taskId, TaskFunc task);
+ void ItemUseCB_PPUp(u8 taskId, TaskFunc task);
+ u16 ItemIdToBattleMoveId(u16 item);
+ bool8 IsMoveHm(u16 move);
+ bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
++int MoveToHM(u16 move);
+ void ItemUseCB_TMHM(u8 taskId, TaskFunc task);
+ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
+ void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
+ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task);
+```
+
+```diff
+--------------------------------- src/scrcmd.c ---------------------------------
+index f36987570..5ed43b140 100644
+@@ -51,8 +51,9 @@
+ #include "tv.h"
+ #include "window.h"
+ #include "constants/event_objects.h"
+ #include "constants/text.h"
++#include "constants/items.h"
+ 
+ typedef u16 (*SpecialFunc)(void);
+ typedef void (*NativeFunc)(void);
+ 
+@@ -1756,8 +1757,23 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
+             gSpecialVar_0x8004 = species;
+             break;
+         }
+     }
++    if (gSpecialVar_Result == PARTY_SIZE && (CheckBagHasItem(MoveToHM(moveId))){
++        for (i = 0; i < PARTY_SIZE; i++)
++        {
++            u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
++            if (!species)
++                break;
++            if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && CanMonLearnTMHM(&gPlayerParty[i], MoveToHM(moveId) - ITEM_TM01))
++            {
++                gSpecialVar_Result = i;
++                gSpecialVar_0x8004 = species;
++                break;
++            }
++        }
++    }
+     return FALSE;
+ }
+ 
+ bool8 ScrCmd_addmoney(struct ScriptContext *ctx)
+```
+
+```diff
+-------------------------- src/field_control_avatar.c --------------------------
+index 3fb9be576..6b7ee9e35 100644
+@@ -34,8 +34,9 @@
+ #include "constants/field_poison.h"
+ #include "constants/map_types.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
++#include "constants/items.h"
+ 
+ static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
+ static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
+ 
+@@ -470,9 +471,9 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
+ }
+ 
+ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
+ {
+-    if (PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
++    if ((PartyHasMonWithSurf() == TRUE || CheckBagHasItem(ITEM_HM03_SURF ,1)) && IsPlayerFacingSurfableFishableWater() == TRUE)
+         return EventScript_UseSurf;
+ 
+     if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
+```
+
+## Flash and Fly aren't included. They behave differently. For those, I followed [this tutorial](https://www.pokecommunity.com/showpost.php?p=10420068) that [ScyrousFX](https://www.pokecommunity.com/member.php?u=980149) did a great job making. But the tutorial doesn't include an HM checking the bag, so I added it.
 ```diff
 ------------------------------- src/party_menu.c -------------------------------
 index eef081849..920f672a8 100755
