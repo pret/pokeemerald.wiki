@@ -7,7 +7,7 @@ If not, then the game will check if the player has that HM in their item pocket.
 
 [Any Pokemon can Use Field Move so Long as HM is in Bag](#any-pokemon-can-use-field-move-so-long-as-hm-is-in-bag)  
 [Only Pokemon that can Learn HM can Use Field Move so Long as HM is in Bag](#only-pokemon-that-can-learn-hm-can-use-field-move-so-long-as-hm-is-in-bag)  
-[Pokemon who can Learn Fly and Flash Can Use it if the HM is in the Bag](#flash-and-fly-arent-included-they-behave-differently-for-those-i-followed-this-tutorial-that-scyrousfx-did-a-great-job-making-but-the-tutorial-doesnt-include-an-hm-checking-the-bag-so-i-added-it)
+[Pokemon who can Learn Fly and Flash Can Use it if the HM is in the Bag](##fly-still-needs-to-be-added-in)
 
 
 ![pokeemerald_modern-4](https://user-images.githubusercontent.com/36523934/209584693-6b9bc673-2d8d-47c2-8301-a47c6c45927e.png)
@@ -126,6 +126,33 @@ index 3fb9be576..6b7ee9e35 100644
          return EventScript_UseSurf;
  
      if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
+```
+
+```diff
+------------------------------- src/overworld.c -------------------------------
+index d59417232..326f9073a 100644
+@@ -65,8 +65,10 @@
+ #include "constants/region_map_sections.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+ #include "constants/weather.h"
++#include "item.h"
++#include "constants/items.h"
+ 
+ struct CableClubPlayer
+ {
+     u8 playerId;
+@@ -972,8 +974,10 @@ bool32 Overworld_IsBikingAllowed(void)
+ // Flash level of 7 is the smallest flash radius
+ // Flash level of 8 is fully black
+ void SetDefaultFlashLevel(void)
+ {
++    if (CheckBagHasItem(ITEM_HM05_FLASH ,1))
++        FlagSet(FLAG_SYS_USE_FLASH);
+     if (!gMapHeader.cave)
+         gSaveBlock1Ptr->flashLevel = 0;
+     else if (FlagGet(FLAG_SYS_USE_FLASH))
+         gSaveBlock1Ptr->flashLevel = 1;
 ```
 
 ## Only Pokemon that can Learn HM can Use Field Move so Long as HM is in Bag
@@ -265,7 +292,63 @@ index 3fb9be576..6b7ee9e35 100644
      if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
 ```
 
-## Flash and Fly aren't included. They behave differently. For those, I followed [this tutorial](https://www.pokecommunity.com/showpost.php?p=10420068) that [ScyrousFX](https://www.pokecommunity.com/member.php?u=980149) did a great job making. But the tutorial doesn't include an HM checking the bag, so I added it.
+```diff
+------------------------------- src/overworld.c -------------------------------
+index d43a1f964..20199397e 100644
+@@ -70,8 +70,10 @@
+ #include "constants/region_map_sections.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+ #include "constants/weather.h"
++#include "item.h"
++#include "constants/items.h"
+ 
+ struct CableClubPlayer
+ {
+     u8 playerId;
+@@ -177,8 +179,9 @@ static void FieldClearVBlankHBlankCallbacks(void);
+ static void TransitionMapMusic(void);
+ static u8 GetAdjustedInitialTransitionFlags(struct InitialPlayerAvatarState *, u16, u8);
+ static u8 GetAdjustedInitialDirection(struct InitialPlayerAvatarState *, u8, u16, u8);
+ static u16 GetCenterScreenMetatileBehavior(void);
++static bool8 CanLearnFlashInParty(void);
+ void InitMapView(void);
+ 
+ // IWRAM bss vars
+ static void *sUnusedOverworldCallback;
+@@ -1067,13 +1070,25 @@ bool32 Overworld_IsBikingAllowed(void)
+     else
+         return TRUE;
+ }
+ 
++static bool8 CanLearnFlashInParty(void)
++{
++    u8 i;
++    for (i = 0; i < PARTY_SIZE; i++)
++    {
++        if (!GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL))
++            break;
++        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && CanMonLearnTMHM(&gPlayerParty[i], ITEM_HM05 - ITEM_TM01))
++            return TRUE;
++    }
++}
++
+ void SetDefaultFlashLevel(void)
+ {
++    if (CheckBagHasItem(ITEM_HM05_FLASH ,1) && CanLearnFlashInParty())
++        FlagSet(FLAG_SYS_USE_FLASH);
+     if (!gMapHeader.cave)
+         gSaveBlock1Ptr->flashLevel = 0;
+     else if (FlagGet(FLAG_SYS_USE_FLASH))
+         gSaveBlock1Ptr->flashLevel = 1;
+     else
+         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel - 1;
+ }
+```
+
+## Fly Still Needs to be Added in.  
+Also, Flash needs to be used on Registeel's tomb.  
+For those, I followed [this tutorial](https://www.pokecommunity.com/showpost.php?p=10420068) that [ScyrousFX](https://www.pokecommunity.com/member.php?u=980149) did a great job making. But the tutorial doesn't include an HM checking the bag, so I added it.
 ```diff
 ------------------------------- src/party_menu.c -------------------------------
 index eef081849..920f672a8 100755
@@ -275,8 +358,10 @@ index eef081849..920f672a8 100755
              if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == sFieldMoves[j])
              {
 -                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
-+                if (sFieldMoves[j] != MOVE_FLY){ // If Mon already knows FLY, prevent it from being added to action list
-+                    if (sFieldMoves[j] != MOVE_FLASH){ // If Mon already knows FLASH, prevent it from being added to action list
++                // If Mon already knows FLY and the HM is in the bag, prevent it from being added to action list
++                if (sFieldMoves[j] != MOVE_FLASH || !CheckBagHasItem(ITEM_HM05_FLASH, 1)){
++                    // If Mon already knows FLASH and the HM is in the bag, prevent it from being added to action list
++                    if (sFieldMoves[j] != MOVE_FLASH || !CheckBagHasItem(ITEM_HM05_FLASH, 1)){ 
 +                        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
 +                    }
 +                }
@@ -285,7 +370,7 @@ index eef081849..920f672a8 100755
          }
      }
  
-+     // If Mon can learn HM02 and action list consists of < 4 moves, add FLY to action list
++    // If Mon can learn HM02 and action list consists of < 4 moves, add FLY to action list
 +    if (sPartyMenuInternal->numActions < 5 && CanMonLearnTMHM(&mons[slotId], ITEM_HM02 - ITEM_TM01) && CheckBagHasItem(ITEM_HM02_FLY, 1)) 
 +    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, 5 + MENU_FIELD_MOVES);
 +    // If Mon can learn HM05 and action list consists of < 4 moves, add FLASH to action list
