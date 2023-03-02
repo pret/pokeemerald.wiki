@@ -331,6 +331,7 @@ index d43a1f964..20199397e 100644
 +        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && CanMonLearnTMHM(&gPlayerParty[i], ITEM_HM05 - ITEM_TM01))
 +            return TRUE;
 +    }
++    return FALSE;
 +}
 +
  void SetDefaultFlashLevel(void)
