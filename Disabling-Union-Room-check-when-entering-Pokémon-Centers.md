@@ -4,18 +4,24 @@ However, this has the side effect of pausing the game mid-transition to do this.
 
 # Method 1: Check the Union Room only when the Wireless Adapter is connected
 
-Go to [data/scripts/cable_club.inc](../../blob/master/data/scripts/cable_club.inc) and add this to the following script:
+Go to [data/scripts/cable_club.inc](../../blob/master/data/scripts/cable_club.inc) and add this to it:
 
 ```diff
 CableClub_OnResume:
 +       specialvar VAR_RESULT, IsWirelessAdapterConnected
-+       goto_if_eq VAR_RESULT, FALSE, EventScript_CancelMessageBox 
++       goto_if_eq VAR_RESULT, FALSE, CableClub_OnResume_DisableUnionRoomNurseText
 	special InitUnionRoom
 	end
++
++CableClub_OnResume_DisableUnionRoomNurseText:
++       setflag FLAG_NURSE_UNION_ROOM_REMINDER
++       end
 ```
 That's it. You're done.
 
-This first checks if the Wireless Adapter is connected. If not, it jumps to the standard release-end script. If it is connected, only then is the Union Room checked. This removes the hitch while warping into the Pokémon Center when the Wireless Adapter is not connected, which will fix this for almost all players. Presumably, a player with the Wireless Adapter connected will want Wireless Adapter-related functionality, and this preserves that for that minority of players.
+This first checks if the Wireless Adapter is connected. If not, it jumps to a new script that sets a flag preventing the nurse from mentioning Union Room players and ends. This is needed to stop the nurse from attempting to load a player name from an uninitialized Union Room, which will crash the game. If it is connected, only then is the Union Room checked.
+
+This removes the hitch while warping into the Pokémon Center when the Wireless Adapter is not connected, which will fix this for almost all players. Presumably, a player with the Wireless Adapter connected will want Wireless Adapter-related functionality, and this preserves that for that minority of players.
 
 # Method 2: Completely omit this check and remove the related scripts from the Pokémon Center nurse
 
