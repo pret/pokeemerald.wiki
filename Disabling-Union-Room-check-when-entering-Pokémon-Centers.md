@@ -1,6 +1,23 @@
 Every time the player enters a Pokémon Center, the game checks for players that are currently in the Union Room. If they find someone, the Pokémon Center nurse informs the player about them.
 
-However, this has the side effect of pausing the game mid-transition to do this. As there's currently no support for the GBA Wireless Adapter in emulators, we're gonna ommit this check to avoid having this awkward pause in the middle of the game.
+However, this has the side effect of pausing the game mid-transition to do this. If one wants to keep this functionality only when the Wireless Adapter is connected, they can remove this hitch in the vast majority of situations by checking if the Wireless Adapter is present first and only checking the Union Room if it is. Otherwise, they could just omit the function call that checks the Union Room entirely to completely disable it. Both methods will be presented here.
+
+# Method 1: Check the Union Room only when the Wireless Adapter is connected
+
+Go to [data/scripts/cable_club.inc](../../blob/master/data/scripts/cable_club.inc) and add this to the following script:
+
+```diff
+CableClub_OnResume:
++       specialvar VAR_RESULT, IsWirelessAdapterConnected
++       goto_if_eq VAR_RESULT, FALSE, EventScript_CancelMessageBox 
+	special InitUnionRoom
+	end
+```
+That's it. You're done.
+
+This first checks if the Wireless Adapter is connected. If not, it jumps to the standard release-end script. If it is connected, only then is the Union Room checked. This removes the hitch while warping into the Pokémon Center when the Wireless Adapter is not connected, which will fix this for almost all players. Presumably, a player with the Wireless Adapter connected will want Wireless Adapter-related functionality, and this preserves that for that minority of players.
+
+# Method 2: Completely omit this check and remove the related scripts from the Pokémon Center nurse
 
 First, go to [data/scripts/cable_club.inc](../../blob/master/data/scripts/cable_club.inc) and comment out the following line:
 
