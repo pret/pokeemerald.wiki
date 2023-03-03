@@ -1,4 +1,4 @@
-Every time the player enters a Pokémon Center, the game checks for players that are currently in the Union Room. If they find someone, the Pokémon Center nurse informs the player about them.
+Every time the player enters a Pokémon Center, the game checks for players that are currently in the Union Room. If it finds someone, the Pokémon Center nurse informs the player about them.
 
 However, this has the side effect of pausing the game mid-transition to do this. If one wants to keep this functionality only when the Wireless Adapter is connected, they can remove this hitch in the vast majority of situations by checking if the Wireless Adapter is present first and only checking the Union Room if it is. Otherwise, they could just omit the function call that checks the Union Room entirely to completely disable it. Both methods will be presented here.
 
