@@ -12,6 +12,8 @@ Table of Contents:
 - [Buffers](#Buffers)
 - [Flags](#Flags)
 - [Variables](#Variables)
+- [Player Gender Check](#Player-Gender-Check)
+- [Hide/Show Map Objects](#HideShow-Map-Objects)
 
 
 # Labelling
@@ -251,3 +253,88 @@ A list of the different conditions for `goto_if`/`call_if`:
 - `goto_if_le` = Less Than or Equal To
 - `goto_if_ge` = Greater Than or Equal To
 
+
+# Player Gender Check
+
+As the title suggests, we'll be looking at how to make conditional messages appear depending on player gender. 
+
+```gas
+checkplayergender
+compare VAR_RESULT, [Gender]
+goto_if_eq [Script Label]
+```
+A more fleshed out example:
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222922807-34f8f6e7-5f2c-492e-bb71-77be9bb3911e.png">  
+
+```gas
+Script_GenderDependencyExample::
+	checkplayergender
+	compare VAR_RESULT, MALE
+	goto_if_eq Script_MaleExample
+	msgbox Text_FemaleExample, MSGBOX_NPC
+	end
+
+Script_MaleExample::
+	msgbox Text_MaleExample, MSGBOX_NPC
+	end
+
+Text_FemaleExample:
+	.string "You are playing as a girl.$"
+	
+Text_MaleExample:
+	.string "You are playing as a boy.$"
+```
+You could also have the opposite, of course:
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222922826-a34c9c1c-3cdf-4714-b6f7-f71871f5974f.png">  
+
+```gas
+Script_GenderDependencyExample::
+	checkplayergender
+	compare VAR_RESULT, FEMALE
+	goto_if_eq Script_FemaleExample
+	msgbox Text_MaleExample, MSGBOX_NPC
+	end
+
+Script_FemaleExample::
+	msgbox Text_FemaleExample, MSGBOX_NPC
+	end
+
+Text_MaleExample:
+	.string "You are playing as a boy.$"
+
+Text_FemaleExample:
+	.string "You are playing as a girl.$"
+```
+
+
+# Hide/Show Map Objects
+
+Do you need to make a NPC or other overworld sprite appear or disappear? Let's look at the following commands:
+```gas
+addobject [Local ID]
+removeobject [Local ID]
+showobjectat [Local ID], [Map]
+hideobjectat [Local ID], [Map]
+```
+
+Each of these commands takes a "Local ID", which is the id of the object in the map. It can be found in Porymap's events tab, here:
+<img width="323" alt="image" src="https://user-images.githubusercontent.com/794812/222923172-0f231f9e-6a49-4d36-b4ee-95f0913e1b51.png">
+
+First, to make an object disappear, you can use `removeobject`, which will despawn the object from the map and set its event flag (if it has one set). Note: If an object doesn't have an event flag set on it, it will reappear when the camera next moves (usually because the player moved). 
+
+To make an object invisible, you can use `hideobjectat`, which will make the object invisible but still have collision and still able to be interacted with. You can use `hideobjectat OBJ_EVENT_ID_PLAYER, 0` to hide the player (it doesn't matter what you pass as a map, so 0 is fine).
+
+To show an object that is currently invisible, use `showobjectat` to make it visible. To show an object that is currently not spawned (such as if the object has its event flag set or if it is off-screen), use `addobject` to spawn it.
+
+If you have an event flag on your object, you will want to set or clear the flag when you add or remove the object:
+```gas
+removeobject [Local ID]
+setflag [Flag]
+```
+
+```gas
+clearflag [Flag]
+addobject [Local ID]
+```
