@@ -249,6 +249,7 @@ Anything involving scripting.
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
+📄 [The Basics of Scripting](https://github.com/pret/pokeemerald/wiki/The-Basics-of-Scripting)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
 📙 [Prevent Map Fade With A Flag](https://www.pokecommunity.com/showpost.php?p=10354233)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Global Field Tints](https://www.pokecommunity.com/showpost.php?p=10372778)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span> 
 📙 [Display Mugshots in the Overworld](https://www.pokecommunity.com/showpost.php?p=10345947&postcount=252)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span> 
