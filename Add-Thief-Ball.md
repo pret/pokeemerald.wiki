@@ -5,7 +5,7 @@ by devolov
 
 **Goal:** To add a ball that allows stealing other trainer's Pokemon. It behaves like a Pokeball in wild encounters, but a 2.5x modifier on trainers' Pokemon.  
 The ball will record the OT as the trainer you stole from.  
-The rival's and Wally's Pokemon will be stolen. As in: you steal their Torchic in the first battle and they will not have a Blaziken in their last battle.
+The rival's, Elite Four's, and Wally's Pokemon will be stolen. As in: you steal their Torchic in the first battle and they will not have a Blaziken in their last battle.
 
 ![Thief ball use](https://i.imgur.com/e6cJUiR.png)
 
@@ -85,6 +85,11 @@ index e3e0cb7ea..54c0e6785 100644
 +#define STOLE_MAGNETON     (1 << 11)
 +#define STOLE_SLAKING      (1 << 12)
 +
++#define STOLE_SIDNEY_START     0
++#define STOLE_PHEOBE_START     5
++#define STOLE_GLACIA_START     10
++#define STOLE_DRAKE_START      0
++
  void CB2_InitBattle(void);
  void BattleMainCB2(void);
  void CB2_QuitRecordedBattle(void);
@@ -94,7 +99,7 @@ index e3e0cb7ea..54c0e6785 100644
  void RunBattleScriptCommands(void);
  bool8 TryRunFromBattle(u8 battlerId);
  void SpecialStatusesClear(void);
-+u16 checkStolenPokemon(u8 trainersClass, u16 speciesType);
++u16 checkStolenPokemon(u16 trainerNum, u16 speciesType, u16 partyIndex, bool8 set);
  
  extern struct MultiPartnerMenuPokemon gMultiPartnerParty[MULTI_PARTY_SIZE];
  
@@ -158,19 +163,34 @@ index daf129c76..10f3f4d26 100644
  #define ITEM_ANTIDOTE 14
 
 --------------------------- include/constants/vars.h ---------------------------
-index 2a083c0b4..7457d6236 100644
-@@ -146,9 +146,9 @@
+index 35ffb0714..f26ee2186 100644
+@@ -146,23 +146,23 @@
  #define VAR_ROUTE132_STATE                               0x407F // Unused Var
  #define VAR_ROUTE133_STATE                               0x4080 // Unused Var
  #define VAR_ROUTE134_STATE                               0x4081 // Unused Var
  #define VAR_LITTLEROOT_HOUSES_STATE_MAY                  0x4082
--#define VAR_UNUSED_0x4083                                0x4083 // Unused Var
-+#define VAR_RIVAL_PKMN_STOLE                             0x4083
+-#define VAR_RIVAL_PKMN_STOLE                             0x4083
++#define VAR_PKMN_STOLE_RIVAL                             0x4083
  #define VAR_BIRCH_LAB_STATE                              0x4084
  #define VAR_PETALBURG_GYM_STATE                          0x4085 // 0-1: Wally tutorial, 2-6: 0-4 badges, 7: Defeated Norman, 8: Rematch Norman
  #define VAR_CONTEST_HALL_STATE                           0x4086
  #define VAR_CABLE_CLUB_STATE                             0x4087
-
+ #define VAR_CONTEST_TYPE                                 0x4088
+ #define VAR_SECRET_BASE_INITIALIZED                      0x4089
+ #define VAR_CONTEST_PRIZE_PICKUP                         0x408A
+-#define VAR_UNUSED_0x408B                                0x408B // Unused Var
++#define VAR_PKMN_STOLE_ELITE4_A                          0x408B
+ #define VAR_LITTLEROOT_HOUSES_STATE_BRENDAN              0x408C
+ #define VAR_LITTLEROOT_RIVAL_STATE                       0x408D
+ #define VAR_BOARD_BRINEY_BOAT_STATE                      0x408E
+ #define VAR_DEVON_CORP_3F_STATE                          0x408F
+ #define VAR_BRINEY_HOUSE_STATE                           0x4090
+-#define VAR_UNUSED_0x4091                                0x4091 // Unused Var
++#define VAR_PKMN_STOLE_ELITE4_B                          0x4091
+ #define VAR_LITTLEROOT_INTRO_STATE                       0x4092
+ #define VAR_MAUVILLE_GYM_STATE                           0x4093
+ #define VAR_LILYCOVE_MUSEUM_2F_STATE                     0x4094
+ #define VAR_LILYCOVE_FAN_CLUB_STATE                      0x4095
 ------------------------------ include/graphics.h ------------------------------
 index 8bdc85dc4..f93a0eb12 100644
 @@ -27,10 +27,10 @@ extern const u32 gBallPal_Repeat[];
@@ -727,10 +747,8 @@ index b22577455..b8605454e 100644
      gBattleResults.caughtMonBall = GetMonData(&gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]], MON_DATA_POKEBALL, NULL);
 +    if (gUsingThiefBall == THIEF_BALL_CAUGHT)
 +    {
-+        u16 stoleValue;
-+        stoleValue = checkStolenPokemon(gTrainerBattleOpponent_A, gBattleMons[gBattlerTarget].species);
-+        if (stoleValue != 0)
-+            VarSet(VAR_RIVAL_PKMN_STOLE, VarGet(VAR_RIVAL_PKMN_STOLE) | stoleValue);
++        u16 partyIndex = gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]; 
++        checkStolenPokemon(gTrainerBattleOpponent_A, gBattleMons[gBattlerTarget].species, partyIndex, TRUE);
 +        gBattleMons[gBattlerTarget].hp = 0;
 +        SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerAttacker ^ BIT_SIDE]], MON_DATA_HP, &gBattleMons[gBattlerTarget].hp);
 +        gBattlerFainted = gBattlerTarget;
@@ -894,10 +912,11 @@ index b28b41f3b..59c07b924 100644
      }
  }
  
-+//VarSet(VAR_SECRET_BASE_LOW_TV_FLAGS, VarGet(VAR_SECRET_BASE_LOW_TV_FLAGS) | SECRET_BASE_USED_GOLD_SHIELD);
-+//VarSet(VAR_RIVAL_PKMN_STOLE, VarGet(VAR_RIVAL_PKMN_STOLE) | checkStolenPokemon(species));
-+u16 checkStolenPokemon(u16 trainerNum, u16 speciesType){
++u16 checkStolenPokemon(u16 trainerNum, u16 speciesType, u16 partyIndex, bool8 set){
 +    u8 trainerClass = gTrainers[trainerNum].trainerClass;
++    u8 trainerPic = gTrainers[trainerNum].trainerPic;
++    u8 varToCheck; // 1 = VAR_PKMN_STOLE_RIVAL; 2 = VAR_PKMN_STOLE_ELITE4_A; 3 = VAR_PKMN_STOLE_ELITE4_B
++    u16 monStolen = 0;
 +    switch (trainerClass)
 +    {
 +    case TRAINER_CLASS_RIVAL:
@@ -912,50 +931,127 @@ index b28b41f3b..59c07b924 100644
 +        case SPECIES_MUDKIP:
 +        case SPECIES_MARSHTOMP:
 +        case SPECIES_SWAMPERT:
-+            return STOLE_STARTER;
++            monStolen = STOLE_STARTER;
++            break;
 +        case SPECIES_WINGULL:
 +        case SPECIES_PELIPPER:
-+            return STOLE_WINGULL;
++            monStolen = STOLE_WINGULL;
++            break;
 +        case SPECIES_SLUGMA:
 +        case SPECIES_MAGCARGO:
-+            return STOLE_SLUGMA;
++            monStolen = STOLE_SLUGMA;
++            break;
 +        case SPECIES_LOTAD:
 +        case SPECIES_LOMBRE:
 +        case SPECIES_LUDICOLO:
-+            return STOLE_LOTAD;
++            monStolen = STOLE_LOTAD;
++            break;
 +        case SPECIES_TROPIUS:
-+            return STOLE_TROPIUS;
++            monStolen = STOLE_TROPIUS;
++            break;
 +        case SPECIES_TORKOAL:
-+            return STOLE_TORKOAL;
++            monStolen = STOLE_TORKOAL;
++            break;
 +        case SPECIES_GROUDON:
 +        case SPECIES_KYOGRE:
-+            return STOLE_LEGENDARY;
++            monStolen = STOLE_LEGENDARY;
++            break;
 +        case SPECIES_RALTS:
 +        case SPECIES_KIRLIA:
 +        case SPECIES_GARDEVOIR:
-+            return STOLE_RALTS;
-+        case SPECIES_ALTARIA::
-+            return STOLE_ALTARIA;
++            monStolen = STOLE_RALTS;
++            break;
++        case SPECIES_ALTARIA:
++            monStolen = STOLE_ALTARIA;
++            break;
 +        case SPECIES_DELCATTY:
-+            return STOLE_DELCATTY;
++            monStolen = STOLE_DELCATTY;
++            break;
 +        case SPECIES_ROSELIA:
-+            return STOLE_ROSELIA;
++            monStolen = STOLE_ROSELIA;
++            break;
 +        case SPECIES_MAGNETON:
-+            return STOLE_MAGNETON;
-+        default:
-+            return 0;
++            monStolen = STOLE_MAGNETON;
++            break;
 +        }
++        varToCheck = 1;
++        break;
 +    case TRAINER_CLASS_LEADER:
-+        switch (speciesType)
++        switch (trainerPic)
 +        {
-+        case SPECIES_SLAKING:
-+            if (gTrainers[trainerNum].trainerPic == TRAINER_PIC_LEADER_NORMAN)
-+                return STOLE_SLAKING;
++        case TRAINER_PIC_LEADER_NORMAN:
++            switch (speciesType)
++            {
++            case SPECIES_SLAKING:
++                monStolen = STOLE_SLAKING;
++                break;
++            }
++            varToCheck = 1;
++            break;
++        }
++        break;
++    case TRAINER_CLASS_ELITE_FOUR:
++    // Elite Four party is always the same, so the party order can be used. THis also allows picking same-species mon in their party uniquely
++        switch (trainerPic)
++        {
++        case TRAINER_PIC_ELITE_FOUR_SIDNEY:
++            monStolen = (1 << (partyIndex + STOLE_SIDNEY_START));
++            varToCheck = 2;
++            break;
++        case TRAINER_PIC_ELITE_FOUR_PHOEBE:
++            monStolen = (1 << (partyIndex + STOLE_PHEOBE_START));
++            varToCheck = 2;
++            break;
++        case TRAINER_PIC_ELITE_FOUR_GLACIA:
++            monStolen = (1 << (partyIndex + STOLE_GLACIA_START));
++            varToCheck = 2;
++            break;
++        case TRAINER_PIC_ELITE_FOUR_DRAKE:
++            monStolen = (1 << (partyIndex + STOLE_DRAKE_START));
++            varToCheck = 3;
++            break;
++        }
++        break;
++    default:
++        monStolen = 0;
++        break;
++    }
++    if (set){  // Sets the variable on whether the pokemon was stolen.
++        if (monStolen != 0){
++            switch (varToCheck)
++            {
++            case 1:
++                VarSet(VAR_PKMN_STOLE_RIVAL, VarGet(VAR_PKMN_STOLE_RIVAL) | monStolen);
++                break;
++            case 2:
++                VarSet(VAR_PKMN_STOLE_ELITE4_A, VarGet(VAR_PKMN_STOLE_ELITE4_A) | monStolen);
++                break;
++            case 3:
++                VarSet(VAR_PKMN_STOLE_ELITE4_B, VarGet(VAR_PKMN_STOLE_ELITE4_B) | monStolen);
++                break;
++            default:
++                break;
++            }
++        }
++        return monStolen;
++    }
++    else{  // Used to return if the Pokemon was stolen
++        switch (varToCheck)
++        {
++        case 1:
++            return monStolen & VarGet(VAR_PKMN_STOLE_RIVAL);
++            break;
++        case 2:
++            return monStolen & VarGet(VAR_PKMN_STOLE_ELITE4_A);
++            break;
++        case 3:
++            return monStolen & VarGet(VAR_PKMN_STOLE_ELITE4_B);
++            break;
 +        default:
 +            return 0;
++            break;
 +        }
-+     }
-+    return 0;
++    }
 +}
 +
  static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 firstTrainer)
@@ -1008,7 +1104,7 @@ index b28b41f3b..59c07b924 100644
              case 0:
              {
                  const struct TrainerMonNoItemDefaultMoves *partyData = gTrainers[trainerNum].party.NoItemDefaultMoves;
-+                if (checkStolenPokemon(trainerNum, partyData[i].species) & VarGet(VAR_RIVAL_PKMN_STOLE)){
++                if (checkStolenPokemon(trainerNum, species, i, FALSE)){
 +                    continue;
 +                }
                  for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
@@ -1020,7 +1116,7 @@ index b28b41f3b..59c07b924 100644
              case F_TRAINER_PARTY_CUSTOM_MOVESET:
              {
                  const struct TrainerMonNoItemCustomMoves *partyData = gTrainers[trainerNum].party.NoItemCustomMoves;
-+                if (checkStolenPokemon(trainerNum, partyData[i].species) & VarGet(VAR_RIVAL_PKMN_STOLE)){
++                if (checkStolenPokemon(trainerNum, species, i, FALSE)){
 +                    continue;
 +                }
  
@@ -1032,7 +1128,7 @@ index b28b41f3b..59c07b924 100644
              case F_TRAINER_PARTY_HELD_ITEM:
              {
                  const struct TrainerMonItemDefaultMoves *partyData = gTrainers[trainerNum].party.ItemDefaultMoves;
-+                if (checkStolenPokemon(trainerNum, partyData[i].species) & VarGet(VAR_RIVAL_PKMN_STOLE)){
++                if (checkStolenPokemon(trainerNum, species, i, FALSE)){
 +                    continue;
 +                }
  
@@ -1044,7 +1140,7 @@ index b28b41f3b..59c07b924 100644
              case F_TRAINER_PARTY_CUSTOM_MOVESET | F_TRAINER_PARTY_HELD_ITEM:
              {
                  const struct TrainerMonItemCustomMoves *partyData = gTrainers[trainerNum].party.ItemCustomMoves;
-+                if (checkStolenPokemon(trainerNum, partyData[i].species) & VarGet(VAR_RIVAL_PKMN_STOLE)){
++                if (checkStolenPokemon(trainerNum, species, i, FALSE)){
 +                    continue;
 +                }
  
@@ -1319,7 +1415,7 @@ index 4a3a7a719..eeb11d2ad 100644
  static const u16 sFavorLadyAcceptedItems_Sticky[] =
  ```
 
-## Norman's Slaking caught as an example. It has intimidate from another hack.
+## Norman's Slaking caught as an example. It has intimidate from [another hack](https://github.com/pret/pokeemerald/wiki/Make-Norman's-Slaking-Have-Ability-Intimidate).
 ![Norman's Slaking caught](https://i.imgur.com/ymRYive.png)
 
 
