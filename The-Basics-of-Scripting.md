@@ -14,6 +14,7 @@ Table of Contents:
 - [Variables](#Variables)
 - [Player Gender Check](#Player-Gender-Check)
 - [Hide/Show Map Objects](#HideShow-Map-Objects)
+- [Give, Take, & Check for Items](#give-take--check-for-items)
 
 
 # Labelling
@@ -320,6 +321,7 @@ hideobjectat [Local ID], [Map]
 ```
 
 Each of these commands takes a "Local ID", which is the id of the object in the map. It can be found in Porymap's events tab, here:
+
 <img width="323" alt="image" src="https://user-images.githubusercontent.com/794812/222923172-0f231f9e-6a49-4d36-b4ee-95f0913e1b51.png">
 
 First, to make an object disappear, you can use `removeobject`, which will despawn the object from the map and set its event flag (if it has one set). Note: If an object doesn't have an event flag set on it, it will reappear when the camera next moves (usually because the player moved). 
@@ -338,3 +340,153 @@ setflag [Flag]
 clearflag [Flag]
 addobject [Local ID]
 ```
+
+# Give, Take, & Check For Items
+
+Before you think about the multitude of free items you can give your players, you should always make sure they can actually take the item first! There are two ways of doing this.
+```gas
+checkitemspace [Item], [Quantity=1]
+compare VAR_RESULT, FALSE
+goto_if_eq [Script Label]
+```
+
+This command checks if the player has enough room in their bag for the amount of the desired item. If there's no room in the bag, the last line redirects to a new script snippet. Let's say we wanted to check if the player has room in their bag for five Poké Balls.
+
+```gas
+checkitemspace ITEM_POKE_BALL, 5
+compare VAR_RESULT, 0
+goto_if_eq Script_NotEnoughSpaceInBag
+```
+
+Not using this prior to giving items can cause the player to "lose" them if they've got no space in their bag to take it. Now, onto actually giving the items!
+```gas
+giveitem [Item], [Quantity=1]
+```
+
+All you need is the above line, super simple. It even automatically generates a standard notification (with fanfare) that the player has obtained an item! Now, remember when I was saying that there are two ways of checking if the player has room in their bag for the item(s) you want to give them? You can actually kill two birds with one stone:
+
+```gas
+giveitem ITEM_POKE_BALL, 5
+compare VAR_RESULT, 0
+goto_if_eq Script_BagIsFull
+```
+
+We're trying to give the player five Poké Balls, but if they haven't got enough space for them, the script will jump to the label `Script_BagIsFull`.
+
+To remove an item:
+```gas
+removeitem [Item], [Quantity=1]
+```
+
+Checking whether or not the player has an item in their bag is done with the `checkitem` command:
+```gas
+checkitem [Item], [Quantity=1]
+compare VAR_RESULT, 1
+goto_if_eq [Script Label]
+```
+
+Let's see a proper example script. It will check if the player has any Potions, and if they don't, it will give them one.
+```gas
+Script_ItemDemonstration::
+	lock
+	faceplayer
+	msgbox Text_ItemGiveaway, MSGBOX_DEFAULT
+	checkitem ITEM_POTION
+	compare VAR_RESULT, 1
+	goto_if_ge Script_HasPotionsAlready
+	msgbox Text_GivingPotion, MSGBOX_DEFAULT
+	giveitem ITEM_POTION
+	compare VAR_RESULT, 0
+	goto_if_eq Script_BagIsFull
+	release
+	end
+
+Script_HasPotionsAlready::
+	msgbox Text_HasPotionsAlready, MSGBOX_DEFAULT
+	release
+	end
+
+Script_BagIsFull::
+	msgbox Text_BagIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+Text_ItemGiveaway:
+	.string "Our POKéMART is running a\n"
+	.string "POTION giveaway today.$"
+
+Text_GivingPotion:
+	.string "Here you go!$"
+
+Text_HasPotionsAlready:
+	.string "You already have a POTION.\n"
+	.string "Don't be greedy!$"
+
+Text_BagIsFull:
+	.string "Your BAG is full.$"
+```
+
+I used `goto_if_ge` instead of `goto_if_eq` when checking for the Potions because this time, we're checking not that the player has exactly one - we're checking that they have more than or exactly one before we go to our label `Script_HasPotionsAlready`. The ge stands for greater than or equal to. If the player hasn't got enough room in their bag to take the Potion, the script will go to our label `Script_BagIsFull`. Should the player have the bag space and no Potions, the script will carry on and give them the Potion.
+
+The items list is in “include\constants\items.h”.
+
+Note: There is another command `additem`, which will attempt to add an item to the player's bag without notifying the player, and will fail silently if there's not enough room. This command is used in places like the New Game script, where messages cannot be shown.
+
+Finally: All of these commands take "[Quantity=1]", meaning that you don't have to supply a number of the item to give, and it will default to one if you do not.
+
+
+# Giving Pokémon
+
+Wondering how to give your player a gift Pokémon or Egg? In order to do this effectively, we'll need to make use of two commands.
+The first is `getpartysize`:
+
+```gas
+getpartysize
+compare VAR_RESULT, [Number]
+goto_if_eq [Script Label]
+```
+The compare `VAR_RESULT` line checks if there are the specified number of Pokémon in your player's party. For example, `compare VAR_RESULT, 6` would check if there were six. If you've been reading the other sections of this tutorial, you'll have caught on that the `goto_if_eq` line means that if the player has the specified number of Pokémon in their party, it'll redirect to a new script label. Why do we do this? If the player has a full party already (6), they won't be able to fit the "gift" Pokémon in their party; it'll just go straight to their PC storage. Either way, it's up to you how you use this - if you want to give a Pokémon while your player has six Pokémon in their party already, you could just have your new label contain a message that notifies the player that the gift Pokémon will be sent to their PC. If you don't want the gift Pokémon to be given unless the player has room for it in their party, you can display a message such as "Oh, you don't have room in your party for this Pokémon."
+
+Anyway, onto the command for giving the Pokémon:
+
+```gas
+givemon [Pokémon], [Level], [Held Item=ITEM_NONE]
+```
+
+Open `include\constants\species.h` for Pokémon species and `include\constants\items.h` for a list of items. If you don't want the Pokémon you're giving to be holding an item, just omit the argument or use `ITEM_NONE`. Here's an example of how to use both `getpartysize` and `givemon`:
+
+```gas
+Script_GivePokemonDemo::
+	lock
+	faceplayer
+	msgbox Text_TakeDratini, MSGBOX_DEFAULT
+	getpartysize
+	compare VAR_RESULT, 6
+	goto_if_eq Script_PlayerHasFullParty
+	givemon SPECIES_DRATINI, 5, ITEM_DRAGON_FANG
+	playfanfare MUS_FANFA4
+	msgbox Text_ReceivedDratini, MSGBOX_DEFAULT
+	waitfanfare
+	release
+	end
+
+Script_PlayerHasFullParty::
+	msgbox Text_PlayerHasFullParty, MSGBOX_DEFAULT
+	release
+	end
+
+Text_TakeDratini:
+	.string "Please, take this Dratini.$"
+
+Text_ReceivedDratini:
+	.string "{PLAYER} received a Dratini!$"
+
+Text_PlayerHasFullParty:
+	.string "Ah, your party is full.$"
+```
+
+With the `getpartysize` command, we've checked if the player already has a full party, and if they do, the script will jump to the label `Script_PlayerHasFullParty` and the Pokémon won't be given. In the case that the player's party is not full, it'll give a level 5 Dratini holding a Dragon Fang. If you know what you're doing, you'll notice that this script will keep giving infinite Dratini if the player's party isn't full due to the fact that a flag isn't set. I figured that if people have read the flags section, they should be able to figure out how to rectify that on their own ;)
+
+
+
+
