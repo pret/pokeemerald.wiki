@@ -8,10 +8,17 @@ The ball will record the OT as the trainer you stole from.
 The rival's, Elite Four's, and Wally's Pokemon will be stolen. As in: you steal their Torchic in the first battle and they will not have a Blaziken in their last battle.
 
 ![Thief ball use](https://i.imgur.com/e6cJUiR.png)
-
 ![Thief ball in storage](https://i.imgur.com/3elfHTX.png)
 
-**Limits:**
+### Contents
+* [Limits](#limits)  
+* [Adding Graphics](#adding-graphics)
+* [Adding and Renaming Variables](#adding-and-renaming-variables)
+* [Changing the Logic](#the-logic)
+* [Display Pokeball if You Have Thief Ball and Opponent's species has Been Caught](#this-makes-it-so-if-you-have-a-thief-ball-itll-display-if-you-have-the-opponents-pokemon-in-your-dex)
+* [Add Thief Balls in Locations](#these-are-additions-to-add-these-balls-to-aqua-and-magma-hideouts-and-to-remove-it-from-what-youd-normally-get-a-premier-you-can-ignore-these-if-you-want-the-thief-ball-to-be-as-common-as-the-premier-ball)
+
+## Limits.
 * I made it not work in the Battle Frontier - I don't want to test and debug that.
 * Doesn't work in double battles - Writing the code to select the correct Pokemon didn't seem fun. Besides, there's too many witnesses.
 * I made it not work in link battles, secret base battles, nor eReader battles.
@@ -991,7 +998,7 @@ index b28b41f3b..59c07b924 100644
 +        }
 +        break;
 +    case TRAINER_CLASS_ELITE_FOUR:
-+    // Elite Four party is always the same, so the party order can be used. THis also allows picking same-species mon in their party uniquely
++    // Elite Four party is always the same, so the party order can be used. This also allows picking same-species mon in their party uniquely
 +        switch (trainerPic)
 +        {
 +        case TRAINER_PIC_ELITE_FOUR_SIDNEY:
