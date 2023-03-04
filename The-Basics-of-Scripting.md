@@ -6,6 +6,13 @@ If you already know XSE scripting from binary hacking, you should be able to pic
 
 To start, you don't need any special scripting tools such as XSE - all you need is a decent text editor (such as Notepad++ or VSCode) and [PoryMap](https://github.com/huderlem/porymap/releases) to get started! It's easy to modify existing scripts - you simply edit the “scripts.inc” file as needed and hit "Save".
 
+Table of Contents:
+- [Labelling](#Labelling)
+- [Simple Text Scripts](#Simple-Text-Scripts)
+- [Buffers](#Buffers)
+- [Flags](#Flags)
+- [Variables](#Variables)
+
 
 # Labelling
 
@@ -41,12 +48,14 @@ Text_SimpleMsgScript:
 
 Let's break down the script:
 
-- `lock` prevents the player from moving.
+- `lock` waits for the player to stop moving and then prevents NPC being spoken to from moving.
     - Alternatively, `lockall` stops all NPCs on the map from moving.
+    - Note: the player is prevented from moving while a script is executing, regardless of the use of `lock`.
 - `faceplayer` makes the NPC or object the player just talked to face the player.
 - `msgbox` we'll get into below.
-- `release` lets the player move again.
+- `release` cleans up: it unlocks the NPC that was locked, aborts any running `applymovement`s (see below), and closes the message box.
     - If you used `lockall` instead, you'll have to use `releaseall`.
+    - If a script ends and the player can move around while a message box is on-screen, you probably forgot to `release` or `releaseall`.
 - `end` indicates the end of the script (obviously).
 
 For the text part:
@@ -121,5 +130,124 @@ A few more notes about MSGBOX_YESNO:
 - The `goto_if_eq` line means the script will go to a new label if the result is equal to what we specified above, in this case, 0. If it's *not* equal to that, the script will continue as normal.
 
 
+# Buffers
 
+Let's start with `bufferleadmonspeciesname`, which displays the species of your player's first party member - just like it says on the tin!
+```gas
+bufferleadmonspeciesname [STR_VAR]
+```
+
+The argument is where you choose the string variable to assign the lead Pokémon's name to. There are three string vars: `STR_VAR_1`, `STR_VAR_2`, and `STR_VAR_3`, and they can be referenced as placeholders. (Note: in older versions of pokeemerald, you had to reference the string vars by array index, ie STR_VAR_1 = 0, STR_VAR_2 = 1, etc.)
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222921833-b4eb03ea-08a6-494b-904c-e6605bc82c9d.gif">  
+
+```gas
+Script_LeadPartyMemberIsCute::
+    bufferleadmonspeciesname STR_VAR_1
+    msgbox Text_LeadPartyMemberIsCute, MSGBOX_NPC
+    end
+
+Text_LeadPartyMemberIsCute:
+    .string "Aww, your {STR_VAR_1} is so cute!$"
+```
+
+Note: The `bufferleadmonspeciesname` command has to come before the msgbox that uses it, otherwise the game will display whatever was in the string variable before. This is true for all buffer commands.
+
+```
+bufferspeciesname [STR_VAR], [SPECIES_*]
+```
+
+The `bufferspeciesname` is similar to before, only you're adding a comma and the name of the species you want to display. Let's combine both `bufferleadmonspeciesname` and `bufferspeciesname` in a script:
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222922033-ca3efb6d-7343-4dfe-8988-8c026df97f1e.png">  
+
+```gas
+Script_CombiningBufferCommands::
+    bufferleadmonspeciesname 0
+    bufferspeciesname 1, SPECIES_TOTODILE
+    msgbox Text_CombiningBufferCommands, MSGBOX_NPC
+    end
+
+Text_CombiningBufferCommands:
+    .string "Your {STR_VAR_1} is cool, but I\n"
+    .string "bet my {STR_VAR_2} is stronger!$"
+```
+
+All we've done here is store the player's lead Pokémon in {STR_VAR_1} and Totodile's name in {STR_VAR_2}. Should you need them, the list of defines for Pokémon is in `include\constants\species.h`.
+
+
+# Flags
+
+Think of a flag as an on or off switch - it can be either set ("ON") or cleared ("OFF"). They can be used to track progress, whether the player has completed a certain event or to control visibility of objects on a map.
+
+Setting and clearing flags is nice and simple; all we have to do is:
+```gas
+setflag [Flag]
+```
+
+To set a flag, and to clear one:
+```gas
+clearflag [Flag]
+```
+
+To check if a flag is set, we'd do:
+```gas
+goto_if_set [Flag], [Script Label]
+```
+
+If you open `include\constants\flags.h`, you'll find a list of all the in-game flags. Some flags have special uses, e.g. for the activation of the Running Shoes or certain menus. In this demo script, we'll set the flag that activates the Pokédex menu:
+```gas
+Script_CheckDexFlag::
+	lock
+	faceplayer
+	goto_if_set FLAG_SYS_POKEDEX_GET, Script_DexFlagSet
+	msgbox Text_DexFlagClear, MSGBOX_DEFAULT
+	setflag FLAG_SYS_POKEDEX_GET
+	release
+	end
+	
+Script_DexFlagSet::
+	msgbox Text_DexFlagSet, MSGBOX_DEFAULT
+	release
+	end
+	
+Text_DexFlagClear:
+	.string "Pokédex flag is cleared.$"
+	
+Text_DexFlagSet:
+	.string "Pokédex flag is set.$"
+```
+
+If the flag is set, the script jumps ahead to the `Script_DexFlagSet` label and the string "Pokédex flag is set" will display. If the flag is cleared, the script continues, displays "Pokédex flag is cleared" and then sets the flag before the end.
+
+
+# Variables
+
+The list of variables can be found in `include\constants\vars.h`.
+```gas
+setvar [Variable], [Value]
+```
+
+As you could probably guess, the `setvar` command sets the given variable to the given value. If you wanted to add to a variable's existing value, you'd use addvar:
+```gas
+addvar [Variable], [Value]
+```
+
+Let's say I wanted to increase the value of `VAR_ASH_GATHER_COUNT` by 500 - I'd have `addvar VAR_ASH_GATHER_COUNT, 500`. Similarly, if I wanted to subtract from a variable's existing value, I'd use `subvar`, which is set up exactly the same:
+```gas
+subvar [Variable], [Value]
+```
+
+To check the value of a variable, we'd use the following:
+```gas
+compare [Variable], [Value]
+goto_if_[Condition] [Script Label]
+```
+
+A list of the different conditions for `goto_if`/`call_if`:
+- `goto_if_lt` = Less Than
+- `goto_if_eq` = Equal To
+- `goto_if_gt` = Greater Than
+- `goto_if_le` = Less Than or Equal To
+- `goto_if_ge` = Greater Than or Equal To
 
