@@ -1064,7 +1064,6 @@ index b28b41f3b..59c07b924 100644
 +    u16 species_check;  
 +    u32 fixedOTID;
 +    u8 otGender;
-+    u8 opponentClass = gTrainers[trainerNum].trainerClass;
  
      if (trainerNum == TRAINER_SECRET_BASE)
          return 0;
