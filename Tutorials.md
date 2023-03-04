@@ -424,7 +424,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [How to Create a New Regular Trainer Battle](https://github.com/pret/pokeemerald/wiki/How-to-create-a-new-regular-trainer-battle)|⭐⭐|<span title="Battle">⚔</span> 
 📄 [How to add a new Pokémon species](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pok%C3%A9mon-species)|⭐⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Smogon Stats](https://www.pokecommunity.com/showpost.php?p=10511734)|⭐⭐⭐|<span title="Battle">⚔</span> 
-📄 [Norman's Slaking Have Intimidate](https://github.com/pret/pokeemerald/wiki/Make-Norman's-Slaking-Have-Ability-Intimidate)|⭐|<span title="Battle">⚔</span> 
 📄 [Raise Catch Odds by Pressing B As Ball Shakes](https://github.com/pret/pokeemerald/wiki/Raise-Odds-of-Catching-a-Pokemon-by-Pressing-B-When-the-Ball-Shakes)|⭐⭐|<span title="Battle">⚔</span><span title="Script">📝</span> 
 📄 [Shifting to Pokémon Already in Battle Exits the Shift Menu](https://github.com/pret/pokeemerald/wiki/Shifting-to-Pok%C3%A9mon-Already-in-Battle-Exits-the-Shift-Menu)|⭐|<span title="Battle">⚔</span> 
 📄 [Get Rid of Pokemon Disobeying You](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Pokemon-Disobeying-You)|⭐|<span title="Battle">⚔</span>  
