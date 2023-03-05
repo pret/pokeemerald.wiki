@@ -82,7 +82,7 @@ static void InitLocalLinkPlayer(void)
 ```
 Here, `VERSION_MODIFIER` is our specific number we set in `include/constants/global.h`.
 In that same file (src/link.c), go to the function labelled `ProcessRecvCmds`, find the following and change:
-```c
+```diff
 if ((linkPlayer->version & 0xFF) == VERSION_RUBY || (linkPlayer->version & 0xFF) == VERSION_SAPPHIRE)
                         {
     linkPlayer->progressFlagsCopy = 0;
@@ -171,7 +171,7 @@ struct TrainerCard
 ```
 This is so the game can use the `versionModifier` value when loading the trainer card.
 Next, find the definition of `CopyTrainerCardData` and change it to the following:
-```c
+```diff
 void CopyTrainerCardData(struct TrainerCard *dst, struct TrainerCard *src, u8 gameVersion, u8 versionModifier);
 ```
 Okay, now we actually need to use that new byte! Open [src/trainer_card.c](https://github.com/pret/pokeemerald/blob/master/src/trainer_card.c) and find the functions `CopyTrainerCardData`, `TrainerCard_GenerateCardForLinkPlayer` and `TrainerCard_GenerateCardForPlayer`.
