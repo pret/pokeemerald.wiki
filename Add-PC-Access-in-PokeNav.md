@@ -16,31 +16,19 @@ Accessing works in the Condition menu and it so it can only be accessible if you
 ### 1. Add this image to `graphics/pokenav/options`, and name it `pc.png`  
 ![Access PC Icon](https://i.imgur.com/Vhnqu35.png)
 
-### 2 Make all these code changes:
+### 2. Make all these code changes:
 
 Add the png in the make file.
 ```diff
 ---------------------------- graphics_file_rules.mk ----------------------------
 index 8f74216a7..6f86ea8d7 100644
-@@ -21,9 +21,9 @@ JPCONTESTGFXDIR := graphics/contest/japanese
- POKEDEXGFXDIR := graphics/pokedex
- STARTERGFXDIR := graphics/starter_choose
- NAMINGGFXDIR := graphics/naming_screen
- 
--types := normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark
-+types := normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark fairy
- contest_types := cool beauty cute smart tough
- 
- 
- 
 @@ -649,9 +649,10 @@ $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/condition.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/match_call.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/ribbons.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/switch_off.4bpp \
--                                    $(PKNAVOPTIONSGFXDIR)/party.4bpp \
 +                                    $(PKNAVOPTIONSGFXDIR)/pc.4bpp \
-+									$(PKNAVOPTIONSGFXDIR)/party.4bpp \
+                                     $(PKNAVOPTIONSGFXDIR)/party.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/search.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/cool.4bpp \
                                      $(PKNAVOPTIONSGFXDIR)/beauty.4bpp \
@@ -54,18 +42,18 @@ Adds the text that tell you to access the PC and whether you can.
 index 622d7613e..0754558a9 100644
 @@ -944,10 +944,12 @@ const u8 gText_Box[] = _("BOX");
  const u8 gText_CheckMapOfHoenn[] = _("Check the map of the HOENN region.");
- const u8 gText_CheckPokemonInDetail[] = _("Check POKÃ©MON in detail.");
+ const u8 gText_CheckPokemonInDetail[] = _("Check POKéMON in detail.");
  const u8 gText_CallRegisteredTrainer[] = _("Call a registered TRAINER.");
  const u8 gText_CheckObtainedRibbons[] = _("Check obtained RIBBONS.");
 +const u8 gText_Pokenav_Acces_PC[] = _("Access your PC.");
- const u8 gText_PutAwayPokenav[] = _("Put away the POKÃ©NAV.");
+ const u8 gText_PutAwayPokenav[] = _("Put away the POKéNAV.");
 -const u8 gText_NoRibbonWinners[] = _("There are no RIBBON winners.");
 +const u8 gText_Pokenav_Cannot_Acces_PC[] = _("There are no RIBBON winners.");
 +const u8 gText_NoRibbonWinners[] = _("Can't access PC. Go outside.");
  const u8 gText_NoTrainersRegistered[] = _("No TRAINERS are registered."); // Unused
- const u8 gText_CheckPartyPokemonInDetail[] = _("Check party POKÃ©MON in detail.");
- const u8 gText_CheckAllPokemonInDetail[] = _("Check all POKÃ©MON in detail.");
- const u8 gText_ReturnToPokenavMenu[] = _("Return to the POKÃ©NAV menu.");
+ const u8 gText_CheckPartyPokemonInDetail[] = _("Check party POKéMON in detail.");
+ const u8 gText_CheckAllPokemonInDetail[] = _("Check all POKéMON in detail.");
+ const u8 gText_ReturnToPokenavMenu[] = _("Return to the POKéNAV menu.");
  ```
 
 Since the 4bpp file made from the png gets concatenated to all the other options into one file, these edits need to be made in order to properly show the new icon. Also handles showing the text if accessing the PC is not allowed.
