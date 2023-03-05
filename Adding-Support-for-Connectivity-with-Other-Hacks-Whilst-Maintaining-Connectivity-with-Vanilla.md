@@ -17,7 +17,7 @@ First, we want to open [include/constants/global.h](https://github.com/pret/poke
 + #define MODIFIER_TOBA             222 // Reserved by AquaticTyphoon#7935 for their TOBA region.
 ```
 
-These are constant values for the different possible IDs we're gonna use. 1 and 2 have already been reserved but the tutorial will allow for 255 different IDs. Think of a number and define it like the following:
+These are constant values for the different possible IDs we're gonna use. A couple have already been reserved but the tutorial will allow for 255 different IDs. Think of a number and define it like the following:
 ```c
 #define VERSION_MODIFIER (MODIFIER_DX)
 ```
