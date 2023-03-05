@@ -314,7 +314,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10402238)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📙 [Randomizing the Player's party's moves](https://www.pokecommunity.com/showpost.php?p=10453539)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📄 [Speedy Pokecenter Healing](https://github.com/pret/pokeemerald/wiki/Speedy-Nurse-Joy)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
-📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>  
 📄 [Cleanse Tag Avoid All Wild Encounters; PokeDoll Avoid Trainers Seeing You](https://github.com/pret/pokeemerald/wiki/Make-Cleanse-Tag-Avoid-All-Wild-Encounters-and-Usable-If-Held-By-Anyone-in-Your-Party;-Make-PokeDoll-Do-the-Same-for-Trainers-Seeing-You)|⭐|<span title="Overworld">🌎</span>
 📙 [Deactivate Wild Encounters With A Flag](https://www.pokecommunity.com/showthread.php?t=418935)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [How to add a new ability](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-ability)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
@@ -432,7 +432,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make Pokemon that Require a Fateful Encounter to be Legal to Always Be Set to Legal](https://github.com/pret/pokeemerald/wiki/Make-Pokemon-that-Require-a-Fateful-Encounter-to-be-Legal-to-Always-Be-Set-to-Legal)|⭐|<span title="Battle">⚔</span>  
 📙 [Adding Hyper Training Stats](https://www.pokecommunity.com/showpost.php?p=10597632&postcount=446)|⭐|<span title="Code">💻</span>
 📙 [Catch a Trainer's Pokémon](https://www.pokecommunity.com/showpost.php?p=10492545&postcount=2)|⭐|<span title="Battle">⚔</span> 
-📄 [Adding Time Based Encounters](https://github.com/pret/pokeemerald/wiki/Adding-Time-Based-Encounters)|⭐|<span title="Battle">⚔</span><span title="Scripting">📝</span>
+📄 [Adding Time Based Encounters](https://github.com/pret/pokeemerald/wiki/Adding-Time-Based-Encounters)|⭐|<span title="Battle">⚔</span><span title="Scripting">📝</span>  
+📄 [Amulet Coin Effects If Anyone In Party is Holding It](https://github.com/pret/pokeemerald/wiki/Amulet-Coin-Effects-If-Anyone-In-Party-is-Holding-It)|⭐|<span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
 ### Code
