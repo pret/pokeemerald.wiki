@@ -47,9 +47,8 @@ index 622d7613e..0754558a9 100644
  const u8 gText_CheckObtainedRibbons[] = _("Check obtained RIBBONS.");
 +const u8 gText_Pokenav_Acces_PC[] = _("Access your PC.");
  const u8 gText_PutAwayPokenav[] = _("Put away the POKéNAV.");
--const u8 gText_NoRibbonWinners[] = _("There are no RIBBON winners.");
-+const u8 gText_Pokenav_Cannot_Acces_PC[] = _("There are no RIBBON winners.");
-+const u8 gText_NoRibbonWinners[] = _("Can't access PC. Go outside.");
+ const u8 gText_NoRibbonWinners[] = _("There are no RIBBON winners.");
++const u8 gText_Pokenav_Cannot_Acces_PC[] = _("Can't access PC. Go outside.");
  const u8 gText_NoTrainersRegistered[] = _("No TRAINERS are registered."); // Unused
  const u8 gText_CheckPartyPokemonInDetail[] = _("Check party POKéMON in detail.");
  const u8 gText_CheckAllPokemonInDetail[] = _("Check all POKéMON in detail.");
@@ -151,10 +150,12 @@ index ec8d67cbe..a1aa8207c 100644
      [POKENAV_MENUITEM_CONDITION_CANCEL]        = gText_ReturnToPokenavMenu,
      [POKENAV_MENUITEM_CONDITION_SEARCH_COOL]   = gText_FindCoolPokemon,
 @@ -713,8 +719,24 @@ static u32 LoopedTask_ReturnToConditionMenu(s32 state)
-     return LT_FINISH;
- }
- 
- static u32 LoopedTask_SelectRibbonsNoWinners(s32 state)
+        break;
+    }
+    return LT_FINISH;
+}
+
++static u32 LoopedTask_CannotAccesPC(s32 state)
 +{
 +    switch (state)
 +    {
@@ -169,12 +170,11 @@ index ec8d67cbe..a1aa8207c 100644
 +    }
 +    return LT_FINISH;
 +}
-+
-+static u32 LoopedTask_CannotAccesPC(s32 state)
- {
-     switch (state)
-     {
-     case 0:
+
+// For redisplaying the Ribbons description to replace the No Ribbon Winners message
+static u32 LoopedTask_ReShowDescription(s32 state)
+{
+    switch (state)
 @@ -1238,8 +1260,17 @@ static void PrintNoRibbonWinners(void)
      FillWindowPixelBuffer(gfx->optionDescWindowId, PIXEL_FILL(6));
      AddTextPrinterParameterized3(gfx->optionDescWindowId, FONT_NORMAL, (192 - width) / 2, 1, sOptionDescTextColors2, 0, s);
