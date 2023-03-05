@@ -8,21 +8,22 @@ First, we want to open [include/constants/global.h](https://github.com/pret/poke
 + // Version ID modifiers used for identifying unofficial games.
 + // The idea is that each unofficial game will have its own number they can use in conjunction with one of the official origin game IDs
 + // so that they do not have to requisition a new ID for every project
-+ #define MODIFIER_NONE             0   // official games
-+ #define MODIFIER_HELIODOR         1   // 3-1 is Heliodor
-+ #define MODIFIER_DX               2   // 4-2 is FireRed DX and 5-2 is LeafGreen DX
-+ #define MODIFIER_CITRUS_BOLT      3   // Reserved for on-the-fly loading CrystalDust into this system
-+ #define MODIFIER_JAIZU            4   // 3-4 is Emerald Cross
-+ #define MODIFIER_EMERALD_ENHANCED 27  // 3-27 is Emerald Enhanced
-+ #define MODIFIER_TOBA             222 // Reserved by AquaticTyphoon#7935 for their TOBA region.
++ #define DEV_GAME_FREAK              0   // Official Games
++ #define DEV_SOLITAIRI               1	  // 3-1 is Heliodor. Pokemon are also flagged with 1-1, 2-1, 4-1, 5-1, and 12-1 for legality purposes.
++ #define DEV_SHINY_DRAGON_HUNTER     2	  // 4-2 is FireRed DX and 5-2 is LeafGreen DX
++ #define DEV_SOLITAIRI_2             3	  // 4-3 is modified CrystalDust
++ #define DEV_JAIZU                   4   // 3-4 is Emerald Cross
++ #define DEV_RYUHOUJI                5   // 3-5 is Emerald Enhanced
++ #define DEV_ASPARAGUS_EDUARDO       6
++ #define DEV_AQUATIC_TYPHOON         222
 ```
 
 These are constant values for the different possible IDs we're gonna use. A couple have already been reserved but the tutorial will allow for 255 different IDs. Think of a number and define it like the following:
 ```c
-#define VERSION_MODIFIER (MODIFIER_DX)
+#define VERSION_MODIFIER (DEV_SHINY_DRAGON_HUNTER)
 ```
 
-For this tutorial, I will be using `MODIFIER_DX` but as mentioned previously, you can use any value you want.
+For this tutorial, I will be using `DEV_SHINY_DRAGON_HUNTER` but as mentioned previously, you can use any value you want.
 
 So next, we want to open [include/link.h](https://github.com/pret/pokeemerald/blob/master/include/link.h) and [include/link_rfu.h](https://github.com/pret/pokeemerald/blob/master/include/link_rfu.h) as we will be editing a couple structs. In `include/link.h`, we need to find `struct LinkPlayer` and make the following change:
 ```diff
@@ -258,7 +259,7 @@ static u8 GetSetCardType(void)
         if (sData->trainerCard.version == VERSION_FIRE_RED || sData->trainerCard.version == VERSION_LEAF_GREEN)
         {
             sData->isHoenn = FALSE;
-            if (sData->trainerCard.versionModifier == MODIFIER_DX)
+            if (sData->trainerCard.versionModifier == DEV_SHINY_DRAGON_HUNTER)
                 return CARD_TYPE_EMERALD;
             else
                 return CARD_TYPE_FRLG;
@@ -285,7 +286,7 @@ Okay, now we need to go the function `VersionToCardType` and make the following 
     if (version == VERSION_FIRE_RED || version == VERSION_LEAF_GREEN)
 -        return CARD_TYPE_FRLG;
 +    {
-+        if (versionModifier == MODIFIER_DX)
++        if (versionModifier == DEV_SHINY_DRAGON_HUNTER)
 +            return CARD_TYPE_EMERALD;
 +        else
 +            return CARD_TYPE_FRLG;
