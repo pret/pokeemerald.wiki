@@ -8,11 +8,12 @@ First, we want to open [include/constants/global.h](https://github.com/pret/poke
 + // Version ID modifiers used for identifying unofficial games.
 + // The idea is that each unofficial game will have its own number they can use in conjunction with one of the official origin game IDs
 + // so that they do not have to requisition a new ID for every project
-+ #define MODIFIER_NONE             0 // official games
-+ #define MODIFIER_HELIODOR         1 // 3-1 is Heliodor
-+ #define MODIFIER_DX               2 // 4-2 is FireRed DX and 5-2 is LeafGreen DX
-+ #define MODIFIER_CITRUS_BOLT      3 // Reserved for on-the-fly loading CrystalDust into this system
-+ #define MODIFIER_JAIZU            4 // 3-4 is Emerald Cross
++ #define MODIFIER_NONE             0   // official games
++ #define MODIFIER_HELIODOR         1   // 3-1 is Heliodor
++ #define MODIFIER_DX               2   // 4-2 is FireRed DX and 5-2 is LeafGreen DX
++ #define MODIFIER_CITRUS_BOLT      3   // Reserved for on-the-fly loading CrystalDust into this system
++ #define MODIFIER_JAIZU            4   // 3-4 is Emerald Cross
++ #define MODIFIER_EMERALD_ENHANCED 27  // 3-27 is Emerald Enhanced
 + #define MODIFIER_TOBA             222 // Reserved by AquaticTyphoon#7935 for their TOBA region.
 ```
 
