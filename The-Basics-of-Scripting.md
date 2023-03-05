@@ -9,9 +9,9 @@ To start, you don't need any special scripting tools such as XSE - all you need 
 Table of Contents:
 - [Labelling](#Labelling)
 - [Simple Text Scripts](#Simple-Text-Scripts)
-- [Buffers](#Buffers)
 - [Flags](#Flags)
 - [Variables](#Variables)
+- [Buffers](#Buffers)
 - [Player Gender Check](#Player-Gender-Check)
 - [Hide/Show Map Objects](#HideShow-Map-Objects)
 - [Give, Take, & Check for Items](#give-take--check-for-items)
@@ -26,6 +26,7 @@ Table of Contents:
 - [Play Pokémon Cry](#play-pok%C3%A9mon-cry)
 - [Time-Based Scripts](#time-based-scripts)
 - [Sound Effects & Fanfares](#sound-effects--fanfares)
+- [Advanced Messages](#Advanced-Messages)
 
 # Labelling
 
@@ -61,7 +62,7 @@ Text_SimpleMsgScript:
 
 Let's break down the script:
 
-- `lock` waits for the player to stop moving and then prevents NPC being spoken to from moving.
+- `lock` waits for the player to stop moving and then prevents the NPC being spoken to from moving.
     - Alternatively, `lockall` stops all NPCs on the map from moving.
     - Note: the player is prevented from moving while a script is executing, regardless of the use of `lock`.
 - `faceplayer` makes the NPC or object the player just talked to face the player.
@@ -75,9 +76,10 @@ For the text part:
 - `.string` indicates a line of in-game text.
 - `{PLAYER}` is a "placeholder" that displays the player's name.
 - `\n` moves text printing to the next line.
-- `\l` is only used after the initial use of `\n` to scroll down to the next line after the player presses a button.
-- `\p` also waits for play input then clears the display before continuing. Good for new sentences.
+- `\l` scrolls down to the next line after the player presses a button.
+- `\p` clears the display after the player presses a button. Good for new sentences.
 - `$` indicates the end of the text. Make sure this is at the end of your text, otherwise the game will continue to print garbage afterwards.
+- Generally your text should use `\n` once then use `\l` until a `\p` is used, then repeat.
 
 The `msgbox` line contains our label for the text to be displayed, as well as the type of msgbox.
 - `MSGBOX_DEFAULT` - If you don't supply a type, it defaults to this type. This type will display the text and then wait for the player to press any button before continuing the script.
@@ -85,7 +87,7 @@ The `msgbox` line contains our label for the text to be displayed, as well as th
 - `MSGBOX_SIGN` - This type of msgbox does `lock` and `release` for you. Used most often with signs.
 - `MSGBOX_YESNO` - This type of msgbox presents a Yes/No option once it's finished printing. (See also: the `yesnobox` command.)
 
-Here's an example of MSGBOX_NPC:
+Here's an example of `MSGBOX_NPC`:
 
 ```gas
 Script_SimpleNPCScript::
@@ -97,7 +99,7 @@ Text_SimpleNPCScript:
 	.string "My name is Adam.$"
 ```
 
-Here's an example of MSGBOX_SIGN:
+Here's an example of `MSGBOX_SIGN`:
 
 ```gas
 Script_SignpostScript::
@@ -109,7 +111,7 @@ Text_SignpostScript:
 	.string "Bitter taste, better cure!$"
 ```
 
-Here's an example for MSGBOX_YESNO:
+Here's an example for `MSGBOX_YESNO`:
 
 ```gas
 Script_SimpleYesNoScript::
@@ -138,56 +140,11 @@ Text_PlayerAnsweredNo:
 	.string "I guess you've never raised one.$"
 ```
 
-A few more notes about MSGBOX_YESNO:
+A few more notes about `MSGBOX_YESNO`:
 - The `compare VAR_RESULT` line checks the result of the player's answer - 0 for "No", 1 for "Yes" (or you can use the constants `NO` and `YES`, or `FALSE` and `TRUE` respectively). More about vars later!
 - The `goto_if_eq` line means the script will go to a new label if the result is equal to what we specified above, in this case, 0. If it's *not* equal to that, the script will continue as normal.
 
-
-# Buffers
-
-Let's start with `bufferleadmonspeciesname`, which displays the species of your player's first party member - just like it says on the tin!
-```gas
-bufferleadmonspeciesname [STR_VAR]
-```
-
-The argument is where you choose the string variable to assign the lead Pokémon's name to. There are three string vars: `STR_VAR_1`, `STR_VAR_2`, and `STR_VAR_3`, and they can be referenced as placeholders. (Note: in older versions of pokeemerald, you had to reference the string vars by array index, ie STR_VAR_1 = 0, STR_VAR_2 = 1, etc.)
-
-<img align="right" src="https://user-images.githubusercontent.com/794812/222921833-b4eb03ea-08a6-494b-904c-e6605bc82c9d.gif">  
-
-```gas
-Script_LeadPartyMemberIsCute::
-    bufferleadmonspeciesname STR_VAR_1
-    msgbox Text_LeadPartyMemberIsCute, MSGBOX_NPC
-    end
-
-Text_LeadPartyMemberIsCute:
-    .string "Aww, your {STR_VAR_1} is so cute!$"
-```
-
-Note: The `bufferleadmonspeciesname` command has to come before the msgbox that uses it, otherwise the game will display whatever was in the string variable before. This is true for all buffer commands.
-
-```
-bufferspeciesname [STR_VAR], [SPECIES_*]
-```
-
-The `bufferspeciesname` is similar to before, only you're adding a comma and the name of the species you want to display. Let's combine both `bufferleadmonspeciesname` and `bufferspeciesname` in a script:
-
-<img align="right" src="https://user-images.githubusercontent.com/794812/222922033-ca3efb6d-7343-4dfe-8988-8c026df97f1e.png">  
-
-```gas
-Script_CombiningBufferCommands::
-    bufferleadmonspeciesname 0
-    bufferspeciesname 1, SPECIES_TOTODILE
-    msgbox Text_CombiningBufferCommands, MSGBOX_NPC
-    end
-
-Text_CombiningBufferCommands:
-    .string "Your {STR_VAR_1} is cool, but I\n"
-    .string "bet my {STR_VAR_2} is stronger!$"
-```
-
-All we've done here is store the player's lead Pokémon in {STR_VAR_1} and Totodile's name in {STR_VAR_2}. Should you need them, the list of defines for Pokémon is in `include\constants\species.h`.
-
+In the remaining sections, we're going to go over several common commands and what you can do with them. If you want a list of all commands, you can look in `asm/macros/event.inc`, which defines all the commands that can be used in the scripts. All of the commands have an explanation of what they do above them.
 
 # Flags
 
@@ -264,6 +221,64 @@ A list of the different conditions for `goto_if`/`call_if`:
 - `goto_if_le` = Less Than or Equal To
 - `goto_if_ge` = Greater Than or Equal To
 
+
+# Buffers
+
+Let's start with `bufferleadmonspeciesname`, which displays the species of your player's first party member - just like it says on the tin!
+```gas
+bufferleadmonspeciesname [STR_VAR]
+```
+
+The argument is where you choose the string variable to assign the lead Pokémon's name to. There are three string vars: `STR_VAR_1`, `STR_VAR_2`, and `STR_VAR_3`, and they can be referenced as placeholders. (Note: in older versions of pokeemerald, you had to reference the string vars by array index, ie STR_VAR_1 = 0, STR_VAR_2 = 1, etc.)
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222921833-b4eb03ea-08a6-494b-904c-e6605bc82c9d.gif">  
+
+```gas
+Script_LeadPartyMemberIsCute::
+    bufferleadmonspeciesname STR_VAR_1
+    msgbox Text_LeadPartyMemberIsCute, MSGBOX_NPC
+    end
+
+Text_LeadPartyMemberIsCute:
+    .string "Aww, your {STR_VAR_1} is so cute!$"
+```
+
+Note: The `bufferleadmonspeciesname` command has to come before the msgbox that uses it, otherwise the game will display whatever was in the string variable before. This is true for all buffer commands.
+
+```gas
+bufferspeciesname [STR_VAR], [SPECIES_*]
+```
+
+The `bufferspeciesname` is similar to before, only you're adding a comma and the name of the species you want to display. Let's combine both `bufferleadmonspeciesname` and `bufferspeciesname` in a script:
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222922033-ca3efb6d-7343-4dfe-8988-8c026df97f1e.png">  
+
+```gas
+Script_CombiningBufferCommands::
+    bufferleadmonspeciesname 0
+    bufferspeciesname 1, SPECIES_TOTODILE
+    msgbox Text_CombiningBufferCommands, MSGBOX_NPC
+    end
+
+Text_CombiningBufferCommands:
+    .string "Your {STR_VAR_1} is cool, but I\n"
+    .string "bet my {STR_VAR_2} is stronger!$"
+```
+
+All we've done here is store the player's lead Pokémon in `{STR_VAR_1}` and Totodile's name in `{STR_VAR_2}`. Should you need them, the list of defines for Pokémon is in `include\constants\species.h`.
+
+There are many other commands which can buffer strings into string variables, all named pretty straightforwardly (but as always, you can look in `asm/macros/event.inc` for more info):
+
+```gas
+bufferpartymonnick [STR_VAR], [PARTY SLOT]
+bufferitemname [STR_VAR], [ITEM_ID]
+bufferitemnameplural [STR_VAR], [ITEM_ID], [Quantity]
+buffermovename [STR_VAR], [MOVE_ID]
+buffernumberstring [STR_VAR], [Number]
+bufferstring [STR_VAR], [Text Label]
+buffertrainerclassname [STR_VAR], [TRAINER_ID]
+buffertrainername [STR_VAR], [TRAINER_ID]
+```
 
 # Player Gender Check
 
@@ -474,7 +489,7 @@ Script_GivePokemonDemo::
 	compare VAR_RESULT, 6
 	goto_if_eq Script_PlayerHasFullParty
 	givemon SPECIES_DRATINI, 5, ITEM_DRAGON_FANG
-	playfanfare MUS_FANFA4
+	playfanfare MUS_OBTAIN_ITEM
 	msgbox Text_ReceivedDratini, MSGBOX_DEFAULT
 	waitfanfare
 	release
@@ -515,7 +530,7 @@ Script_GiveEggDemo::
 	compare VAR_RESULT, 6
 	goto_if_eq Script_PlayerHasFullParty
 	giveegg SPECIES_LARVITAR
-	playfanfare MUS_FANFA4
+	playfanfare MUS_OBTAIN_ITEM
 	msgbox Text_ReceivedEgg, MSGBOX_DEFAULT
 	waitfanfare
 	release
@@ -941,4 +956,112 @@ waitfanfare
 ```
 
 You can find a list of labels for sound effects and music in `include\constants\songs.h`.
+
+
+# Advanced Messages
+
+If you wanna do something more advanced with your message boxes, then it's time to get into some more advanced commands and things.
+
+Firstly, the `msgbox` command (using `MSGBOX_DEFAULT`) is actually a convenience command that does the following:
+
+```gas
+message [Label]
+waitmessage
+waitbuttonpress
+```
+
+- The `message` command is what actually starts showing the message box to the player. 
+- The `waitmessage` command pauses script execution until the message is finished printing.
+    - Note: The message is not "finished printing" until it reaches a `$`. If the message is waiting for the user to press a button when it hits a `\p` or `\l`, it is still waiting for the message to "finish printing".
+- The `waitbuttonpress` command does exactly what it says: waits for the player to press A or B.
+	- This is here because as soon as the message finishes printing, `waitmessage` ends, which means the player may not have time to read that last part of the message before the script continues if you don't wait for an additional button press.
+
+Another command we can use is the `closemessage` command (no arguments), which simply closes the message box without needing to use `release`.
+
+### Message box "continuation"
+
+If you look at the speech Professor Birch gives at the start of the game, you'll notice the first advanced trick for messages: Using `\p` followed by `$`. This is the trick that Professor Birch's speech uses at the beginning of the game to do things while text is printing.
+
+Because `\p` displays a downward arrow as it's waiting for the player, and `waitmessage` continues to wait even when the downward arrow is flashing. Using this, you can make it look like a message box "continues" on without any break by using `\p$` at the end of the message. I'll show you what I mean below.
+
+### Placeholders
+
+We've already talked a bit about placeholders in text: `{PLAYER}` is a placeholder for the player's name, and `{STR_VAR_1}`, `{STR_VAR_2}`, and `{STR_VAR_3}` are placeholders for whatever we want to buffer into the variables.
+
+But there are many more placeholders we can use, and we can create our own placeholders as well (but that's beyond the scope of this tutorial).
+
+What we're interested in for this section is the commands we can put inside placeholders:
+- `{COLOR [COLOR]}` can change the color of our text. 
+- `{HIGHLIGHT [COLOR]}` changes the color of the background of our text.
+- `{SHADOW [COLOR]}` changes the drop shadow of the text.
+    - [COLOR]s are anything in the textbox palette, which includes `RED`, `GREEN`, `BLUE`, `WHITE`, and `LIGHT_RED`, `LIGHT_BLUE`, `LIGHT_GREEN`, `LIGHT_GRAY`, and `DARK_GRAY`.
+- `{PAUSE [TIME]}` pauses the text for [TIME] number of frames. So `{PAUSE 60}` pauses the text for one second. 
+    - You can only put up to 255 in [TIME], but you can put multiple pauses one after the other.
+- `{CLEAR_TO [NUM]}` makes the text printer print whitespace until it gets to a given x-offset. This is used most often in menus to print text to the right.
+- `{FONT [FONT]}` changes the font of the printed text 
+	- Fonts are one of `FONT_SMALL`, `FONT_NORMAL`, `FONT_SHORT`, `FONT_NARROW`, or `FONT_SMALL_NARROW`.
+	- Note: Despite `{RESET_FONT}` being a valid placeholder command, it doesn't do anything in vanilla. [However, we have a tutorial on how to implement it here.](https://github.com/pret/pokeemerald/wiki/Implement-Missing-Text-Function-RESET_FONT)
+- `{PLAY_SE [SOUND]}` is equivalent to using the `playse` command mid-textbox.
+- `{WAIT_SE}` is equivalent to using the `waitse` command mid-textbox.
+- `{PLAY_BGM [MUSIC]}` is similar to using the `playbgm`
+- `{JPN}` switches to printing Japanese text, and `{ENG}` switches back to English text.
+
+See `charmap.txt` for a list of everything you can put into in-game strings. Ones prepended with `B_` are for in-battle only.
+
+### Separating the message from the wait
+
+Now that we're using the `message` and `waitmessage` commands separately, nothing is stopping us from putting some things in-between them if we wish. Remember that `message` *starts* printing the text, and `applymovement` *starts* the object's movement script. 
+
+So, with all of the above, we can do something like the following:
+
+<img align="right" src="https://user-images.githubusercontent.com/794812/222977714-ba39a37b-6dac-43ae-800d-b5b94e151e99.gif">
+
+```gas
+EventScript_ScienceMan::
+	lock
+	faceplayer
+	message Text_CanUsePCToStoreItems1
+	waitmessage
+	message Text_CanUsePCToStoreItems2
+	applymovement VAR_LAST_TALKED, Movement_CanUsePCToStoreItems1
+	waitmessage
+	waitbuttonpress
+	waitmovement VAR_LAST_TALKED
+	closemessage
+	delay 8
+	applymovement VAR_LAST_TALKED, Movement_CanUsePCToStoreItems2
+	waitmovement VAR_LAST_TALKED
+	release
+	end
+
+Text_CanUsePCToStoreItems1:
+	.string "Did you know?{PAUSE 30} You can use a PC!{PAUSE 30}\n"
+	.string "To store {COLOR RED}ITEMS?!{COLOR DARK_GRAY}\l"
+	.string "{SHADOW DARK_GRAY}Items!{SHADOW LIGHT_GRAY} "
+	.string "{HIGHLIGHT LIGHT_BLUE}ITEMS{HIGHLIGHT WHITE}, mind you!!\p"
+	.string "$"
+	
+Text_CanUsePCToStoreItems2:
+	.string "The power of science is staggering!\p"
+	.string "{CLEAR_TO 80}STAGGERING!!$"
+
+Movement_CanUsePCToStoreItems1:
+	jump_in_place_up_down
+	delay_16
+	emote_exclamation_mark
+	delay_16
+	step_end
+Movement_CanUsePCToStoreItems2:
+	face_down
+	delay_8
+	face_left
+	delay_8
+	face_up
+	delay_8
+	face_right
+	delay_8
+	face_player
+	step_end
+
+```
 
