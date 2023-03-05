@@ -11,11 +11,11 @@ First, we want to open [include/constants/global.h](https://github.com/pret/poke
 + #define DEV_GAME_FREAK              0   // Official Games
 + #define DEV_SOLITAIRI               1	  // 3-1 is Heliodor. Pokemon are also flagged with 1-1, 2-1, 4-1, 5-1, and 12-1 for legality purposes.
 + #define DEV_SHINY_DRAGON_HUNTER     2	  // 4-2 is FireRed DX and 5-2 is LeafGreen DX
-+ #define DEV_SOLITAIRI_2             3	  // 4-3 is modified CrystalDust
++ #define DEV_ASPARAGUS_EDUARDO       3	  // Reserved.
 + #define DEV_JAIZU                   4   // 3-4 is Emerald Cross
 + #define DEV_RYUHOUJI                5   // 3-5 is Emerald Enhanced
-+ #define DEV_ASPARAGUS_EDUARDO       6
-+ #define DEV_AQUATIC_TYPHOON         222
+
++ #define DEV_AQUATIC_TYPHOON         222 // Reserved.
 ```
 
 These are constant values for the different possible IDs we're gonna use. A couple have already been reserved but the tutorial will allow for 255 different IDs. Think of a number and define it like the following:
