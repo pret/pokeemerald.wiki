@@ -1,7 +1,7 @@
 (Article originally by tustin2121)
 
 # The Task System
-As discussed in **[The Game Loop](Overview%3A-The-Game-Loop)**, the main callbacks usually don't have any game logic in them. This is because the Gen 3 engine uses the Task System to perform logic operations during a given screen. Let's go over how these tasks work, using the Cable Car cutscene as an example.
+As discussed in **[The Game Loop](Overview%E2%88%B6-The-Game-Loop)**, the main callbacks usually don't have any game logic in them. This is because the Gen 3 engine uses the Task System to perform logic operations during a given screen. Let's go over how these tasks work, using the Cable Car cutscene as an example.
 
 During initialization of the cutscene, you'll see the following lines:
 ```c
