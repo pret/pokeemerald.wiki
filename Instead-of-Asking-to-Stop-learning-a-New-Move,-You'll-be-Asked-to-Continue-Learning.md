@@ -30,7 +30,7 @@ index a81d3e4d1..0baf55ac6 100644
  const u8 gText_MoveRelearnerAndPoof[] = _("{PAUSE 32}1, {PAUSE 15}2, and {PAUSE 15}â€¦ {PAUSE 15}â€¦ {PAUSE 15}â€¦ {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p");
  const u8 gText_MoveRelearnerPkmnForgotMoveAndLearnedNew[] = _("{STR_VAR_1} forgot {STR_VAR_3}.\pAndâ€¦\p{STR_VAR_1} learned {STR_VAR_2}.");
  const u8 gText_MoveRelearnedPkmnDidNotLearnMove[] = _("{STR_VAR_1} did not learn the\nmove {STR_VAR_2}."); // Unused
- const u8 gText_MoveRelearnerGiveUp[] = _("Give up trying to teach a new\nmove to {STR_VAR_1}?");
+ const u8 gText_MoveRelearnerGiveUp[] = _("Continue trying to teach a new\nmove to {STR_VAR_1}?");
 ```
 
 ```diff
@@ -124,6 +124,23 @@ index c61b129ac..63b1f0fb5 100644
 ```diff
 ----------------------------- src/move_relearner.c -----------------------------
 index 3007aece0..cdd55c94c 100644
+@@ -608,12 +608,8 @@ static void DoMoveRelearnerMain(void)
+    case MENU_STATE_GIVE_UP_CONFIRM:
+        {
+            s8 selection = Menu_ProcessInputNoWrapClearOnChoose();
+
+-           if (selection == 0)
++           if (selection == MENU_B_PRESSED || selection == 1)
+            {
+                gSpecialVar_0x8004 = FALSE;
+                sMoveRelearnerStruct->state = MENU_STATE_FADE_AND_RETURN;
+            }
+-           else if (selection == MENU_B_PRESSED || selection == 1)
++           else if (selection == 0)
+            {
+                if (sMoveRelearnerMenuSate.showContestInfo == FALSE)
+                {
+                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
 @@ -608,12 +608,8 @@ static void DoMoveRelearnerMain(void)
          {
              s8 var = Menu_ProcessInputNoWrapClearOnChoose();
