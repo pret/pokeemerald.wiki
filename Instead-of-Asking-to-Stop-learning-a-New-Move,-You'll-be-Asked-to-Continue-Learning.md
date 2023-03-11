@@ -124,23 +124,23 @@ index c61b129ac..63b1f0fb5 100644
 ```diff
 ----------------------------- src/move_relearner.c -----------------------------
 index 3007aece0..cdd55c94c 100644
-@@ -608,12 +608,8 @@ static void DoMoveRelearnerMain(void)
-    case MENU_STATE_GIVE_UP_CONFIRM:
-        {
-            s8 selection = Menu_ProcessInputNoWrapClearOnChoose();
-
--           if (selection == 0)
-+           if (selection == MENU_B_PRESSED || selection == 1)
-            {
-                gSpecialVar_0x8004 = FALSE;
-                sMoveRelearnerStruct->state = MENU_STATE_FADE_AND_RETURN;
-            }
--           else if (selection == MENU_B_PRESSED || selection == 1)
-+           else if (selection == 0)
-            {
-                if (sMoveRelearnerMenuSate.showContestInfo == FALSE)
-                {
-                    sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
+@@ -547,14 +554,14 @@ static void DoMoveRelearnerMain(void)
+     case MENU_STATE_GIVE_UP_CONFIRM:
+         {
+             s8 selection = Menu_ProcessInputNoWrapClearOnChoose();
+ 
+-            if (selection == 0)
++            if (selection == MENU_B_PRESSED || selection == 1)
+             {
+                 gSpecialVar_0x8004 = FALSE;
+                 sMoveRelearnerStruct->state = MENU_STATE_FADE_AND_RETURN;
+             }
+-            else if (selection == MENU_B_PRESSED || selection == 1)
++            else if (selection == 0)
+             {
+                 if (sMoveRelearnerMenuSate.showContestInfo == FALSE)
+                 {
+                     sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
 @@ -608,12 +608,8 @@ static void DoMoveRelearnerMain(void)
          {
              s8 var = Menu_ProcessInputNoWrapClearOnChoose();
