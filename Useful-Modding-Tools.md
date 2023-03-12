@@ -45,3 +45,14 @@ The vast majority of background images in pokeemerald use a graphical data file 
 **Download:** [Github Repository](https://github.com/AsparagusEduardo/PoryMoves)
 
 This tool allows you to set movesets for all Pokémon. You can choose from data from multiple generation ranging all the way up to the most recent games. Additionally, you can customize and modify the movesets after selecting a template.
+
+# Pokémon Emerald Textbox Simulator
+
+**Type:** Web-based tool  
+**Usefulness:** Extra useful if not using Poryscript  
+**Maintainer:** meejle  
+**Open in a new tab:** [Github.io](https://meejle.github.io)
+
+![idk](https://user-images.githubusercontent.com/35422415/224565024-2ddf019f-370a-443c-8a85-367b1fafb2cc.png)
+
+This is a laughably-simple web-based tool that allows you to experiment with text wrapping and sentence lengths in your browser, without having to rebuild your ROM every time. Even if you're using Poryscript, this might save you some time rewriting your sentences to stop them wrapping onto too many lines.
