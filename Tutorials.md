@@ -434,7 +434,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Adding Hyper Training Stats](https://www.pokecommunity.com/showpost.php?p=10597632&postcount=446)|⭐|<span title="Code">💻</span>
 📙 [Catch a Trainer's Pokémon](https://www.pokecommunity.com/showpost.php?p=10492545&postcount=2)|⭐|<span title="Battle">⚔</span> 
 📄 [Adding Time Based Encounters](https://github.com/pret/pokeemerald/wiki/Adding-Time-Based-Encounters)|⭐|<span title="Battle">⚔</span><span title="Scripting">📝</span>  
-📄 [Add A PokeVial Item](https://github.com/pret/pokeemerald/wiki/Add-A-PokeVial-Item)|⭐|<span title="Items">🎒⚔</span> 
 📄 [Amulet Coin Effects If Anyone In Party is Holding It](https://github.com/pret/pokeemerald/wiki/Amulet-Coin-Effects-If-Anyone-In-Party-is-Holding-It)|⭐|<span title="Battle">⚔</span> 
 [⬆️ Back to the top](#list)
 
