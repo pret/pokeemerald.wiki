@@ -47,7 +47,7 @@ If your project is old enough that it doesn't have this constant you will need t
 The first function we tackle is `DrawMetatile` in `src/field_camera.c`, which is responsible for rendering the metatiles to VRAM. We overwrite the function with the following:
 
 ```C
-static void DrawMetatile(s32 metatileLayerType, u16 *tiles, u16 offset)
+static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
 {
     if (metatileLayerType == 0xFF)
     {
