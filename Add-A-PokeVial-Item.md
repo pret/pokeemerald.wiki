@@ -253,7 +253,6 @@ index 99cf1f9ed..a8e8ee0ed 100644
      case ITEM_SHADOW_MAIL:
      case ITEM_TROPIC_MAIL:
 -    case ITEM_DREAM_MAIL:
-+    case ITEM_POKEVIAL:
      case ITEM_FAB_MAIL:
      case ITEM_RETRO_MAIL:
          return TRUE;
