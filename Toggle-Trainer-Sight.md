@@ -20,11 +20,14 @@ Open [src/trainer_see.c](../blob/master/src/trainer_see.c). Find `CheckForTraine
 bool8 CheckForTrainersWantingBattle(void)
 {
     u8 i;
-    
+
+    gNoOfApproachingTrainers = 0;
+    gApproachingTrainerId = 0;
+
     if (FlagGet(FLAG_SYS_TOGGLE_TRAINER_BATTLES))
         return FALSE;
-    
-    gNoOfApproachingTrainers = 0;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     //etc...
 ```
 
