@@ -184,7 +184,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make the keyboard auto-switch to lowercase after the first character](https://github.com/pret/pokeemerald/wiki/Automatically-make-the-keyboard-switch-to-lowercase-after-the-first-character/)|⭐|<span title="UI">📋</span> 
 📙 [Auto-switch to Lower Case in Naming Screen](https://www.pokecommunity.com/showpost.php?p=10199896&postcount=139)|⭐|<span title="UI">📋</span> 
 📙 [Move Pokémon as first PSS option](https://www.pokecommunity.com/showpost.php?p=10065761)|⭐|<span title="UI">📋</span> 
-📄 [Add Move Relearning Into Party Menu](https://github.com/pret/pokeemerald/wiki/Add-Move-Relearning-Into-Party-Menu)|⭐|<span title="UI">📋</span> 
 📄 [Allow the player to nickname their Pokémon from the party menu](https://github.com/pret/pokeemerald/wiki/Nickname-your-Pok%C3%A9mon-from-the-party-menu)|⭐|<span title="UI">📋</span> 
 📙 [Swap party screen slots using Select](https://www.pokecommunity.com/showpost.php?p=10420662)|⭐|<span title="UI">📋</span> 
 📙 [XY-style Wrapping Summary Screen](https://www.pokecommunity.com/showpost.php?p=10060875&postcount=27)|⭐|<span title="UI">📋</span> 
