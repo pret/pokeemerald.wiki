@@ -112,13 +112,13 @@ With this one:
 
         if (saveStatus == SAVE_STATUS_OK)
         {
-            DestroySprite(&gSprites[spriteId]);
             ShowSaveMessage(gText_PlayerSavedGame, SaveSuccessCallback);
+            DestroySprite(&gSprites[spriteId]);
         }
         else
         {
-            DestroySprite(&gSprites[spriteId]);
             ShowSaveMessage(gText_SaveError, SaveErrorCallback);
+            DestroySprite(&gSprites[spriteId]);
         }
 
 ## Step 3: Make changes to src/save.c
