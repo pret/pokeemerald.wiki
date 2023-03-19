@@ -264,7 +264,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10374475)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
 📙 [Skipping the Poochyena Battle After Starter Choice](https://www.pokecommunity.com/showpost.php?p=9995188&postcount=16)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
 📙 [Move camera to a coordinates and return camera to the player specials](https://www.pokecommunity.com/showpost.php?p=10211150)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
-📙 [Get an event object's facing direction in an overworld script](https://www.pokecommunity.com/showpost.php?p=10436946)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
 📄 [Trigger Map Scripts By Flag](https://github.com/pret/pokeemerald/wiki/Trigger-Map-Scripts-By-Flag)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
 📙 [Change Object Event Movement Type in Real Time](https://www.pokecommunity.com/showpost.php?p=10163613&postcount=81)|⭐⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span> 
 📙 [Custom Battle Music Via Scripting (Emerald / Firered)](https://www.pokecommunity.com/showpost.php?p=10341282)|⭐|<span title="Script">📝</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
