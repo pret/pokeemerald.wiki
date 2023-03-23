@@ -121,38 +121,10 @@ index 3fb9be576..6b7ee9e35 100644
  
  static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
  {
--    if (PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
-+    if ((PartyHasMonWithSurf() == TRUE || CheckBagHasItem(ITEM_HM03_SURF ,1)) && IsPlayerFacingSurfableFishableWater() == TRUE)
-         return EventScript_UseSurf;
+-    if (FlagGet(FLAG_BADGE05_GET) == TRUE && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
++    if ((FlagGet(FLAG_BADGE05_GET) == TRUE || PartyHasMonWithSurf() == TRUE || CheckBagHasItem(ITEM_HM03_SURF ,1)) && IsPlayerFacingSurfableFishableWater() == TRUE)
  
      if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
-```
-
-```diff
-------------------------------- src/overworld.c -------------------------------
-index d59417232..326f9073a 100644
-@@ -65,8 +65,10 @@
- #include "constants/region_map_sections.h"
- #include "constants/songs.h"
- #include "constants/trainer_hill.h"
- #include "constants/weather.h"
-+#include "item.h"
-+#include "constants/items.h"
- 
- struct CableClubPlayer
- {
-     u8 playerId;
-@@ -972,8 +974,10 @@ bool32 Overworld_IsBikingAllowed(void)
- // Flash level of 7 is the smallest flash radius
- // Flash level of 8 is fully black
- void SetDefaultFlashLevel(void)
- {
-+    if (CheckBagHasItem(ITEM_HM05_FLASH ,1))
-+        FlagSet(FLAG_SYS_USE_FLASH);
-     if (!gMapHeader.cave)
-         gSaveBlock1Ptr->flashLevel = 0;
-     else if (FlagGet(FLAG_SYS_USE_FLASH))
-         gSaveBlock1Ptr->flashLevel = 1;
 ```
 
 ## Only Pokemon that can Learn HM can Use Field Move so Long as HM is in Bag
@@ -195,11 +167,8 @@ index 984d965f2..c180c93dc 100644
 +    case MOVE_WATERFALL:
 +        item = ITEM_HM07;
 +        break;
-+    case MOVE_WHIRLPOOL:
-+        item = ITEM_HM08;
-+        break;
 +    case MOVE_DIVE:
-+        item = ITEM_HM09;
++        item = ITEM_HM08;
 +        break;
 +    default:
 +        item = 0;
@@ -247,7 +216,7 @@ index f36987570..5ed43b140 100644
              break;
          }
      }
-+    if (gSpecialVar_Result == PARTY_SIZE && (CheckBagHasItem(MoveToHM(moveId))){
++    if (gSpecialVar_Result == PARTY_SIZE && (CheckBagHasItem(MoveToHM(moveId), 1))){
 +        for (i = 0; i < PARTY_SIZE; i++)
 +        {
 +            u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
@@ -285,9 +254,8 @@ index 3fb9be576..6b7ee9e35 100644
  
  static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
  {
--    if (PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
-+    if ((PartyHasMonWithSurf() == TRUE || CheckBagHasItem(ITEM_HM03_SURF ,1)) && IsPlayerFacingSurfableFishableWater() == TRUE)
-         return EventScript_UseSurf;
+-    if (FlagGet(FLAG_BADGE05_GET) == TRUE && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
++    if ((FlagGet(FLAG_BADGE05_GET) == TRUE || PartyHasMonWithSurf() == TRUE || CheckBagHasItem(ITEM_HM03_SURF ,1)) && IsPlayerFacingSurfableFishableWater() == TRUE)
  
      if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
 ```
@@ -334,19 +302,7 @@ index d43a1f964..20199397e 100644
 +    return FALSE;
 +}
 +
- void SetDefaultFlashLevel(void)
- {
-+    if (CheckBagHasItem(ITEM_HM05_FLASH ,1) && CanLearnFlashInParty())
-+        FlagSet(FLAG_SYS_USE_FLASH);
-     if (!gMapHeader.cave)
-         gSaveBlock1Ptr->flashLevel = 0;
-     else if (FlagGet(FLAG_SYS_USE_FLASH))
-         gSaveBlock1Ptr->flashLevel = 1;
-     else
-         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel - 1;
- }
 ```
-
 ## Fly Still Needs to be Added in.  
 Also, Flash needs to be used on Registeel's tomb.  
 For those, I followed [this tutorial](https://www.pokecommunity.com/showpost.php?p=10420068) that [ScyrousFX](https://www.pokecommunity.com/member.php?u=980149) did a great job making. But the tutorial doesn't include an HM checking the bag, so I added it.
@@ -381,4 +337,64 @@ index eef081849..920f672a8 100755
      {
          if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
              AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SWITCH);
+```
+
+## Using Flash automatically
+You can set the game to use Flash automatically after entering a cave with this change to `src/overworld.c`.
+
+If you were using [Any Pokemon can Use Field Move so Long as HM is in Bag](https://github.com/pret/pokeemerald/wiki/Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them/_edit#any-pokemon-can-use-field-move-so-long-as-hm-is-in-bag), use this one.
+```diff
+------------------------------- src/overworld.c -------------------------------
+index d59417232..326f9073a 100644
+@@ -65,8 +65,10 @@
+ #include "constants/region_map_sections.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+ #include "constants/weather.h"
++#include "item.h"
++#include "constants/items.h"
+ 
+ struct CableClubPlayer
+ {
+     u8 playerId;
+@@ -972,8 +974,10 @@ bool32 Overworld_IsBikingAllowed(void)
+ // Flash level of 7 is the smallest flash radius
+ // Flash level of 8 is fully black
+ void SetDefaultFlashLevel(void)
+ {
++    if (CheckBagHasItem(ITEM_HM05_FLASH ,1))
++        FlagSet(FLAG_SYS_USE_FLASH);
+     if (!gMapHeader.cave)
+         gSaveBlock1Ptr->flashLevel = 0;
+     else if (FlagGet(FLAG_SYS_USE_FLASH))
+         gSaveBlock1Ptr->flashLevel = 1;
+```
+
+If you were using [Only Pokemon that can Learn HM can Use Field Move so Long as HM is in Bag](https://github.com/pret/pokeemerald/wiki/Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them/_edit#only-pokemon-that-can-learn-hm-can-use-field-move-so-long-as-hm-is-in-bag), use this one.
+
+```diff
+------------------------------- src/overworld.c -------------------------------
+index d59417232..326f9073a 100644
+@@ -65,8 +65,10 @@
+ #include "constants/region_map_sections.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+ #include "constants/weather.h"
++#include "item.h"
++#include "constants/items.h"
+ 
+ struct CableClubPlayer
+ {
+     u8 playerId;
+@@ -972,8 +974,10 @@ bool32 Overworld_IsBikingAllowed(void)
+ // Flash level of 7 is the smallest flash radius
+ // Flash level of 8 is fully black
+ void SetDefaultFlashLevel(void)
+ {
++    if (CheckBagHasItem(ITEM_HM05_FLASH ,1) && CanLearnFlashInParty())
++        FlagSet(FLAG_SYS_USE_FLASH);
+     if (!gMapHeader.cave)
+         gSaveBlock1Ptr->flashLevel = 0;
+     else if (FlagGet(FLAG_SYS_USE_FLASH))
+         gSaveBlock1Ptr->flashLevel = 1;
 ```
