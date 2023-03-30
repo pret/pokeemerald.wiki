@@ -1,1 +1,0 @@
-DON'T OPEN A GITHUB ISSUE!!! Instead, ask on the pret Discord. And please oh please be specific and ask a detailed question. If you ask a question, it will be answered in time.
