@@ -39,9 +39,9 @@ EWRAM_DATA u8 gPlayerPartyCount = 0;
 
 +static u16 GetPreEvolution(u16 species){
 +    int i, j, k;
++    u16 preEvolution = SPECIES_NONE;
 +    bool8 found;
 +    found = FALSE;
-+    u16 preEvolution = SPECIES_NONE;
 +    for (j = 1; j < NUM_SPECIES; j++)
 +    {
 +        for (k = 0; k < EVOS_PER_MON; k++)
