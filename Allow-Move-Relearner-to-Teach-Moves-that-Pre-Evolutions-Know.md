@@ -5,6 +5,17 @@ For example, if you have a level 60 Clyster and want to reteach it Ice Beam, you
 
 ![pokeemerald_modern-0](https://user-images.githubusercontent.com/36523934/230101183-ca1240b4-bbd1-45b6-b9c3-f4eefd084832.png)
 
+In `pokemon.h`:
+```diff
+#define MAX_LEVEL_UP_MOVES       20
++#define MAX_LEVEL_DIFF_PRE_EV     5 //This many levels less than the current level is the highest move that will come back for a pre-evolved mon.
++// Ex: if the current mon is lvl 55 and MAX_LEVEL_DIF_PRE_EV is 5, then only moves at or less than 50 for prevolved mon will be counted.
++// This is because Pokemon often learn moves faster when not evolved, so this avoids evolving and giving a large move pool.
+
+#define MON_MALE       0x00
+#define MON_FEMALE     0xFE
+```
+
 In `pokemon.c`:
 
 ```diff
@@ -52,10 +63,7 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
-+    u8 maxLevelDiffForPreEv = 5; //This many levels less than the current level is the highest move that will come back for a pre-evolved mon.
-+    // Ex: if the current mon is lvl 55 and maxLevelDiffForPreEv is 6, then only moves at or less than 49 for prevolved mon will be counted.
-+    // This is because Pokemon often learn moves faster when not evolved, so this avoids evolving and giving a large move pool.
-+    u8 preEvLvl = (level > maxLevelDiffForPreEv) ? (level - maxLevelDiffForPreEv) : 1;
++    u8 preEvLvl = (level > MAX_LEVEL_DIFF_PRE_EV) ? (level - MAX_LEVEL_DIFF_PRE_EV) : 1;
     int i, j, k;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -89,8 +97,7 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES2, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
-+    u8 maxLevelDiffForPreEv = 5; //This many levels less than the current level is the highest move that will come back for a pre-evolved mon.
-+    u8 preEvLvl = (level > maxLevelDiffForPreEv) ? (level - maxLevelDiffForPreEv) : 1;
++    u8 preEvLvl = (level > MAX_LEVEL_DIFF_PRE_EV) ? (level - MAX_LEVEL_DIFF_PRE_EV) : 1;
     int i, j, k;
 
     if (species == SPECIES_EGG)
@@ -111,7 +118,7 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 +        }
 +
 +        if (species == SPECIES_NONE)
-+            break;
+            break;
 
         moveLevel = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV;
 
