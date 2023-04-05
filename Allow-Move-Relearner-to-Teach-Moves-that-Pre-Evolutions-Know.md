@@ -5,12 +5,14 @@ For example, if you have a level 60 Clyster and want to reteach it Ice Beam, you
 
 ![pokeemerald_modern-0](https://user-images.githubusercontent.com/36523934/230101183-ca1240b4-bbd1-45b6-b9c3-f4eefd084832.png)
 
-In `pokemon.h`:
+In `pokemon.h`, we define MAX_LEVEL_DIFF_PRE_EV.  
+This constant is how many levels less than the current level that the Pokemon can learn a pre-evolved move.  
+Ex: if the current mon is lvl 55 and MAX_LEVEL_DIFF_PRE_EV   is 5, then only moves at or less than 50 for prevolved mon will be counted.  
+This is because Pokemon often learn moves faster when not evolved, so this avoids evolving and giving a large move pool.  
+
 ```diff
 #define MAX_LEVEL_UP_MOVES       20
-+#define MAX_LEVEL_DIFF_PRE_EV     5 //This many levels less than the current level is the highest move that will come back for a pre-evolved mon.
-+// Ex: if the current mon is lvl 55 and MAX_LEVEL_DIF_PRE_EV is 5, then only moves at or less than 50 for prevolved mon will be counted.
-+// This is because Pokemon often learn moves faster when not evolved, so this avoids evolving and giving a large move pool.
++#define MAX_LEVEL_DIFF_PRE_EV   5
 
 #define MON_MALE       0x00
 #define MON_FEMALE     0xFE
