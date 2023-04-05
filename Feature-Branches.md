@@ -1,7 +1,7 @@
 The following branches maintained by contributors can be a good starting point for your hack, or can be merged into an existing codebase.
 
 Please visit each page, wiki, post, etc. to see information on how to credit each branch.
-
+d
 ## Table of Contents
 - [How to apply a feature branch](#how-to-apply-a-feature-branch)
 - [pokeemerald Expansion](#pokeemerald-Expansion)
@@ -107,7 +107,7 @@ Maintainers: ghoulslash
 
 Adds a simplified DexNav, complete with Search and Detector modes, creeping up to wild Pokemon, and chaining.
 
-For more info, see this [Pokecommunity post](https://www.pokecommunity.com/showthread.php?t=440571).
+For more info, see this [Pokecommunity post](https://www.pokecommunity.com/showpost.php?p=10215653&postcount=1).
 
 ## [dynamic-ow-pals](https://github.com/ExpoSeed/pokeemerald/tree/dynamic-ow-pals)
 Maintainers: ExpoSeed
