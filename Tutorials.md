@@ -36,7 +36,7 @@ Here is an example row you can copy-paste and delete any icons that do not apply
 
 
 # [List of Tutorials / Modifications](#list)
-This is a collection of handy modifications for [pokeemerald](https://github.com/pret/pokeemerald). Modifications tend to range in both size and scope and cover all different facets of the games. The goal of this collection is to share resources among all fan-game developers while also showcasing to newer developers the ease and benefits of switching to decompilation-based projects.
+This is a collection of handy modifications for [pokeemerald](https://github.com/pret/pokeemerald). Modifications tend to range in both size and scope and cover all different facets of the games. The goal of this collection is to share resources among all fan-game developers while also showcasing to newer developers the ease and benefits of switching to decompilation-based projects. For feature branches you can pull from directly, please see the [Feature Branches wiki](https://github.com/pret/pokeemerald/wiki/Feature-Branches)!
 
 This is intended to be a more sustainable version of the indexes that [Avara](https://www.pokecommunity.com/showthread.php?p=9962099#post9962099) and [Anon822](https://www.pokecommunity.com/showpost.php?p=10354961) maintained. Thank you both for all of your hard work!
 
