@@ -5,7 +5,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 
 ## Table of Contents
 - [How to apply a feature branch](#how-to-apply-a-feature-branch)
-- [pokeemerald Expansion](#pokeemerald-Expansion)
+- [Pokeemerald Expansion](#pokeemerald-Expansion)
 - [follow_me](#follow_me)
 - [sideways_stairs](#sideways_stairs)
 - [BetterBag](#BetterBag)
