@@ -316,7 +316,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Randomizing the Player's party's moves](https://www.pokecommunity.com/showpost.php?p=10453539)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📄 [Speedy Pokecenter Healing](https://github.com/pret/pokeemerald/wiki/Speedy-Nurse-Joy)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> 
 📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>  
-📄 [Cleanse Tag Avoid All Wild Encounters; PokeDoll Avoid Trainers Seeing You](https://github.com/pret/pokeemerald/wiki/Make-Cleanse-Tag-Avoid-All-Wild-Encounters-and-Usable-If-Held-By-Anyone-in-Your-Party;-Make-PokeDoll-Do-the-Same-for-Trainers-Seeing-You)|⭐|<span title="Overworld">🌎</span>
+📄 [Allow Running From Trainer Battles](https://github.com/pret/pokeemerald/wiki/Allow-Running-From-Trainer-Battles)|⭐|<span title="Overworld">🌎</span> 
+📄 [Cleanse Tag Avoid All Wild Encounters; PokeDoll Avoid Trainers Seeing You](https://github.com/pret/pokeemerald/wiki/Make-Cleanse-Tag-Avoid-All-Wild-Encounters-and-Usable-If-Held-By-Anyone-in-Your-Party;-Make-PokeDoll-Do-the-Same-for-Trainers-Seeing-You)|⭐|<span title="Overworld">🌎</span> 
 📙 [Deactivate Wild Encounters With A Flag](https://www.pokecommunity.com/showthread.php?t=418935)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [How to add a new ability](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-ability)|⭐⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Disabling Union Room check when entering Pokémon Centers](https://github.com/pret/pokeemerald/wiki/Disabling-Union-Room-check-when-entering-Pok%C3%A9mon-Centers)|⭐|<span title="Overworld">🌎</span><span title="Code">💻</span> 
