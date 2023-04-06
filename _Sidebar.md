@@ -1,6 +1,6 @@
 - [Home](Home)
 - [How the Game works](How-the-Game-Works)
-- [Tutorials](Tutorials)
+- [Tutorials / Mods](Tutorials)
 - [Useful Modding Tools](Useful-Modding-Tools)
 - [Feature Branches](Feature-Branches)
 - [Tips and Tricks](Random-Info,-Tips,-and-Tricks)
