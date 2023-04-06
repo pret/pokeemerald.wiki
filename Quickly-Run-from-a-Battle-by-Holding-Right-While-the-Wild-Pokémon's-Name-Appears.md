@@ -45,3 +45,20 @@ index 4f82d8d75..fd3986fe8 100644
 +}
 
 ```
+
+```diff
+----------------------------- src/battle_message.c -----------------------------
+index 8cc21e0fc5..0835dda70c 100644
+@@ -2393,8 +2393,11 @@ void BufferStringBattle(u16 stringID)
+         break;
+     case STRINGID_NUZLOCKEDUPS:
+         stringPtr = sText_PlayerDuplicateMon;
+         break;
++    case STRINGID_CANTESCAPE:
++        stringPtr = sText_CantEscape;
++        break;
+     default: // load a string from the table
+         if (stringID >= BATTLESTRINGS_COUNT)
+         {
+             gDisplayedStringBattle[0] = EOS;
+```
