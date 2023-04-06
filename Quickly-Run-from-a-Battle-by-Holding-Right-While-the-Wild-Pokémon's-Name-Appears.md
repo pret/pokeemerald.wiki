@@ -33,13 +33,15 @@ index 4f82d8d75..fd3986fe8 100644
 +{
 +    if (gBattleControllerExecFlags == 0)
 +    {
-+        if (JOY_HELD(DPAD_RIGHT))
-+            gBattleMainFunc = HandleEndTurn_RanFromBattle;
-+        else
-+            gBattleMainFunc = BattleIntroPrintPlayerSendsOut;
++        if (JOY_HELD(DPAD_RIGHT)){
++            if (!IsRunningFromBattleImpossible()){
++                gBattleMainFunc = HandleEndTurn_RanFromBattle;
++                return;
++            }
++            PrepareStringBattle(STRINGID_CANTESCAPE, 0);
++        }
++        gBattleMainFunc = BattleIntroPrintPlayerSendsOut;
 +    }
 +}
-+
-+
 
 ```
