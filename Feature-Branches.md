@@ -1,6 +1,6 @@
-The following branches maintained by contributors can be a good starting point for your hack, or can be merged into an existing codebase.
+The following branches maintained by contributors can be a good starting point for your hack, or can be merged into an existing codebase. Please visit each page, wiki, post, etc. to see information on how to credit each branch.
 
-Don't forget to credit the authors! Please visit each page, wiki, post, etc. to see information on how to credit each branch. For tutorials, other useful features, and smaller modifications, please see the [Tutorials / Mods Wiki Page](https://github.com/pret/pokeemerald/wiki/Tutorials)!
+For tutorials, smaller modifications, and other useful features, please see the [Tutorials / Mods Wiki Page](https://github.com/pret/pokeemerald/wiki/Tutorials)!
 
 
 ## Table of Contents
