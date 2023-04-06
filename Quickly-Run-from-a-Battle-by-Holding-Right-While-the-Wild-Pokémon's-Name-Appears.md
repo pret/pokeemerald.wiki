@@ -34,7 +34,7 @@ index 4f82d8d75..fd3986fe8 100644
 +    if (gBattleControllerExecFlags == 0)
 +    {
 +        if (JOY_HELD(DPAD_RIGHT)){
-+            if (!IsRunningFromBattleImpossible()){
++            if (!IsRunningFromBattleImpossible() && TryRunFromBattle(gBattlerAttacker)){
 +                gBattleMainFunc = HandleEndTurn_RanFromBattle;
 +                return;
 +            }
