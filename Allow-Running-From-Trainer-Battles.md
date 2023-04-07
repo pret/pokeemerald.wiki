@@ -133,11 +133,28 @@ index 184f1f2336..be89322a0a 100644
  const u8 *BattleSetup_GetTrainerPostBattleScript(void)
  {
 +    if (FlagGet(FLAG_RAN_FROM_TRAINER))
-+        return NULL;  // Stops things like registering to Pokenav after the battle ends
++        return EventScript_TryGetTrainerScript;  // Stops things like registering to Pokenav after the battle ends
      if (sShouldCheckTrainerBScript)
      {
          sShouldCheckTrainerBScript = FALSE;
          if (sTrainerBBattleScriptRetAddr != NULL)
+```
+
+```diff
+----------------------------- data/trainer_script.inc -----------------------------
+	delay 30
+	return
+
+EventScript_TryGetTrainerScript::
++	goto_if_set FLAG_RAN_FROM_TRAINER, EventScript_TryGetTrainerScript_Cont
+	special ShouldTryGetTrainerScript
+	goto_if_eq VAR_RESULT, TRUE, EventScript_GotoTrainerScript
++EventScript_TryGetTrainerScript_Cont:
+	releaseall
+	end
+
+EventScript_GotoTrainerScript::
+	gotobeatenscript
 ```
 
 
