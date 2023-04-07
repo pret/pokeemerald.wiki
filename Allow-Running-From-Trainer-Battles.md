@@ -32,20 +32,6 @@ index 03bc0a08e7..e17db26d14 100644
  
  // Set trainer's movement type so they stop and remain facing that direction
  // Note: Only for trainers who are spoken to directly
-@@ -1298,8 +1303,13 @@ bool8 GetTrainerFlag(void)
-     else
-         return FlagGet(GetTrainerAFlag());
- }
- 
-+static void SetBattledTrainersSeeFlag(void)
-+{
-+    FlagSet(FLAG_RAN_FROM_TRAINER);
-+}
-+
- static void SetBattledTrainersFlags(void)
- {
-     if (gTrainerBattleOpponent_B != 0)
-         FlagSet(GetTrainerBFlag());
 @@ -1412,10 +1422,16 @@ static void CB2_EndTrainerBattle(void)
      {
          SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
@@ -54,10 +40,11 @@ index 03bc0a08e7..e17db26d14 100644
 -            RegisterTrainerInMatchCall();
 -            SetBattledTrainersFlags();
 +            if (gBattleOutcome == B_OUTCOME_RAN){
-+                SetBattledTrainersSeeFlag();
++                FlagSet(FLAG_RAN_FROM_TRAINER);
 +            }
 +            else
 +            {
++                FlagClear(FLAG_RAN_FROM_TRAINER);
 +                RegisterTrainerInMatchCall();
 +                SetBattledTrainersFlags();
 +            }
@@ -146,7 +133,7 @@ index 184f1f2336..be89322a0a 100644
  const u8 *BattleSetup_GetTrainerPostBattleScript(void)
  {
 +    if (FlagGet(FLAG_RAN_FROM_TRAINER))
-+        return EventScript_TryGetTrainerScript;
++        return NULL;  // Stops things like registering to Pokenav after the battle ends
      if (sShouldCheckTrainerBScript)
      {
          sShouldCheckTrainerBScript = FALSE;
