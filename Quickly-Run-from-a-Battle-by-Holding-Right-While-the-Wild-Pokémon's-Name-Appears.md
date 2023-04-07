@@ -50,10 +50,9 @@ index 4f82d8d75..fd3986fe8 100644
 ----------------------------- src/battle_message.c -----------------------------
 index 8cc21e0fc5..0835dda70c 100644
 @@ -2393,8 +2393,11 @@ void BufferStringBattle(u16 stringID)
-         break;
-     case STRINGID_NUZLOCKEDUPS:
-         stringPtr = sText_PlayerDuplicateMon;
-         break;
+            }
+        }
+        break;
 +    case STRINGID_CANTESCAPE:
 +        stringPtr = sText_CantEscape;
 +        break;
