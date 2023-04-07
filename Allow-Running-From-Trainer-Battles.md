@@ -137,6 +137,23 @@ index 7f36cacc8f..2a25e074f6 100644
                  {
 ```
 
+```diff
+------------------------------ src/battle_setup.c ------------------------------
+index 184f1f2336..be89322a0a 100644
+@@ -1497,8 +1497,10 @@ const u8 *BattleSetup_GetScriptAddrAfterBattle(void)
+ }
+ 
+ const u8 *BattleSetup_GetTrainerPostBattleScript(void)
+ {
++    if (FlagGet(FLAG_RAN_FROM_TRAINER))
++        return EventScript_TryGetTrainerScript;
+     if (sShouldCheckTrainerBScript)
+     {
+         sShouldCheckTrainerBScript = FALSE;
+         if (sTrainerBBattleScriptRetAddr != NULL)
+```
+
+
 ## Make Important Trainer Battles Ones That You Still Can't Run From  
 Some battles (Battle Frontier, Rival, Elite Four), may be ones that you don't want to run from. The following tweak can be added in `battle_main.c`:
 
