@@ -178,6 +178,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Allow Move Relearner to Teach Moves that Pre Evolutions Know](https://github.com/pret/pokeemerald/wiki/Allow-Move-Relearner-to-Teach-Moves-that-Pre-Evolutions-Know)|⭐|<span title="UI">📋</span> 
 📙 [Show Type Effectiveness In Battle](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📄 [Show Type Effectiveness In Battle Using Pre Existing Function and Toggle in Option Menu](https://github.com/pret/pokeemerald/wiki/Show-Type-Effectiveness-In-Battle-Using-Pre-Existing--Function-and-Disable-in-Option-Menu)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
+📄 [Add Description Submenu in Battles](https://github.com/pret/pokeemerald/wiki/Add-Description-Submenu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Change the limbo slots' hardcoded Unown cry](https://www.pokecommunity.com/showpost.php?p=10016137)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Change the Clock Time](https://www.pokecommunity.com/showpost.php?p=10481737)|⭐|<span title="UI">📋</span><span title="Code">💻</span> 
 📙 [Recover the R-button's Letter changing function of the naming screen.](https://www.pokecommunity.com/showpost.php?p=10541258&postcount=408)|⭐|<span title="UI">📋</span> 
