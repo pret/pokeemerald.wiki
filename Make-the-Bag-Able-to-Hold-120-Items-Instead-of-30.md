@@ -2,6 +2,13 @@ This makes the Item Pocket able to hold 120 unique items, rather than 30. For ad
 
 **Warning:** This will break your save-file compatibility.
 
+This can be used as a crash course for modifying the SaveBlocks for the first time. One important note is to try to keep the SaveBlock the same size, so when you add space, you'll need to remove space.  
+
+Ghoulslash has a [good hack](https://www.pokecommunity.com/showpost.php?p=10168472) with a [repo](https://github.com/pret/pokeemerald/compare/master...ghoulslash:pokeemerald:saveblock) that goes more into the specifics that allows for easy trimming by modifying `#defines`. For more challenging save data projects, that would be recommended.  
+
+For this one, what we'll do is just add 90 more items than the default.  
+Then find a place to remove 90*4 bytes (each item needs 4 bytes since the `ItemSlot` struct contains two u16s).
+
 In `include/constants/global.h`:
 
 ```diff
@@ -16,15 +23,24 @@ In `include/constants/global.h`:
 #define BAG_TMHM_COUNT 64
 ```
 
-In `include/global.h`, modify `SaveBlock1` to still fit the new size. Since `unused_3598[0x180]` isn't used, we can delete the bytes needed for the change. Since each item needs 4 bytes, then we need to take away 360 bytes.
+In `include/global.h`, modify `SaveBlock1` to still fit the new size. Since `unused_3598[0x180]` isn't used, we'll take from it.  
+As mentioned, each item needs 4 bytes, so we need to take away 360 bytes.
 
-If you don't care about the comments of the byte location of each, just change:
+0x180 in hex is 384.  
+384 - 360 is 24  
+24 is 0x18 in hex
+
+
+So we change the following:
 ```diff
 -    /*0x3598*/ u8 unused_3598[0x180];
 +    /*0x3598*/ u8 unused_3598[0x18];
 ```
 
-If you do, then here's what you can paste in:
+And that's it. Obviously this can also be a reference for when you want to widen other save data, or only make the item pocket hold 60 unique items instead of 120. Though note that having more than 255 items can break some places, as some locations may be using `u8` to hold the size. 
+
+Since the data is shifted, the byte order for everything between `bagPocket_Items` and `unused_3598` is in a new byte location in the struct. This is what breaks using old save files.  
+I changed the comments in my SaveBlock to match their new byte location. Here they are below if you want them:
 ```
 struct SaveBlock1
 {
