@@ -1,3 +1,5 @@
+This makes the Item Pocket able to hold 120 unique items, rather than 30. For adding more space for the same item, [check out this tutorial](https://www.pokecommunity.com/showpost.php?p=10523495).
+
 **Warning:** This will break your save-file compatibility.
 
 In `include/constants/global.h`:
@@ -115,66 +117,4 @@ struct SaveBlock1
     /*0x3D70*/ struct WaldaPhrase waldaPhrase;
     // sizeof: 0x3D88
 };
-```
-
-Then, `Menu_ProcessInputNoWrap` outputs as an `s8`, which is now too small for the menu.  
-In `menu.c`, copy `Menu_ProcessInputNoWrap` and paste it below, changing its output to `s16` and its name to `Menu_ProcessInputNoWrap2`.
-
-```diff
-    return MENU_NOTHING_CHOSEN;
-}
-
-+s16 Menu_ProcessInputNoWrap2(void)
-+{
-+    u16 oldPos = sMenu.cursorPos;
-+
-+    if (JOY_NEW(A_BUTTON))
-+    {
-+        if (!sMenu.APressMuted)
-+            PlaySE(SE_SELECT);
-+        return sMenu.cursorPos;
-+    }
-+    else if (JOY_NEW(B_BUTTON))
-+    {
-+        return MENU_B_PRESSED;
-+    }
-+    else if (JOY_NEW(DPAD_UP))
-+    {
-+        if (oldPos != Menu_MoveCursorNoWrapAround(-1))
-+            PlaySE(SE_SELECT);
-+        return MENU_NOTHING_CHOSEN;
-+    }
-+    else if (JOY_NEW(DPAD_DOWN))
-+    {
-+        if (oldPos != Menu_MoveCursorNoWrapAround(1))
-+            PlaySE(SE_SELECT);
-+        return MENU_NOTHING_CHOSEN;
-+    }
-+    return MENU_NOTHING_CHOSEN;
-+}
-+
-s8 ProcessMenuInput_other(void)
-{
-    if (JOY_NEW(A_BUTTON))
-```
-
-Declare it in `menu.h`:
-```diff
-s8 Menu_ProcessInput(void);
-s8 Menu_ProcessInputNoWrap(void);
-+s16 Menu_ProcessInputNoWrap2(void);
-void BlitMenuInfoIcon(u8 windowId, u8 iconId, u16 x, u16 y);
-```
-
-And replace `Menu_ProcessInputNoWrap` with it:
-```diff
-static void Task_ItemContext_SingleRow(u8 taskId)
-{
-     if (MenuHelpers_ShouldWaitForLinkRecv() != TRUE)
-     {
--        s8 selection = Menu_ProcessInputNoWrap();
-+        s16 selection = Menu_ProcessInputNoWrap2();
-         switch (selection)
-         {
-         case MENU_NOTHING_CHOSEN:
 ```
