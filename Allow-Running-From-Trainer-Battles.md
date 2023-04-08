@@ -223,7 +223,7 @@ void SwitchPartyOrder(u8 battler)
 +                   }
 +                   else
 +                   {
-+                       gBattleCommunication[gActiveBattler]++;
++                       ;  // Allow to passthrough to the below logic of IsRunningFromBattleImpossible
 +                   }
 +               }
 ```
