@@ -115,6 +115,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Debug Menu](https://www.pokecommunity.com/showpost.php?p=10220970&postcount=175)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Add Ability to Avoid Battle Damage in Debug Menu](https://github.com/pret/pokeemerald/wiki/Add-Ability-to-Avoid-Battle-Damage-in-Debug-Menu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Register items in a list menu!](https://www.pokecommunity.com/showpost.php?p=10380770)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span><span title="GFX">🎨</span> 
+📄 [Make Key Items That Cannot Be Used In The Field Not Show A Use or Register Option](https://github.com/pret/pokeemerald/wiki/Make-Key-Items-That-Cannot-Be-Used-In-The-Field-Not-Show-A-Use-or-Register-Option)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span> 
 📄 [Shop Items by Badge Count](https://github.com/pret/pokeemerald/wiki/Shop-Items-By-Badge-Count)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span> 
 📄 [Prompt for reusing Repels](https://github.com/pret/pokeemerald/wiki/Prompt-for-reusing-Repels)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span> 
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=9986048&postcount=9)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span> 
@@ -236,6 +237,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [More Trainer Items](https://www.pokecommunity.com/showpost.php?p=10131863&postcount=54)|⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> 
 📄 [Shuckle makes Berry Juice](https://github.com/pret/pokeemerald/wiki/Shuckle-makes-Berry-Juice)|⭐|<span title="Items">🎒</span> 
 📙 [Increase bag item capacity](https://www.pokecommunity.com/showpost.php?p=10523495)|⭐|<span title="Items">🎒</span> 
+📄 [Make the Bag Able to Hold 120 Items Instead of 30](https://github.com/pret/pokeemerald/wiki/Make-the-Bag-Able-to-Hold-120-Items-Instead-of-30)|⭐|<span title="Items">🎒</span> 
 📄 [Item Automatically Goes to PC if Bag is Full](https://github.com/pret/pokeemerald/wiki/Item-Automatically-Goes-to-PC-if-Bag-is-Full)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>   
 📄 [Changing the Money Limit](https://github.com/pret/pokeemerald/wiki/Increase-money-limit)|⭐|<span title="Items">🎒</span> 
 📄 [LGPE-Style Bonus Premier Balls](https://github.com/pret/pokeemerald/wiki/LGPE-Style-Bonus-Premier-Balls)|⭐|<span title="Items">🎒</span> 
