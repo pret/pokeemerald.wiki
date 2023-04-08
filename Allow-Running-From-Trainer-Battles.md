@@ -225,7 +225,7 @@ void SwitchPartyOrder(u8 battler)
 +                   {
 +                       ;  // Allow to passthrough to the below logic of IsRunningFromBattleImpossible
 +                   }
-+               }
+                }
 ```
 
 For proper wording, in `battle_messages.c`:
