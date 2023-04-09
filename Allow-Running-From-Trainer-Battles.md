@@ -220,6 +220,7 @@ void SwitchPartyOrder(u8 battler)
 +                   {
 +                       BattleScriptExecute(BattleScript_PrintCantRunFromTrainer);
 +                       gBattleCommunication[gActiveBattler] = STATE_BEFORE_ACTION_CHOSEN;
++                       return;
 +                   }
 +                   else
 +                   {
