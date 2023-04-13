@@ -169,7 +169,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Show IVs/EVs in Summary Screen](https://www.pokecommunity.com/showpost.php?p=10161688&postcount=77)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10410302)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Modifying Starter Pokémon](https://www.pokecommunity.com/showpost.php?p=9962255&postcount=3)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
-📙 [Nicknaming Pokémon from the Party Menu](https://www.pokecommunity.com/showpost.php?p=10120389&postcount=45)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Make the game read the dynamic type of Hidden Power in battles](https://www.pokecommunity.com/showpost.php?p=10269149)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Have the game display Hidden Power's true base power (for pre - Gen VI power calculations)](https://www.pokecommunity.com/showpost.php?p=10269828)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Shortcut to run quickly from wild battles](https://www.pokecommunity.com/showpost.php?p=10460247)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
