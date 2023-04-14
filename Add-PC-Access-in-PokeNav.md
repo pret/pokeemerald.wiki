@@ -36,6 +36,24 @@ index 8f74216a7..6f86ea8d7 100644
 
 ```
 
+```diff
+--------------------------- src/pokenav_main_menu.c ---------------------------
+index c51ab10bae..777045dd41 100644
+@@ -165,8 +165,12 @@ static const struct CompressedSpriteSheet sMenuLeftHeaderSpriteSheets[] =
+ };
+ 
+ static const struct CompressedSpriteSheetNoSize sPokenavSubMenuLeftHeaderSpriteSheets[] =
+ {
++    [POKENAV_GFX_ACCESS_PC - POKENAV_GFX_SUBMENUS_START] = {
++        .data = gPokenavLeftHeaderParty_Gfx,
++        .tag = 1
++    },
+     [POKENAV_GFX_PARTY_MENU - POKENAV_GFX_SUBMENUS_START] = {
+         .data = gPokenavLeftHeaderParty_Gfx,
+         .tag = 1
+     },
+```
+
 Adds the text that tell you to access the PC and whether you can.
 ```diff
 -------------------------------- src/strings.c --------------------------------
@@ -45,14 +63,39 @@ index 622d7613e..0754558a9 100644
  const u8 gText_CheckPokemonInDetail[] = _("Check POKéMON in detail.");
  const u8 gText_CallRegisteredTrainer[] = _("Call a registered TRAINER.");
  const u8 gText_CheckObtainedRibbons[] = _("Check obtained RIBBONS.");
-+const u8 gText_Pokenav_Acces_PC[] = _("Access your PC.");
++const u8 gText_Pokenav_Access_PC[] = _("Access your PC.");
  const u8 gText_PutAwayPokenav[] = _("Put away the POKéNAV.");
  const u8 gText_NoRibbonWinners[] = _("There are no RIBBON winners.");
-+const u8 gText_Pokenav_Cannot_Acces_PC[] = _("Can't access PC. Go outside.");
++const u8 gText_Pokenav_Cannot_Access_PC[] = _("Can't access PC. Go outside.");
  const u8 gText_NoTrainersRegistered[] = _("No TRAINERS are registered."); // Unused
  const u8 gText_CheckPartyPokemonInDetail[] = _("Check party POKéMON in detail.");
  const u8 gText_CheckAllPokemonInDetail[] = _("Check all POKéMON in detail.");
  const u8 gText_ReturnToPokenavMenu[] = _("Return to the POKéNAV menu.");
+ ```
+
+```diff
+------------------------------ include/strings.h ------------------------------
+index 49e9784474..87ec2c55c3 100644
+@@ -2966,8 +2966,9 @@ extern const u8 gText_Cancel6[];
+ // Pokenav Menu Handler
+ extern const u8 gText_CheckMapOfHoenn[];
+ extern const u8 gText_CheckPokemonInDetail[];
+ extern const u8 gText_CallRegisteredTrainer[];
++extern const u8 gText_Pokenav_Access_PC[];
+ extern const u8 gText_CheckObtainedRibbons[];
+ extern const u8 gText_PutAwayPokenav[];
+ extern const u8 gText_CheckPartyPokemonInDetail[];
+ extern const u8 gText_CheckAllPokemonInDetail[];
+@@ -2977,8 +2978,9 @@ extern const u8 gText_FindBeautifulPokemon[];
+ extern const u8 gText_FindCutePokemon[];
+ extern const u8 gText_FindSmartPokemon[];
+ extern const u8 gText_FindToughPokemon[];
+ extern const u8 gText_ReturnToConditionMenu[];
++extern const u8 gText_Pokenav_Cannot_Access_PC[];
+ extern const u8 gText_NoRibbonWinners[];
+ 
+ // Pokenav
+ extern const u8 gText_NumberIndex[];
  ```
 
 Since the 4bpp file made from the png gets concatenated to all the other options into one file, these edits need to be made in order to properly show the new icon. Also handles showing the text if accessing the PC is not allowed.
@@ -144,7 +187,7 @@ index ec8d67cbe..a1aa8207c 100644
      [POKENAV_MENUITEM_MATCH_CALL]              = gText_CallRegisteredTrainer,
      [POKENAV_MENUITEM_RIBBONS]                 = gText_CheckObtainedRibbons,
      [POKENAV_MENUITEM_SWITCH_OFF]              = gText_PutAwayPokenav,
-+    [POKENAV_MENUITEM_CONDITION_ACCESS_PC]     = gText_Pokenav_Acces_PC,
++    [POKENAV_MENUITEM_CONDITION_ACCESS_PC]     = gText_Pokenav_Access_PC,
      [POKENAV_MENUITEM_CONDITION_PARTY]         = gText_CheckPartyPokemonInDetail,
      [POKENAV_MENUITEM_CONDITION_SEARCH]        = gText_CheckAllPokemonInDetail,
      [POKENAV_MENUITEM_CONDITION_CANCEL]        = gText_ReturnToPokenavMenu,
@@ -183,7 +226,7 @@ static u32 LoopedTask_ReShowDescription(s32 state)
 +static void PrintCannotAccessPC(void)
 +{
 +    struct Pokenav_MenuGfx * gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MENU_GFX);
-+    const u8 * s = gText_Pokenav_Cannot_Acces_PC;
++    const u8 * s = gText_Pokenav_Cannot_Access_PC;
 +    u32 width = GetStringWidth(FONT_NORMAL, s, -1);
 +    FillWindowPixelBuffer(gfx->optionDescWindowId, PIXEL_FILL(6));
 +    AddTextPrinterParameterized3(gfx->optionDescWindowId, FONT_NORMAL, (192 - width) / 2, 1, sOptionDescTextColors2, 0, s);
@@ -196,7 +239,25 @@ static u32 LoopedTask_ReShowDescription(s32 state)
 ```
 
 This is where most of the logic exists. `FLAG_SYS_PC_FROM_POKENAV` is used to stop the start menu from reshowing when the PokeNav closes, to lock the player in place, and to avoid metatile goofiness where accessing the PC would normally change the tile you're facing into a turned on PC.
-Since `FLAG_SYS_PC_FROM_POKENAV` doesn't need to be volatile, this can live in a global struct or a global variable that gets stored in EWRAM, if you prefer that in your organization.
+Since `FLAG_SYS_PC_FROM_POKENAV` doesn't need to be volatile, this can live in a global struct or a global variable that gets stored in EWRAM, if you prefer that in your organization.  
+
+Define the flag somewhere in `flags.h`. Just swap it with an unused flag.  
+```diff
+-------------------------- include/constants/flags.h --------------------------
+index 7df3060ed3..282acfcd9c 100644
+@@ -46,9 +46,9 @@
+ #define FLAG_SYS_NO_TRAINER_SEE     0x22 // Unused Flag //DEBUG
+ #define FLAG_SYS_NO_BAG_USE         0x23 // Unused Flag //DEBUG
+ #define FLAG_SYS_NO_CATCHING        0x24 // Unused Flag //DEBUG
+ #define FLAG_SYS_PC_FROM_DEBUG_MENU 0x25 // Unused Flag //DEBUG
+-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
++#define FLAG_SYS_PC_FROM_POKENAV    0x26
+ #define FLAG_UNUSED_0x027    0x27 // Unused Flag
+ #define FLAG_UNUSED_0x028    0x28 // Unused Flag
+ #define FLAG_UNUSED_0x029    0x29 // Unused Flag
+ #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
+```
+
 ```diff
 -------------------------- src/pokenav_menu_handler.c --------------------------
 index b81b4c892..d6b62d021 100644
@@ -361,6 +422,70 @@ index 03f48ee36..1988b103e 100644
  }
 ```
 
+```diff
+------------------------------ include/pokenav.h ------------------------------
+index c6a8bb253e..90f7df55a6 100644
+@@ -100,8 +100,9 @@ enum
+enum
+{
+    POKENAV_GFX_MAIN_MENU,
+    POKENAV_GFX_CONDITION_MENU,
+    POKENAV_GFX_RIBBONS_MENU,
+    POKENAV_GFX_MATCH_CALL_MENU,
+    POKENAV_GFX_MAP_MENU_ZOOMED_OUT,
+    POKENAV_GFX_MAP_MENU_ZOOMED_IN,
++   POKENAV_GFX_ACCESS_PC,
+    POKENAV_GFX_PARTY_MENU,
+    POKENAV_GFX_SEARCH_MENU,
+    POKENAV_GFX_COOL_MENU,
+    POKENAV_GFX_BEAUTY_MENU,
+    POKENAV_GFX_CUTE_MENU,
+    POKENAV_GFX_SMART_MENU,
+    POKENAV_GFX_TOUGH_MENU,
+    POKENAV_GFX_MENUS_END,
+};
+ 
+-#define POKENAV_GFX_SUBMENUS_START POKENAV_GFX_PARTY_MENU
++#define POKENAV_GFX_SUBMENUS_START POKENAV_GFX_ACCESS_PC
+ 
+ #define POKENAV_MENU_IDS_START 100000
+ enum
+ {
+@@ -151,8 +152,9 @@ enum
+enum
+{
+    POKENAV_MENUITEM_MAP,
+    POKENAV_MENUITEM_CONDITION,
+    POKENAV_MENUITEM_MATCH_CALL,
+    POKENAV_MENUITEM_RIBBONS,
+    POKENAV_MENUITEM_SWITCH_OFF,
++   POKENAV_MENUITEM_CONDITION_ACCESS_PC,
+    POKENAV_MENUITEM_CONDITION_PARTY,
+    POKENAV_MENUITEM_CONDITION_SEARCH,
+    POKENAV_MENUITEM_CONDITION_CANCEL,
+    POKENAV_MENUITEM_CONDITION_SEARCH_COOL,
+    POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY,
+    POKENAV_MENUITEM_CONDITION_SEARCH_CUTE,
+    POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
+    POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
+    POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
+};
+@@ -245,8 +247,9 @@ enum RegionMapFuncIds
+enum RegionMapFuncIds
+{
+    POKENAV_MENU_FUNC_NONE,
+    POKENAV_MENU_FUNC_MOVE_CURSOR,
+    POKENAV_MENU_FUNC_OPEN_CONDITION,
+    POKENAV_MENU_FUNC_RETURN_TO_MAIN,
+    POKENAV_MENU_FUNC_OPEN_CONDITION_SEARCH,
+    POKENAV_MENU_FUNC_RETURN_TO_CONDITION,
+    POKENAV_MENU_FUNC_NO_RIBBON_WINNERS,
+    POKENAV_MENU_FUNC_RESHOW_DESCRIPTION,
+    POKENAV_MENU_FUNC_OPEN_FEATURE,
++   POKENAV_MENU_FUNC_CANNOT_ACCESS_PC,
+};
+```
+
 Not adding this part below in would cause the map tiles to change to a turned on and turned off PC.
 ```diff
 ----------------------------- src/field_specials.c -----------------------------
@@ -422,6 +547,7 @@ index 57f8cc52e..a36f61a25 100644
              UnlockPlayerFieldControls();
              DestroyTask(taskId);
 ```
+
 
 
 
