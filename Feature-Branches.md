@@ -124,10 +124,6 @@ Multiple people have implemented day night systems, and with various levels of f
 (TODO: Add gif of player character waiting for nightfall in Rustboro)  
 Originally implemented for Crystal Dust, this system features hourly lighting changes (similar to Crystal), expanded encounter tables for nighttime encounters, and per-tileset palette overrides for window lighting. It only affects the overworld.
 
-### [Samu/Xhyzi's DNS](https://github.com/Xhyzi/pokeemerald/tree/day-and-night)
-(TODO: Add gif of player character waiting for nightfall in Rustboro)  
-This system features gradual fading between times of day, high customizability, and good documentation. It is the simplest to use, able to just be dropped in with minimal code changes. However it only does tinting changes, no changes to the encounter system, and the final effect may not be as high fidelity as the other implementations. Affects both overworld and battle.
-
 ### [Merrp's DNS](https://github.com/aarant/pokeemerald/tree/lighting)
 (TODO: Add gif of player character waiting for nightfall in Rustboro)  
 This system is the highest fidelity of these three, with semi-transparent shadows under every overworld object, inter-frame blending for glowing light effects, and per-color overriding for window lights. However, it is also the most complex system, and is still in active development.  
