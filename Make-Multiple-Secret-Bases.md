@@ -737,5 +737,6 @@ index e123d5a09e..926c28a147 100644
  #define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
 ```
 
-**Note:** Changing `CpuFastFill16` to `memset` isn't required, but allows for the Secret Bases to change size and this still work.  
-For example: in `global.h`, if you change `SECRET_BASES_COUNT` from 20 to 18 and `DECOR_MAX_SECRET_BASE` from 16 to 29, you can now have 29 items in your Secret Bases and 18 Secret Bases (though do this at your own risk, as this may break the gameSave size in some cases).
+**Note:** Changing `CpuFastFill16` to `memset` isn't required, but allows for the Secret Bases to change size and this still work. This is because `CpuFastFill16` is based off [`CpuFastSet`](https://www.coranac.com/man/tonclib/group__grpBiosMain.htm#g22d048e5057f684114717297ce07b20e), which is fast, but modifies data in chunks of 32 bytes.    
+For example: in `global.h`, if you change `SECRET_BASES_COUNT` from 20 to 16 and `DECOR_MAX_SECRET_BASE` from 16 to 36, you can have 36 items in your Secret Bases and 16 Secret Bases (though do this at your own risk, as this may break the gameSave size in some cases). This would work since the size of either would be the same in `SaveBlock1`, but the struct with 36 decorations is no longer cleanly divisible by 32.  
+This is a large tangent to say that keeping `CpuFastFill16` in `ClearSecretBase` is fine so long as you keep your Secret Base struct the same size and don't modify the amount of decorations you can place.
