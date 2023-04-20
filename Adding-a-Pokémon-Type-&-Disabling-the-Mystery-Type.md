@@ -47,6 +47,8 @@ We start in "/include/constants/pokemon.h", at the list starting on line 4. This
 ## 2. Giving the Type its Properties
 We need to add our new Type to all the locations that the game accesses the Type table for, so we'll start inside "/src/battle_main.c" at the list that starts at line 435. This list shows the Type's name as it appears in-game, so we'll append our Type to the end.
 
+NOTE: Make sure that the number of characters in the name is 6 characters or less!
+
 ```diff
 ...
 const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] =
