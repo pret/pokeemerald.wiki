@@ -159,6 +159,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding New Menu/Text Border Themes](https://github.com/pret/pokeemerald/wiki/New-Custom-Menu-Border-Themes-(Basic))|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
 📙 [Add a New Wallpaper to the Pokemon Storage Box](https://www.pokecommunity.com/showpost.php?p=10528227)|⭐⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
 📄 [Add Physical Special Split](https://github.com/pret/pokeemerald/wiki/add-physical-special-split)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📙 [Physical Special Split Icons In Battle](https://github.com/Jaizu/pokeemerald-public/commit/7eafd6e150ddfc91b2ea2cb52a18b5141a61d46e)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Physical Special Split Icons In Battle (RHH Expansion only)](https://www.pokecommunity.com/showpost.php?p=10527471)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> 
 📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
