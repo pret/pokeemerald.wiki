@@ -16,7 +16,7 @@ void CopyMetatileIdsFromMapLayout(u16 mapGroup, u16 mapNum, const struct UCoords
         x = pos[i].x;
         y = pos[i].y;
         block = layout->map[x + layout->width * y];
-        MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, block);
+        gBackupMapLayout.map[(x + MAP_OFFSET) + (y + MAP_OFFSET) * gBackupMapLayout.width] = block;
         i++;
     } while (pos[i].x != 0xFF);
     
@@ -34,5 +34,23 @@ static const struct UCoords8 sTestPositions[] = {
 };
 ```
 - So we would call the above with `CopyMetatileIdsFromMapLayout(<map map group>, <my map num>, sTestPositions);`
+
+
+### Another option - copy rectangular portion
+```c
+void CopyMetatileIdsFromMapLayoutWithinBounds(u16 mapGroup, u16 mapNum, u8 xmin, u8 ymin, u8 xmax, u8 ymax)
+{
+    u32 i, j, block;
+    struct MapLayout const *layout = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->mapLayout;
+
+    for (i = xmin; i < xmax; i++) {
+        for (j = ymin; j < ymax; j++) {
+            block = layout->map[i + layout->width * j];
+            gBackupMapLayout.map[(i + MAP_OFFSET) + (j + MAP_OFFSET) * gBackupMapLayout.width] = block;
+        }
+    }
+    DrawWholeMapView();
+}
+```
 
 
