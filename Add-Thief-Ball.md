@@ -773,13 +773,21 @@ index b22577455..b8605454e 100644
  
      if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
      {
+         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+     }
+-    else if (!FlagGet(FLAG_SYS_POKEDEX_GET))
++    else if (!FlagGet(FLAG_SYS_POKEDEX_GET) || gUsingThiefBall == THIEF_BALL_CAUGHT)
+     {
+         HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT, personality);
+         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+     }
+     else
 @@ -10008,16 +10045,14 @@ static void Cmd_trysetcaughtmondexflags(void)
  }
  
  static void Cmd_displaydexinfo(void)
  {
 -    u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
--
 +    u16 species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]], MON_DATA_SPECIES, NULL);
      switch (gBattleCommunication[0])
      {
@@ -835,7 +843,8 @@ index b7f0f693f..d1881fcf0 100644
 +	printstring STRINGID_GOTCHAPKMNCAUGHTNOBGM
 +	givecaughtmon
 +	cleareffectsonfaint BS_TARGET
-+	goto BattleScript_HandleFaintedMon
++       trysetcaughtmondexflags BattleScript_HandleFaintedMon
++       goto BattleScript_HandleFaintedMon
  
  BattleScript_WallyBallThrow::
  	printstring STRINGID_GOTCHAPKMNCAUGHT2
