@@ -217,7 +217,7 @@ void SwitchPartyOrder(u8 battler)
                          && gBattleBufferB[gActiveBattler][1] == B_ACTION_RUN)
                 {
 -                   gBattleCommunication[gActiveBattler]++;
-+                   if (IsTrainerCantRunFrom())
++                   if (IsTrainerCantRunFrom() || IsDoubleBattle())
 +                   {
 +                       BattleScriptExecute(BattleScript_PrintCantRunFromTrainer);
 +                       gBattleCommunication[gActiveBattler] = STATE_BEFORE_ACTION_CHOSEN;
