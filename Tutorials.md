@@ -134,6 +134,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Coin Pokémarts](https://www.pokecommunity.com/showpost.php?p=10196356&postcount=139)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span> 
 📙 [Increase Text Speed Beyond Fast](https://www.pokecommunity.com/showpost.php?p=10400198)|⭐|<span title="UI">📋</span><span title="Script">📝</span><span title="GFX">🎨</span> 
 📙 [Use Fly/Flash from party menu if Pokémon is compatible](https://www.pokecommunity.com/showpost.php?p=10420068)|⭐|<span title="UI">📋</span><span title="Script">📝</span> 
+📙 [SBird's Dynamic Multichoice](https://www.pokecommunity.com/showthread.php?t=489984)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span> 
 📙 [Allow specifying multi-choice options in scripts](https://www.pokecommunity.com/showpost.php?p=10158928)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span> 
 📙 [Multichoice2 - Improved Multichoice Command](https://www.pokecommunity.com/showpost.php?p=10521985)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span> 
 📙 [Simplistic Battle Intro](https://www.pokecommunity.com/showpost.php?p=10473117)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
