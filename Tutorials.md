@@ -152,6 +152,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Spinda Second Frame Spot Addition](https://github.com/pret/pokeemerald/wiki/Spinda-Second-Frame-Spot-Addition)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📙 [Improving the Pace of Battles](https://www.pokecommunity.com/showpost.php?p=10266925)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📙 [Hidden Power type in summary screen](https://www.pokecommunity.com/showpost.php?p=10269132)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
+📄 [Multi-Page Options Menu](https://github.com/pret/pokeemerald/wiki/Multipage-Options-Menu)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
 📙 [Improved scrolling options menu with instant text, HP and EXP bar speeds and a metric unit option!](https://www.pokecommunity.com/showpost.php?p=10275248)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span> 
 📄 [Colored stats by nature in summary screen](https://github.com/pret/pokeemerald/wiki/Colored-stats-by-nature-in-summary-screen)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
 📙 [DS-Style Party Screens](https://www.pokecommunity.com/showpost.php?p=10218092&postcount=173)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span> 
