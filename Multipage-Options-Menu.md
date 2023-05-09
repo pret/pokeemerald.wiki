@@ -20,6 +20,9 @@ index 31275fabd..65c6412bf 100644
  const u8 gText_ABtnRegistrationCounter[] = _("A Button: Registration Counter");
  const u8 gText_ABtnTitleScreen[] = _("A Button: Title Screen");
  const u8 gText_Option[] = _("OPTION");
++const u8 gText_SmallDot[] = _("·");
++const u8 gText_LargeDot[] = _("{EMOJI_CIRCLE}");
++const u8 gText_PageNav[] = _("{L_BUTTON}{R_BUTTON} PAGE");
  const u8 gText_TextSpeed[] = _("TEXT SPEED");
  const u8 gText_BattleScene[] = _("BATTLE SCENE");
  const u8 gText_BattleStyle[] = _("BATTLE STYLE");
@@ -60,6 +63,9 @@ index 11ce0b860..c1604ddc1 100644
 +extern const u8 gText_DifficultyHard[];
  extern const u8 gText_Option[];
  extern const u8 gText_OptionMenu[];
++extern const u8 gText_SmallDot[];
++extern const u8 gText_LargeDot[];
++extern const u8 gText_PageNav[];
  extern const u8 gText_TextSpeed[];
  extern const u8 gText_BattleScene[];
  extern const u8 gText_BattleStyle[];
@@ -423,7 +429,6 @@ enum
      gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].data[TD_FRAMETYPE];
 +    gTasks[taskId].data[TD_FOLLOWER] == 0 ? FlagClear(FLAG_POKEMON_FOLLOWERS) : FlagSet(FLAG_POKEMON_FOLLOWERS);
 +    VarSet(VAR_DIFFICULTY, gTasks[taskId].data[TD_DIFFICULTY]);
-+    }
      BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
      gTasks[taskId].func = Task_OptionMenuFadeOut;
  }
@@ -518,29 +523,24 @@ enum
  
  static void DrawTextOption(void)
  {
-+    u32 i;
-+    u8 OptionsWithPage[40];
-+    u8 spacerLong[] = _("{CLEAR 0x05}");
-+    u8 spacerShort[] = _(" ");
-+    u8 smallDot[] = _("Â·");
-+    u8 largeDot[] = _("{EMOJI_CIRCLE}");
-+    u8 pageNav[] = _("{CLEAR_TO 0x83}{L_BUTTON}{R_BUTTON} PAGE");
++    u32 i, widthOptions, xMid;
++    u8 pageDots[9] = _("");  // Array size should be at least (2 * PAGE_COUNT) -1
++    widthOptions = GetStringWidth(FONT_NORMAL, gText_Option, 0);
 +
-+    StringCopy(OptionsWithPage, gText_Option);
-+    StringAppend(OptionsWithPage, spacerLong);
 +    for (i = 0; i < PAGE_COUNT; i++)
 +    {
 +        if (i == sCurrPage)
-+            StringAppend(OptionsWithPage, largeDot);
++            StringAppend(pageDots, gText_LargeDot);
 +        else
-+            StringAppend(OptionsWithPage, smallDot);
++            StringAppend(pageDots, gText_SmallDot);
 +        if (i < PAGE_COUNT - 1)
-+            StringAppend(OptionsWithPage, spacerShort);            
++            StringAppend(pageDots, gText_Space);            
 +    }
-+    StringAppend(OptionsWithPage, pageNav);
++    xMid = (8 + widthOptions + 5);
      FillWindowPixelBuffer(WIN_TEXT_OPTION, PIXEL_FILL(1));
--    AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
-+    AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, OptionsWithPage, 8, 1, TEXT_SKIP_DRAW, NULL);
+     AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
++    AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, pageDots, xMid, 1, TEXT_SKIP_DRAW, NULL);
++    AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_PageNav, GetStringRightAlignXOffset(FONT_NORMAL, gText_PageNav, 198), 1, TEXT_SKIP_DRAW, NULL);
      CopyWindowToVram(WIN_TEXT_OPTION, COPYWIN_FULL);
  }
  
