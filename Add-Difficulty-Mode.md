@@ -3,7 +3,7 @@ By devolov. Huge help for [FRLG-Plus](https://github.com/Deokishisu/FRLG-Plus) f
 **Goal:** Add difficulty mode that causes trainers' Pokemon's levels to scale with the badge count.
 
 For a given badge count and difficulty setting, the level addition to the trainer's Pokemon is given in the table:
-|           | Easy | Normal | Hard |
+| Badges    | Easy | Normal | Hard |
 |-----------|------|--------|------|
 | <2        | -1   | 0      | 1    |
 | <4        | -2   | 0      | 2    |
