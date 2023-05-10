@@ -2,15 +2,12 @@ By devolov
 **Goal:* Make it possible to register two items; one by pressing select as usual, and one by holding select.  
 ![twoselect](https://github.com/pret/pokeemerald/assets/36523934/5c2612d1-d2ee-4c41-a721-ebe54f536d21)
 
-## Add these images into `graphics/bag/`.  
+## Add this recolored SEL image into `graphics/bag/` as `select_button_long.png`.  
 `select_button.png` is already there and may not need replacing, but it's here in case there are issues and a tested image is needed.
 
------------------------- graphics/bag/select_button.png ------------------------  
-![select_button](https://github.com/pret/pokeemerald/assets/36523934/03759aba-2030-49c6-bf9d-92aa7643d3e6)
-
-
 --------------------- graphics/bag/select_button_long.png ---------------------  
-![select_button_long](https://github.com/pret/pokeemerald/assets/36523934/1c40d434-7d10-4be4-8051-b83bb0978ea8)
+![select_button_long](https://github.com/pret/pokeemerald/assets/36523934/7e02fb1d-40bd-441a-8e86-a740521c4721)
+
 
 ## Add the new item to register into the save data. Saving it in a way where it takes space from `unused_3598` allows save compatibility older sav files.  
 ```diff
