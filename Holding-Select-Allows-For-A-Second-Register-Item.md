@@ -1,12 +1,11 @@
 By devolov  
 **Goal:* Make it possible to register two items; one by pressing select as usual, and one by holding select.  
-![twoselect](https://github.com/pret/pokeemerald/assets/36523934/5c2612d1-d2ee-4c41-a721-ebe54f536d21)
+![twoselectopt](https://github.com/pret/pokeemerald/assets/36523934/7506214c-b342-435b-ab45-bf8f8462e703)
 
-## Add this recolored SEL image into `graphics/bag/` as `select_button_long.png`.  
-`select_button.png` is already there and may not need replacing, but it's here in case there are issues and a tested image is needed.
+## Add this recolored SEL image into `graphics/bag/` as `select_button_hold.png`.  
 
---------------------- graphics/bag/select_button_long.png ---------------------  
-![select_button_long](https://github.com/pret/pokeemerald/assets/36523934/7e02fb1d-40bd-441a-8e86-a740521c4721)
+--------------------- graphics/bag/select_button_hold.png ---------------------  
+![select_button_hold](https://github.com/pret/pokeemerald/assets/36523934/2a23840f-d2f3-4842-9874-2c492039566a)
 
 
 ## Add the new item to register into the save data. Saving it in a way where it takes space from `unused_3598` allows save compatibility older sav files.  
@@ -99,8 +98,8 @@ index e02fcd5af..99ceb154c 100644
      bool8 input_field_1_5:1;
 -    bool8 input_field_1_6:1;
 -    bool8 input_field_1_7:1;
-+    bool8 input_field_1_6:1;  // Used to detect registered item short press
-+    bool8 input_field_1_7:1;  // Used to detect registered item long press
++    bool8 input_field_1_6:1;  // Used to detect registered item tapping select
++    bool8 input_field_1_7:1;  // Used to detect registered item holding select
      u8 dpadDirection;
  };
  
@@ -110,71 +109,111 @@ index e02fcd5af..99ceb154c 100644
 ## Add supporting logic in the item menu to allow for registering with the new option.
 ```diff
 ------------------------------- src/item_menu.c -------------------------------
-index 04608de70..6a362e15e 100755
+index 04608de70..066ff9859 100755
 @@ -95,8 +95,10 @@ enum {
      ACTION_BY_NAME,
      ACTION_BY_TYPE,
      ACTION_BY_AMOUNT,
      ACTION_BY_NUMBER,
-+    ACTION_REGISTERLONG,
-+    ACTION_DESELECTLONG,
++    ACTION_REGISTER_TAP,
++    ACTION_REGISTER_HOLD,
      ACTION_DUMMY,
  };
  
  enum {
-@@ -203,8 +205,9 @@ static void BagMenu_MoveCursorCallback(s32, bool8, struct ListMenu *);
+@@ -203,8 +205,10 @@ static void BagMenu_MoveCursorCallback(s32, bool8, struct ListMenu *);
  static void BagMenu_ItemPrintCallback(u8, u32, u8);
  static void ItemMenu_UseOutOfBattle(u8);
  static void ItemMenu_Toss(u8);
  static void ItemMenu_Register(u8);
-+static void ItemMenu_RegisterLong(u8);
++static void ItemMenu_RegisterHold(u8);
++static void ItemMenu_CheckWhichRegister(u8);
  static void ItemMenu_Give(u8);
  static void ItemMenu_Cancel(u8);
  static void ItemMenu_UseInBattle(u8);
  static void ItemMenu_CheckTag(u8);
-@@ -313,8 +316,10 @@ static const struct MenuAction sItemMenuActions[] = {
+@@ -294,18 +298,21 @@ static const struct ListMenuTemplate sItemListMenu
++static const u8 sMenuText_Tap[] = _("Tap");
++static const u8 sMenuText_Hold[] = _("Hold");
++static const u8 sText_RegisterHow[] = _("Register this\nitem by tapping or\nholding SELECT?");
+ static const struct MenuAction sItemMenuActions[] = {
+     [ACTION_USE]               = {gMenuText_Use,      ItemMenu_UseOutOfBattle},
+     [ACTION_TOSS]              = {gMenuText_Toss,     ItemMenu_Toss},
+-    [ACTION_REGISTER]          = {gMenuText_Register, ItemMenu_Register},
++    [ACTION_REGISTER]          = {gMenuText_Register, ItemMenu_CheckWhichRegister},
+     [ACTION_GIVE]              = {gMenuText_Give,     ItemMenu_Give},
+     [ACTION_CANCEL]            = {gText_Cancel2,      ItemMenu_Cancel},
+     [ACTION_BATTLE_USE]        = {gMenuText_Use,      ItemMenu_UseInBattle},
+     [ACTION_CHECK]             = {gMenuText_Check,    ItemMenu_UseOutOfBattle},
+     [ACTION_WALK]              = {gMenuText_Walk,     ItemMenu_UseOutOfBattle},
+-    [ACTION_DESELECT]          = {gMenuText_Deselect, ItemMenu_Register},
++    [ACTION_DESELECT]          = {gMenuText_Deselect, ItemMenu_CheckWhichRegister},
+     [ACTION_CHECK_TAG]         = {gMenuText_CheckTag, ItemMenu_CheckTag},
+     [ACTION_CONFIRM]           = {gMenuText_Confirm,  Task_FadeAndCloseBagMenu},
+     [ACTION_SHOW]              = {gMenuText_Show,     ItemMenu_Show},
+     [ACTION_GIVE_FAVOR_LADY]   = {gMenuText_Give2,    ItemMenu_GiveFavorLady},
+@@ -313,8 +320,10 @@ static const struct MenuAction sItemMenuActions[] = {
      [ACTION_BY_NAME]           = {sMenuText_ByName,   ItemMenu_SortByName},
      [ACTION_BY_TYPE]           = {sMenuText_ByType,   ItemMenu_SortByType},
      [ACTION_BY_NUMBER]         = {sMenuText_ByNumber, ItemMenu_SortByID},
      [ACTION_BY_AMOUNT]         = {sMenuText_ByAmount, ItemMenu_SortByAmount},
-+    [ACTION_REGISTERLONG]      = {gMenuText_RegisterLong, ItemMenu_RegisterLong},
-+    [ACTION_DESELECTLONG]      = {gMenuText_DeselectLong, ItemMenu_RegisterLong},
++    [ACTION_REGISTER_TAP]      = {sMenuText_Tap,      ItemMenu_Register},
++    [ACTION_REGISTER_HOLD]     = {sMenuText_Hold,     ItemMenu_RegisterHold},
      [ACTION_DUMMY]             = {gText_EmptyString2, NULL}
  };
  
  // these are all 2D arrays with a width of 2 but are represented as 1D arrays
-@@ -325,9 +330,9 @@ static const u8 sContextMenuItems_ItemsPocket[] = {
+@@ -373,8 +382,14 @@ static const u8 sContextMenuItems_FavorLady[] = {
+ static const u8 sContextMenuItems_QuizLady[] = {
+     ACTION_CONFIRM_QUIZ_LADY, ACTION_CANCEL
  };
  
- static const u8 sContextMenuItems_KeyItemsPocket[] = {
-     ACTION_USE,         ACTION_REGISTER,
--    ACTION_DUMMY,       ACTION_CANCEL
-+    ACTION_REGISTERLONG, ACTION_CANCEL
- };
- 
- static const u8 sContextMenuItems_BallsPocket[] = {
-     ACTION_USE,         ACTION_GIVE,
-@@ -407,8 +412,9 @@ static const struct ScrollArrowsTemplate sBagScrollArrowsTemplate = {
++static const u8 sRegisterOptions[] =
++{
++    ACTION_REGISTER_TAP, ACTION_REGISTER_HOLD,
++    ACTION_DUMMY,        ACTION_CANCEL
++};
++
+ static const TaskFunc sContextMenuFuncs[] = {
+     [ITEMMENULOCATION_FIELD] =                  Task_ItemContext_Normal,
+     [ITEMMENULOCATION_BATTLE] =                 Task_ItemContext_Normal,
+     [ITEMMENULOCATION_PARTY] =                  Task_ItemContext_GiveToParty,
+@@ -407,8 +422,9 @@ static const struct ScrollArrowsTemplate sBagScrollArrowsTemplate = {
      .palNum = 0,
  };
  
  static const u8 sRegisteredSelect_Gfx[] = INCBIN_U8("graphics/bag/select_button.4bpp");
-+static const u8 sRegisteredSelectLong_Gfx[] = INCBIN_U8("graphics/bag/select_button_long.4bpp");
++static const u8 sRegisteredSelectLong_Gfx[] = INCBIN_U8("graphics/bag/select_button_hold.4bpp");
  
  enum {
      COLORID_NORMAL,
      COLORID_POCKET_NAME,
-@@ -695,8 +701,9 @@ void VBlankCB_BagMenuRun(void)
+@@ -695,8 +711,9 @@ void VBlankCB_BagMenuRun(void)
  #define tListTaskId        data[0]
  #define tListPosition      data[1]
  #define tQuantity          data[2]
  #define tNeverRead         data[3]
-+#define tIsRegisterLong    data[4]
++#define tIsRegisterHold    data[5]
  #define tItemCount         data[8]
  #define tMsgWindowId       data[10]
  #define tPocketSwitchDir   data[11]
  #define tPocketSwitchTimer data[12]
-@@ -1023,8 +1030,10 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
+@@ -982,9 +999,9 @@ static void BagMenu_MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListM
+ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
+ {
+     u16 itemId;
+     u16 itemQuantity;
+     int offset;
++    int selOff;
+ 
+     if (itemIndex != LIST_CANCEL)
+     {
+         if (gBagMenu->toSwapPos != NOT_SWAPPING)
+@@ -1017,14 +1034,20 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
+             offset = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 119);
+             BagMenu_Print(windowId, FONT_NARROW, gStringVar4, offset, y, 0, 0, TEXT_SKIP_DRAW, COLORID_NORMAL);
+         }
+         else
          {
              // Print registered icon
              if (gSaveBlock1Ptr->registeredItem && gSaveBlock1Ptr->registeredItem == itemId)
@@ -185,37 +224,33 @@ index 04608de70..6a362e15e 100755
      }
  }
  
-@@ -1684,8 +1693,10 @@ static void OpenContextMenu(u8 taskId)
+@@ -1682,9 +1712,9 @@ static void OpenContextMenu(u8 taskId)
+                 else{
+                     gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_KeyItemsPocket);
                      memcpy(&gBagMenu->contextMenuItemsBuffer, &sContextMenuItems_KeyItemsPocket, sizeof(sContextMenuItems_KeyItemsPocket));
                  }
-                 if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
+-                if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
++                if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId || gSaveBlock1Ptr->registeredLongItem == gSpecialVar_ItemId)
                      gBagMenu->contextMenuItemsBuffer[1] = ACTION_DESELECT;
-+                if (gSaveBlock1Ptr->registeredLongItem == gSpecialVar_ItemId)
-+                    gBagMenu->contextMenuItemsBuffer[2] = ACTION_DESELECTLONG;
                  if (gSpecialVar_ItemId == ITEM_MACH_BIKE || gSpecialVar_ItemId == ITEM_ACRO_BIKE)
                  {
                      if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
-                         gBagMenu->contextMenuItemsBuffer[0] = ACTION_WALK;
-@@ -1976,20 +1987,34 @@ static void ItemMenu_Register(u8 taskId)
+@@ -1976,20 +2006,64 @@ static void ItemMenu_Register(u8 taskId)
  {
      s16 *data = gTasks[taskId].data;
      u16 *scrollPos = &gBagPosition.scrollPosition[gBagPosition.pocket];
      u16 *cursorPos = &gBagPosition.cursorPosition[gBagPosition.pocket];
-+    u16 *registerSlot, *registerSlotOther;
-+
-+    registerSlot = tIsRegisterLong ? &gSaveBlock1Ptr->registeredLongItem : &gSaveBlock1Ptr->registeredItem;
-+    registerSlotOther = tIsRegisterLong ? &gSaveBlock1Ptr->registeredItem : &gSaveBlock1Ptr->registeredLongItem;
++    u16 *registerSlot;
  
 -    if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
 -        gSaveBlock1Ptr->registeredItem = 0;
-+    if (*registerSlotOther == gSpecialVar_ItemId)
-+        *registerSlotOther = 0;
++    registerSlot = tIsRegisterHold ? &gSaveBlock1Ptr->registeredLongItem : &gSaveBlock1Ptr->registeredItem;
 +    if (*registerSlot == gSpecialVar_ItemId)
 +        *registerSlot = 0;
      else
 -        gSaveBlock1Ptr->registeredItem = gSpecialVar_ItemId;
 +        *registerSlot = gSpecialVar_ItemId;
-+    tIsRegisterLong = FALSE;
++    tIsRegisterHold = FALSE;
      DestroyListMenuTask(tListTaskId, scrollPos, cursorPos);
      LoadBagItemListBuffers(gBagPosition.pocket);
      tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
@@ -223,26 +258,61 @@ index 04608de70..6a362e15e 100755
      ItemMenu_Cancel(taskId);
  }
  
-+static void ItemMenu_RegisterLong(u8 taskId)
++static void ItemMenu_RegisterHold(u8 taskId)
 +{
-+    gTasks[taskId].tIsRegisterLong = TRUE;
++    gTasks[taskId].tIsRegisterHold = TRUE;
 +    gTasks[taskId].func = ItemMenu_Register;
++}
++
++static void AddRegisterSubMenu(void)
++{
++    gBagMenu->contextMenuItemsPtr = sRegisterOptions;
++    memcpy(&gBagMenu->contextMenuItemsBuffer, &sRegisterOptions, NELEMS(sRegisterOptions));
++    gBagMenu->contextMenuNumItems = NELEMS(sRegisterOptions);    
++    StringExpandPlaceholders(gStringVar4, sText_RegisterHow);
++    FillWindowPixelBuffer(1, PIXEL_FILL(0));
++    BagMenu_Print(1, 1, gStringVar4, 3, 1, 0, 0, 0, 0);
++    PrintContextMenuItemGrid(BagMenu_AddWindow(ITEMWIN_2x2), 2, 2);
++}
++
++static void Task_LoadRegisterOptions(u8 taskId)
++{
++    s16 *data = gTasks[taskId].data;
++    if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId){
++        // If the item is already registered, then deselect it.
++        gTasks[taskId].func = ItemMenu_Register;
++    }
++    else if (gSaveBlock1Ptr->registeredLongItem == gSpecialVar_ItemId){
++        // If the item is already registered, then deselect it.
++        gTasks[taskId].func = ItemMenu_RegisterHold;
++    }
++    else{
++        BagDestroyPocketScrollArrowPair();
++        RemoveContextWindow();
++        AddRegisterSubMenu();
++        gTasks[taskId].func = Task_ItemContext_MultipleRows;
++    }
++}
++
++static void ItemMenu_CheckWhichRegister(u8 taskId)
++{
++    gTasks[taskId].func = Task_LoadRegisterOptions;
 +}
 +
  static void ItemMenu_Give(u8 taskId)
  {
      RemoveContextWindow();
      if (!IsWritingMailAllowed(gSpecialVar_ItemId))
-@@ -2101,35 +2126,39 @@ static void Task_ItemContext_GiveToPC(u8 taskId)
+@@ -2101,35 +2175,39 @@ static void Task_ItemContext_GiveToPC(u8 taskId)
  }
  
  #define tUsingRegisteredKeyItem data[3] // See usage in item_use.c
  
 -bool8 UseRegisteredKeyItemOnField(void)
-+bool8 UseRegisteredKeyItemOnField(bool8 isRegisterLong)
++bool8 UseRegisteredKeyItemOnField(bool8 isRegisterHold)
  {
      u8 taskId;
-+    u16 item = isRegisterLong ? gSaveBlock1Ptr->registeredLongItem : gSaveBlock1Ptr->registeredItem;
++    u16 item = isRegisterHold ? gSaveBlock1Ptr->registeredLongItem : gSaveBlock1Ptr->registeredItem;
  
      if (InUnionRoom() == TRUE || InBattlePyramid() || InBattlePike() || InMultiPartnerRoom() == TRUE)
          return FALSE;
@@ -272,7 +342,7 @@ index 04608de70..6a362e15e 100755
          }
      }
 -    ScriptContext_SetupScript(EventScript_SelectWithoutRegisteredItem);
-+    if (isRegisterLong)
++    if (isRegisterHold)
 +        ScriptContext_SetupScript(EventScript_SelectWithoutRegisteredLongItem);
 +    else
 +        ScriptContext_SetupScript(EventScript_SelectWithoutRegisteredItem);
@@ -291,7 +361,7 @@ index ce03cdacb..f65a12cd9 100644
  void CB2_BagMenuFromStartMenu(void);
  u8 GetItemListPosition(u8 pocketId);
 -bool8 UseRegisteredKeyItemOnField(void);
-+bool8 UseRegisteredKeyItemOnField(bool8 isRegisterLong);
++bool8 UseRegisteredKeyItemOnField(bool8 isRegisterHold);
  void CB2_GoToSellMenu(void);
  void GoToBagMenu(u8 bagMenuType, u8 pocketId, void ( *exitCallback)());
  void DoWallyTutorialBagMenu(void);
@@ -312,51 +382,6 @@ index aa0a1f240..4b9e5b18e 100644
      NewGameInitPCItems();
      ClearPokeblocks();
      ClearDecorationInventories();
-```
-
-## Define the new strings used.
-```diff
--------------------------------- src/strings.c --------------------------------
-index 9cf0172fa..b4fefc408 100644
-@@ -181,8 +181,9 @@ const u8 gText_Pokemon4[] = _("POKÃ©MON"); // Unused
- const u8 gText_FlyToWhere[] = _("FLY to where?");
- const u8 gMenuText_Use[] = _("USE");
- const u8 gMenuText_Toss[] = _("TOSS");
- const u8 gMenuText_Register[] = _("REGISTER");
-+const u8 gMenuText_RegisterLong[] = _("HOLDTOREG");
- const u8 gMenuText_Give[] = _("GIVE");
- const u8 gMenuText_CheckTag[] = _("CHECK TAG");
- const u8 gMenuText_Confirm[] = _("CONFIRM");
- const u8 gMenuText_Walk[] = _("WALK");
-@@ -197,8 +198,9 @@ const u8 gText_Take[] = _("TAKE");
- const u8 gText_Store[] = _("STORE");
- const u8 gMenuText_Check[] = _("CHECK");
- const u8 gText_None[] = _("NONE");
- const u8 gMenuText_Deselect[] = _("DESELECT");
-+const u8 gMenuText_DeselectLong[] = _("DESELECT");
- const u8 gText_ThreeMarks[] = _("???");
- const u8 gText_FiveMarks[] = _("?????");
- const u8 gText_Slash[] = _("/");
- const u8 gText_OneDash[] = _("-");
-```
-
-```diff
------------------------------- include/strings.h ------------------------------
-index aef6d98c3..3a593370b 100644
-@@ -213,11 +213,13 @@ extern const u8 gMenuText_Use[];
- extern const u8 gMenuText_Toss[];
- extern const u8 gMenuText_Give[];
- extern const u8 gMenuText_Give2[];
- extern const u8 gMenuText_Register[];
-+extern const u8 gMenuText_RegisterLong[];
- extern const u8 gMenuText_Check[];
- extern const u8 gMenuText_Walk[];
- extern const u8 gMenuText_Deselect[];
-+extern const u8 gMenuText_DeselectLong[];
- extern const u8 gMenuText_CheckTag[];
- extern const u8 gMenuText_Confirm[];
- extern const u8 gMenuText_Show[];
- extern const u8 gMenuText_Give2[];
 ```
 
 ## Add in the event script that explains how to register with the new option if nothing is registered.
