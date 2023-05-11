@@ -395,7 +395,7 @@ index 22c15371d..02db7c064 100644
  
 +gText_SelectWithoutRegisteredLongItem::
 +	.string "A second item in the BAG can be\n"
-+	.string "registered by holding SELECT.$"
++	.string "registered to holding SELECT.$"
 +
  gText_PokemonTrainerSchoolEmail::
  	.string "There's an e-mail from POKÃ©MON TRAINER\n"
