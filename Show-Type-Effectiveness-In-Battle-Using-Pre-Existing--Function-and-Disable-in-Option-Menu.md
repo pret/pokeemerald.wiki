@@ -72,6 +72,41 @@ JASC-PAL
      DUMMY_WIN_TEMPLATE
  };
 ```
+Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
+```diff
+         .paletteNum = 0,
+         .baseBlock = 0x00b0,
+     },
++    [24] = { // super effective
++        .bg = 0,
++        .tilemapLeft = 21,
++        .tilemapTop = 57,
++        .width = 8,
++        .height = 2,
++        .paletteNum = 5,
++        .baseBlock = 0x02a0,
++    },
++    [25] = { // not very effective
++        .bg = 0,
++        .tilemapLeft = 21,
++        .tilemapTop = 57,
++        .width = 8,
++        .height = 2,
++        .paletteNum = 5,
++        .baseBlock = 0x02a0,
++    },
++    [26] = { // no effect
++        .bg = 0,
++        .tilemapLeft = 21,
++        .tilemapTop = 57,
++        .width = 8,
++        .height = 2,
++        .paletteNum = 5,
++        .baseBlock = 0x02a0,
++    },
+     DUMMY_WIN_TEMPLATE
+ };
+```
 3. In `src/battle_controller_player.c`, make the following changes. The main difference between this tutorial and PokemonCrazy's is how TypeEffectiveness uses the stock `AI_TypeCalc` here. These changes also make it so the type effectiveness is not shown in double battles until after the move is selected, so it only shows when the target is being selected.
 ```diff
 @@ -100,6 +100,7 @@ static void MoveSelectionCreateCursorAt(u8, u8);
@@ -224,9 +259,53 @@ JASC-PAL
  
  static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
 ```
+Do the same in `static const struct BattleWindowText sTextOnWindowsInfo_Arena`.
+
+```diff
+@@ -1764,6 +1764,42 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
+         .bgColor = TEXT_COLOR_TRANSPARENT,
+         .shadowColor = TEXT_COLOR_GREEN,
+     },
++    [24] = { // 24 "type" super-effective
++        .fillValue = PIXEL_FILL(0xE),
++        .fontId = 7,
++        .x = 0,
++        .y = 1,
++        .letterSpacing = 0,
++        .lineSpacing = 0,
++        .speed = 0,
++        .fgColor = 6,
++        .bgColor = 14,
++        .shadowColor = 5,
++    },
++    [25] = { // 25 "type" not very effective
++        .fillValue = PIXEL_FILL(0xE),
++        .fontId = 7,
++        .x = 0,
++        .y = 1,
++        .letterSpacing = 0,
++        .lineSpacing = 0,
++        .speed = 0,
++        .fgColor = 1,
++        .bgColor = 14,
++        .shadowColor = 3,
++    },
++    [26] = { // 26 "type" no effect
++        .fillValue = PIXEL_FILL(0xE),
++        .fontId = 7,
++        .x = 0,
++        .y = 1,
++        .letterSpacing = 0,
++        .lineSpacing = 0,
++        .speed = 0,
++        .fgColor = 7,
++        .bgColor = 14,
++        .shadowColor = 15,
++    },
+ };
+```
 
 ****
-
 # Adding Show Effectiveness Toggle in Option Menu
 ![Toggle in Options Menu](https://i.imgur.com/5isixIQ.png)
 
