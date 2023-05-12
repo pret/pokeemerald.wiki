@@ -45,6 +45,27 @@ index f24bb5d28a..9f76f1e0ff 100644
 +    },
      DUMMY_WIN_TEMPLATE
  };
+@@ -376,35 +376,44 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
+     [B_WIN_VS_OUTCOME_RIGHT] = {
+         .bg = 0,
+         .tilemapLeft = 19,
+         .tilemapTop = 2,
+         .width = 7,
+         .height = 2,
+         .paletteNum = 0,
+         .baseBlock = 0x00b0,
+     },
++    [B_WIN_MOVE_DESCRIPTION] = {
++        .bg = 0,
++        .tilemapLeft = 1,
++        .tilemapTop = 47,
++        .width = 18,
++        .height = 6,
++        .paletteNum = 5,
++        .baseBlock = 0x0350,
++    },
+ };
+
  ```
 
 ```diff 
@@ -253,9 +274,28 @@ index 0835dda70c..4949575d00 100644
 +        .shadowColor = TEXT_DYNAMIC_COLOR_6,
 +    },
  };
- 
+
  static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
  {
+@@ -1784,9 +1784,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
+         .fgColor = TEXT_COLOR_WHITE,
+         .bgColor = TEXT_COLOR_TRANSPARENT,
+         .shadowColor = TEXT_COLOR_GREEN,
+     },
++    [B_WIN_MOVE_DESCRIPTION] = {
++        .fillValue = PIXEL_FILL(0xE),
++        .fontId = FONT_NARROW,
++        .x = 0,
++        .y = 1,
++        .letterSpacing = 0,
++        .lineSpacing = 0,
++        .speed = 0,
++        .fgColor = TEXT_DYNAMIC_COLOR_4,
++        .bgColor = TEXT_DYNAMIC_COLOR_5,
++        .shadowColor = TEXT_DYNAMIC_COLOR_6,
++    },
+ };
+
 ```
 
 If you're using `make` and not `make modern`, you'll need to add the `battle_controller_player.o` to `sym_ewram.txt` to add `sDescriptionSubmenu ` into `EWRAM`.  
