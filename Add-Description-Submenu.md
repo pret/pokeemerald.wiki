@@ -46,14 +46,14 @@ index f24bb5d28a..9f76f1e0ff 100644
      DUMMY_WIN_TEMPLATE
  };
 @@ -376,35 +376,44 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] =
-     [B_WIN_VS_OUTCOME_RIGHT] = {
+     [ARENA_WIN_JUDGMENT_TEXT] = {
          .bg = 0,
-         .tilemapLeft = 19,
-         .tilemapTop = 2,
-         .width = 7,
-         .height = 2,
-         .paletteNum = 0,
-         .baseBlock = 0x00b0,
+         .tilemapLeft = 2,
+         .tilemapTop = 15,
+         .width = 26,
+         .height = 4,
+         .paletteNum = 7,
+         .baseBlock = 0x0090,
      },
 +    [B_WIN_MOVE_DESCRIPTION] = {
 +        .bg = 0,
@@ -64,6 +64,7 @@ index f24bb5d28a..9f76f1e0ff 100644
 +        .paletteNum = 5,
 +        .baseBlock = 0x0350,
 +    },
+     DUMMY_WIN_TEMPLATE
  };
 
  ```
@@ -278,9 +279,9 @@ index 0835dda70c..4949575d00 100644
  static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
  {
 @@ -1784,9 +1784,9 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
-         .fgColor = TEXT_COLOR_WHITE,
-         .bgColor = TEXT_COLOR_TRANSPARENT,
-         .shadowColor = TEXT_COLOR_GREEN,
+         .fgColor = TEXT_COLOR_DARK_GRAY,
+         .bgColor = TEXT_COLOR_WHITE,
+         .shadowColor = TEXT_COLOR_LIGHT_GRAY,
      },
 +    [B_WIN_MOVE_DESCRIPTION] = {
 +        .fillValue = PIXEL_FILL(0xE),
