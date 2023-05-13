@@ -11,7 +11,7 @@ Those are able to be added in easily enough, so #2 is the issue I really saw.
 
 It's likely that #2's issue was a problem on my end, or due to a difference in the DizzyEgg Engine, but remaking the type-effectiveness logic is not necessary. `AI_TypeCalc` is a great function that exists in `src/battle_script_commands.c`, and what this tutorial will be using.
 
-1. Download the text.zip that has the color palettes we want from [PokemonCrazy's post](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83). Extract it and place `text.pal` in `graphics/battle_interface/`, where it'll replace the original palette.  
+## 1. Download the text.zip that has the color palettes we want from [PokemonCrazy's post](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83). Extract it and place `text.pal` in `graphics/battle_interface/`, where it'll replace the original palette.  
 1A. Or , change `graphics/battle_interface/text.pal` in a text editor.
 ```diff
 JASC-PAL
@@ -37,12 +37,29 @@ JASC-PAL
 255 255 255
 213 213 205
 ```
-2. In `src/battle_bg.c`, at the end of `static const struct WindowTemplate sStandardBattleWindowTemplates[]`, place the following:
+## 2. In `battle.h` efine the Window IDs that are about to be added:  
+```diff
+#define B_WIN_VS_MULTI_PLAYER_4  20
+#define B_WIN_VS_OUTCOME_DRAW    21
+#define B_WIN_VS_OUTCOME_LEFT    22
+#define B_WIN_VS_OUTCOME_RIGHT   23
++#define B_WIN_TYPE_SUPER_EFF     24
++#define B_WIN_TYPE_NOT_VERY_EFF  25
++#define B_WIN_TYPE_NO_EFF        26
+
+// The following are duplicate id values for windows that Battle Arena uses differently.
+#define ARENA_WIN_PLAYER_NAME      15
+#define ARENA_WIN_VS               16
+```
+
+
+
+## 3. In `src/battle_bg.c`, at the end of `static const struct WindowTemplate sStandardBattleWindowTemplates[]`, place the following:
 ```diff
          .paletteNum = 0,
          .baseBlock = 0x00b0,
      },
-+    [24] = { // super effective
++    [B_WIN_TYPE_SUPER_EFF] = { // super effective
 +        .bg = 0,
 +        .tilemapLeft = 21,
 +        .tilemapTop = 57,
@@ -51,7 +68,7 @@ JASC-PAL
 +        .paletteNum = 5,
 +        .baseBlock = 0x02a0,
 +    },
-+    [25] = { // not very effective
++    [B_WIN_TYPE_NOT_VERY_EFF] = {
 +        .bg = 0,
 +        .tilemapLeft = 21,
 +        .tilemapTop = 57,
@@ -60,7 +77,7 @@ JASC-PAL
 +        .paletteNum = 5,
 +        .baseBlock = 0x02a0,
 +    },
-+    [26] = { // no effect
++    [B_WIN_TYPE_NO_EFF] = {
 +        .bg = 0,
 +        .tilemapLeft = 21,
 +        .tilemapTop = 57,
@@ -77,7 +94,7 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
          .paletteNum = 0,
          .baseBlock = 0x00b0,
      },
-+    [24] = { // super effective
++    [B_WIN_TYPE_SUPER_EFF] = { // super effective
 +        .bg = 0,
 +        .tilemapLeft = 21,
 +        .tilemapTop = 57,
@@ -86,7 +103,7 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
 +        .paletteNum = 5,
 +        .baseBlock = 0x02a0,
 +    },
-+    [25] = { // not very effective
++    [B_WIN_TYPE_NOT_VERY_EFF] = { // not very effective
 +        .bg = 0,
 +        .tilemapLeft = 21,
 +        .tilemapTop = 57,
@@ -95,7 +112,7 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
 +        .paletteNum = 5,
 +        .baseBlock = 0x02a0,
 +    },
-+    [26] = { // no effect
++    [B_WIN_TYPE_NO_EFF] = {
 +        .bg = 0,
 +        .tilemapLeft = 21,
 +        .tilemapTop = 57,
@@ -107,7 +124,7 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
      DUMMY_WIN_TEMPLATE
  };
 ```
-3. In `src/battle_controller_player.c`, make the following changes. The main difference between this tutorial and PokemonCrazy's is how TypeEffectiveness uses the stock `AI_TypeCalc` here. These changes also make it so the type effectiveness is not shown in double battles until after the move is selected, so it only shows when the target is being selected.
+## 3. In `src/battle_controller_player.c`, make the following changes. The main difference between this tutorial and PokemonCrazy's is how TypeEffectiveness uses the stock `AI_TypeCalc` here. These changes also make it so the type effectiveness is not shown in double battles until after the move is selected, so it only shows when the target is being selected.
 ```diff
 @@ -100,6 +100,7 @@ static void MoveSelectionCreateCursorAt(u8, u8);
  static void MoveSelectionDestroyCursorAt(u8);
@@ -148,7 +165,6 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
                  gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
              else
                  gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-
 +            MoveSelectionDisplayMoveTypeDoubles(GetBattlerPosition(gMultiUsePlayerCursor));
 
              gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
@@ -167,13 +183,13 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
 +    move = gBattleMons[gActiveBattler].moves[gMoveSelectionCursor[gActiveBattler]];
 +    moveFlags = AI_TypeCalc(move, gBattleMons[targetId].species, gBattleMons[targetId].ability);
 +    if (moveFlags & MOVE_RESULT_NO_EFFECT) {
-+        return 26;  // 26 - no effect
++        return B_WIN_TYPE_NO_EFF;
 +    }
 +    else if (moveFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE ) {
-+        return 25;  // 25 - not very effective
++        return B_WIN_TYPE_NOT_VERY_EFF;
 +    }
 +    else if (moveFlags & MOVE_RESULT_SUPER_EFFECTIVE) {
-+        return 24; // 24 - super effective
++        return B_WIN_TYPE_SUPER_EFF;
 +    } 
 +    else
 +        return 10; // 10 - normal effectiveness
@@ -213,13 +229,13 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
  
  static void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 ```
-4. In `src/battle_message.c`, add the following.
+## 4. In `src/battle_message.c`, add the following.
 ```diff
 @@ -1764,6 +1764,42 @@ static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
          .bgColor = TEXT_COLOR_TRANSPARENT,
          .shadowColor = TEXT_COLOR_GREEN,
      },
-+    [24] = { // 24 "type" super-effective
++    [B_WIN_TYPE_SUPER_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
 +        .fontId = 7,
 +        .x = 0,
@@ -231,7 +247,7 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
 +        .bgColor = 14,
 +        .shadowColor = 5,
 +    },
-+    [25] = { // 25 "type" not very effective
++    [B_WIN_TYPE_NOT_VERY_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
 +        .fontId = 7,
 +        .x = 0,
@@ -243,7 +259,7 @@ Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
 +        .bgColor = 14,
 +        .shadowColor = 3,
 +    },
-+    [26] = { // 26 "type" no effect
++    [B_WIN_TYPE_NO_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
 +        .fontId = 7,
 +        .x = 0,
@@ -266,7 +282,7 @@ Do the same in `static const struct BattleWindowText sTextOnWindowsInfo_Arena`.
          .bgColor = TEXT_COLOR_TRANSPARENT,
          .shadowColor = TEXT_COLOR_GREEN,
      },
-+    [24] = { // 24 "type" super-effective
++    [B_WIN_TYPE_SUPER_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
 +        .fontId = 7,
 +        .x = 0,
@@ -278,7 +294,7 @@ Do the same in `static const struct BattleWindowText sTextOnWindowsInfo_Arena`.
 +        .bgColor = 14,
 +        .shadowColor = 5,
 +    },
-+    [25] = { // 25 "type" not very effective
++    [B_WIN_TYPE_NOT_VERY_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
 +        .fontId = 7,
 +        .x = 0,
@@ -290,7 +306,7 @@ Do the same in `static const struct BattleWindowText sTextOnWindowsInfo_Arena`.
 +        .bgColor = 14,
 +        .shadowColor = 3,
 +    },
-+    [26] = { // 26 "type" no effect
++    [B_WIN_TYPE_NO_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
 +        .fontId = 7,
 +        .x = 0,
@@ -309,7 +325,8 @@ Do the same in `static const struct BattleWindowText sTextOnWindowsInfo_Arena`.
 # Adding Show Effectiveness Toggle in Option Menu
 ![Toggle in Options Menu](https://i.imgur.com/5isixIQ.png)
 
-If you'd like, this option can also be made as a toggle in th eoptions menu with the following:
+If you want to add more than one option into the options menu, the [Multi-Page Options](https://github.com/pret/pokeemerald/wiki/Multipage-Options-Menu) may be a better idea. If this is the only new option you'd like to add, then continue.  
+If you'd like, this option can also be made as a toggle in the options menu with the following:
 1. In `include/constants/flags.h`, add a flag for toggling this function. This will be used for toggling the color changing. I chose `flags.h` because there's plenty of unused flags and they're held in the save file. If you know what you're doing and prefer to use `gSaveBlock2Ptr` to keep this choice with the rest of the ones in the options menu, then go for it.
 
 ```diff
@@ -411,6 +428,13 @@ If you'd like, this option can also be made as a toggle in th eoptions menu with
          case MENUITEM_SOUND:
              previousOption = gTasks[taskId].data[TD_SOUND];
              gTasks[taskId].data[TD_SOUND] = Sound_ProcessInput(gTasks[taskId].data[TD_SOUND]);
+@@ -381,6 +590,35 @@ static void Task_OptionMenuSave(u8 taskId)
+     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].data[TD_BUTTONMODE];
+     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].data[TD_FRAMETYPE];
++    gTasks[taskId].data[TD_TYPEEFFECT] == 0 ? FlagClear(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW) : FlagSet(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW);
+     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+     gTasks[taskId].func = Task_OptionMenuFadeOut;
+ }
 @@ -382,7 +398,7 @@ static void Task_OptionMenuFadeOut(u8 taskId)
  static void HighlightOptionMenuItem(u8 index)
  {
@@ -465,11 +489,7 @@ If you'd like, this option can also be made as a toggle in th eoptions menu with
 -    DrawOptionMenuChoice(gText_BattleStyleSet, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleStyleSet, 198), YPOS_BATTLESTYLE, styles[1]);
 +    DrawOptionMenuChoice(gText_BattleStyleSet, GetStringRightAlignXOffset(FONT_SHORT, gText_BattleStyleSet, 198), YPOS_BATTLESTYLE, styles[1]);
  }
- 
-+
-+
-+
-+
+
 +static u8 TypeEffect_ProcessInput(u8 selection)
 +{
 +    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
@@ -489,20 +509,9 @@ If you'd like, this option can also be made as a toggle in th eoptions menu with
 +    styles[1] = 0;
 +    styles[selection] = 1;
 +
-+    if (selection == 0)
-+    {
-+        FlagClear(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW);
-+    }
-+    else
-+    {
-+        FlagSet(FLAG_TYPE_EFFECTIVENESS_BATTLE_SHOW);
-+    }
-+
 +    DrawOptionMenuChoice(gText_TypeEffectOff, 104, YPOS_TYPEEFFECT, styles[0]);
-+    DrawOptionMenuChoice(gText_TypeEffectOn, GetStringRightAlignXOffset(FONT_SHORT, gText_BattleStyleSet, 198), YPOS_TYPEEFFECT, styles[1]);
++    DrawOptionMenuChoice(gText_TypeEffectOn, GetStringRightAlignXOffset(FONT_NORMAL, gText_TypeEffectOn, 198), YPOS_TYPEEFFECT, styles[1]);
 +}
-+
-+
 +
  static u8 Sound_ProcessInput(u8 selection)
  {
