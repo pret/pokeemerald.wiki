@@ -91,8 +91,8 @@ JASC-PAL
 ```
 Do the same in `static const struct WindowTemplate sBattleArenaWindowTemplates`.
 ```diff
-         .paletteNum = 0,
-         .baseBlock = 0x00b0,
+         .paletteNum = 7,
+         .baseBlock = 0x0090,
      },
 +    [B_WIN_TYPE_SUPER_EFF] = { // super effective
 +        .bg = 0,
@@ -279,8 +279,8 @@ Do the same in `static const struct BattleWindowText sTextOnWindowsInfo_Arena`.
 
 ```diff
 @@ -1764,6 +1764,42 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
-         .bgColor = TEXT_COLOR_TRANSPARENT,
-         .shadowColor = TEXT_COLOR_GREEN,
+         .bgColor = TEXT_COLOR_WHITE,
+         .shadowColor = TEXT_COLOR_LIGHT_GRAY,
      },
 +    [B_WIN_TYPE_SUPER_EFF] = {
 +        .fillValue = PIXEL_FILL(0xE),
