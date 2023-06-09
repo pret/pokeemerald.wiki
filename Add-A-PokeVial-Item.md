@@ -109,8 +109,10 @@ index 5a07392b8..a6c0fdf8a 100755
 +    if (vialUsages >= vialUsagesMax){
 +        if (gTasks[taskId].tUsingRegisteredKeyItem) // to account for pressing select in the overworld
 +            DisplayItemMessageOnField(taskId, gText_PokeVial_Failure, Task_CloseCantUseKeyItemMessage);
++        else if (!InBattlePyramid())
++            DisplayItemMessage(taskId, FONT_NORMAL, gText_PokeVial_Failure, CloseItemMessage);
 +        else
-+            DisplayItemMessage(taskId, 1, gText_PokeVial_Failure, CloseItemMessage);
++            DisplayItemMessageInBattlePyramid(taskId, gText_PokeVial_Failure, Task_CloseBattlePyramidBagMessage);
 +
 +    }
 +    else{
@@ -121,8 +123,10 @@ index 5a07392b8..a6c0fdf8a 100755
 +        ConvertIntToDecimalStringN(gStringVar1, vialUsagesMax - vialUsages, STR_CONV_MODE_LEFT_ALIGN, 2);
 +        if (gTasks[taskId].tUsingRegisteredKeyItem) // to account for pressing select in the overworld
 +            DisplayItemMessageOnField(taskId, gText_PokeVial_Success, Task_CloseCantUseKeyItemMessage);
++        else if (!InBattlePyramid())
++            DisplayItemMessage(taskId, FONT_NORMAL, gText_PokeVial_Success, CloseItemMessage);
 +        else
-+            DisplayItemMessage(taskId, 1, gText_PokeVial_Success, CloseItemMessage);
++            DisplayItemMessageInBattlePyramid(taskId, gText_PokeVial_Success, Task_CloseBattlePyramidBagMessage);
 +    }
 +}
 +
