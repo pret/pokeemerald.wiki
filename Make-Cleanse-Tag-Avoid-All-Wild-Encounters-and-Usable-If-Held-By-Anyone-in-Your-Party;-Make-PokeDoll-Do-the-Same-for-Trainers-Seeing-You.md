@@ -107,13 +107,19 @@ In `item_use.c`, define what happens when you select the cleanse tag:
 +    {
 +        FlagSet(FLAG_CLEANSE_TAG);
 +        PlaySE(SE_EXP_MAX);
-+        DisplayItemMessage(taskId, 1, gText_CleanseTagTurnOn, CloseItemMessage);
++        else if (!InBattlePyramid())
++            DisplayItemMessage(taskId, FONT_NORMAL, gText_CleanseTagTurnOn, CloseItemMessage);
++        else
++            DisplayItemMessageInBattlePyramid(taskId, gText_CleanseTagTurnOn, Task_CloseBattlePyramidBagMessage);
 +    }
 +    else
 +    {
 +        FlagClear(FLAG_CLEANSE_TAG);
 +        PlaySE(SE_PC_OFF);
-+        DisplayItemMessage(taskId, 1, gText_CleanseTagTurnOff, CloseItemMessage);
++        else if (!InBattlePyramid())
++            DisplayItemMessage(taskId, FONT_NORMAL, gText_CleanseTagTurnOff, CloseItemMessage);
++        else
++            DisplayItemMessageInBattlePyramid(taskId, gText_CleanseTagTurnOff, Task_CloseBattlePyramidBagMessage);
 +    }
 +}
 
