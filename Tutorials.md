@@ -363,6 +363,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Change Trainer Parties Depending on Difficulty (Easy/Challenge mode)](https://github.com/pret/pokeemerald/wiki/Change-Enemy-Trainer-Parties-Depending-on-Difficulty)|⭐⭐| <span title="UI">📋</span> <span title="Battle">⚔</span>  
 📄 [How to delete a map](https://github.com/pret/pokeemerald/wiki/How-to-delete-a-map)|⭐⭐| <span title="Overworld">🌎</span>
 📄 [Ability to Create Multiple Secret Bases](https://github.com/pret/pokeemerald/wiki/Make-Multiple-Secret-Bases)|⭐| <span title="Overworld">🌎</span>
+📄 [Converting/Porting FR Tilesets](https://github.com/pret/pokeemerald/wiki/Converting-to-FR-Tilesets)|⭐⭐⭐| <span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
