@@ -162,7 +162,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding New Menu/Text Border Themes](https://github.com/pret/pokeemerald/wiki/New-Custom-Menu-Border-Themes-(Basic))|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📙 [Add a New Wallpaper to the Pokemon Storage Box](https://www.pokecommunity.com/showpost.php?p=10528227)|⭐⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📄 [Add Physical Special Split](https://github.com/pret/pokeemerald/wiki/add-physical-special-split)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
-📙 [Physical Special Split Icons In Battle](https://github.com/Jaizu/pokeemerald-public/commit/7eafd6e150ddfc91b2ea2cb52a18b5141a61d46e)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
+📄 [Physical Special Split Icons In Battle](https://github.com/Jaizu/pokeemerald-public/commit/7eafd6e150ddfc91b2ea2cb52a18b5141a61d46e)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Physical Special Split Icons In Battle (RHH Expansion only)](https://www.pokecommunity.com/showpost.php?p=10527471)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
@@ -265,7 +265,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Headbutt tree for Pokeemerald](https://www.pokecommunity.com/showpost.php?p=10193109)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Gen. 4 Styled Deoxys Form Change in the Overworld](https://www.pokecommunity.com/showpost.php?p=10259063&postcount=197)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Rotom Form Change in Overworld](https://www.pokecommunity.com/showpost.php?p=10214373&postcount=168)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
-📙 [Resume Game After Whiting Out (Scripted Loss)](https://github.com/PokemonSanFran/pokeemerald/wiki/No-Whiteout-After-Player-Loss)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
+📄 [Resume Game After Whiting Out (Scripted Loss)](https://github.com/PokemonSanFran/pokeemerald/wiki/No-Whiteout-After-Player-Loss)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Ability Tutor](https://www.pokecommunity.com/showpost.php?p=10196552&postcount=138)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [New Movement Actions](https://www.pokecommunity.com/showpost.php?p=10160785&postcount=70)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10374475)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
@@ -290,7 +290,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Text shortcut to print a Pokémon's nickname](https://www.pokecommunity.com/showpost.php?p=10498042)|⭐|<span title="Script">📝</span>
 📄 [Useful scripting commands](https://github.com/pret/pokeemerald/wiki/Useful-Scripting-Specials)|⭐|<span title="Script">📝</span>
 📄 [Dynamic Trade Names](https://github.com/pret/pokeemerald/wiki/Dynamic-Trade-Names)|⭐|<span title="Script">📝</span>
-📙 [Copy Metatile IDs Other Map](https://github.com/pret/pokeemerald/wiki/Set-Metatile-IDs-From-Another-Map)|⭐|<span title="Script">📝</span>
+📄 [Copy Metatile IDs Other Map](https://github.com/pret/pokeemerald/wiki/Set-Metatile-IDs-From-Another-Map)|⭐|<span title="Script">📝</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
