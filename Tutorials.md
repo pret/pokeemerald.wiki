@@ -265,7 +265,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Headbutt tree for Pokeemerald](https://www.pokecommunity.com/showpost.php?p=10193109)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Gen. 4 Styled Deoxys Form Change in the Overworld](https://www.pokecommunity.com/showpost.php?p=10259063&postcount=197)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Rotom Form Change in Overworld](https://www.pokecommunity.com/showpost.php?p=10214373&postcount=168)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
-📙 [Resume Game After Whiting Out (Scripted Loss)](https://www.pokecommunity.com/showpost.php?p=10450219)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
+📙 [Resume Game After Whiting Out (Scripted Loss)](https://github.com/PokemonSanFran/pokeemerald/wiki/No-Whiteout-After-Player-Loss)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Ability Tutor](https://www.pokecommunity.com/showpost.php?p=10196552&postcount=138)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [New Movement Actions](https://www.pokecommunity.com/showpost.php?p=10160785&postcount=70)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10374475)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
@@ -318,8 +318,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Pokémon with Poison Heal Unaffected by Poison in the Overworld](https://www.pokecommunity.com/showpost.php?p=10349195&postcount=256)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Changing encounter groups with map scripts](https://www.pokecommunity.com/showpost.php?p=10315616)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Curve low-leveled wild Pokemon](https://www.pokecommunity.com/showpost.php?p=10356613)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
-📙 [No Whiteout After Player Loss](https://www.pokecommunity.com/showthread.php?p=10450219#post10450219)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
-📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10402238)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Randomizing the Player's party's moves](https://www.pokecommunity.com/showpost.php?p=10453539)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📄 [Speedy Pokecenter Healing](https://github.com/pret/pokeemerald/wiki/Speedy-Nurse-Joy)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
