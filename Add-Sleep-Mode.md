@@ -55,5 +55,5 @@ static void ReadKeys(void)
 ```
 
 And that's it!
-What you're doing is calling the [BOIS Stop function](http://problemkaputt.de/gbatek.htm#bioshaltfunctions) (SWI 03) to put the GBA in low-power mode.  
+What you're doing is calling the [BIOS Stop function](http://problemkaputt.de/gbatek.htm#bioshaltfunctions) (SWI 03) to put the GBA in low-power mode.  
 You're also setting the wake keys as a [hardware interrupt](http://problemkaputt.de/gbatek.htm#gbakeypadinput) to get the GBA out of Stop mode afterwards.
