@@ -459,6 +459,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Enable trade with FRLG without beating the game](https://github.com/pret/pokeemerald/wiki/Enable-trade-with-FRLG-without-beating-the-game)|⭐|<span title="Code">💻</span>
 📄 [Extra save space with two lines of code](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-two-lines-of-code)|⭐|<span title="Code">💻</span>
 📄 [Uniquely Shuffle Arrays](https://github.com/pret/pokeemerald/wiki/Uniquely-Shuffle-Array)|⭐⭐|<span title="Code">💻</span>
+📄 [Add Sleep Mode](https://github.com/pret/pokeemerald/wiki/Add-Sleep-Mode)|⭐|<span title="Code">💻</span> <span title="UI">📋</span>
 📄 [Debugging using printf](https://github.com/pret/pokeemerald/wiki/Debugging-using-printf)|⭐|<span title="Code">💻</span> <span title="RHH">🧬</span>
 📄 [Debugging using gdb (Windows, WSL2, Visual Studio Code, mGBA)](https://github.com/pret/pokeemerald/wiki/Debugging-using-gdb-(Windows,-WSL2,-Visual-Studio-Code-mGBA))|⭐⭐⭐|<span title="Code">💻</span>
 [⬆️ Back to the top](#list)
