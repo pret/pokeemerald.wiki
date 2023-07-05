@@ -27,7 +27,7 @@ static void ReadKeys(void)
 {
      u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;
 +
-+    if ((keyInput & SLEEP_KEYS) == SLEEP_KEYS)
++    if (keyInput == SLEEP_KEYS)
 +    {
 +        vu16 IeBak, DispCntBak;
 +        DispCntBak = REG_DISPCNT;      // LCDC OFF
