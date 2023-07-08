@@ -89,7 +89,6 @@ Fixes a bug in Pokémon Emerald.
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
-📄 [Faster HP Drain](https://github.com/pret/pokeemerald/wiki/Faster-HP-Drain)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Make space for EWRAM Data for Summary screen](https://github.com/pret/pokeemerald/wiki/Make-space-for-EWRAM-Data-for-Summary-screen)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span> 💻
 📄 [Not showing dex entries until getting the Pokédex](https://github.com/pret/pokeemerald/wiki/Not-showing-dex-entries-until-getting-the-Pok%C3%A9dex)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span>
 📙 [Wrong Save Type Error Screen](https://www.pokecommunity.com/showpost.php?p=10449518)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span>
@@ -152,6 +151,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(And on Prof. Birch's intro Pokémon)](https://github.com/pret/pokeemerald/wiki/Disable-Pok%C3%A9mon-animation-on-Birch's-intro-Pok%C3%A9mon)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Spinda Second Frame Spot Addition](https://github.com/pret/pokeemerald/wiki/Spinda-Second-Frame-Spot-Addition)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Improving the Pace of Battles](https://www.pokecommunity.com/showpost.php?p=10266925)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
+📄 [Faster HP Drain](https://github.com/pret/pokeemerald/wiki/Faster-HP-Drain)|⭐| <span title="UI">📋</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Hidden Power type in summary screen](https://www.pokecommunity.com/showpost.php?p=10269132)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Multi-Page Options Menu](https://github.com/pret/pokeemerald/wiki/Multipage-Options-Menu)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📙 [Improved scrolling options menu with instant text, HP and EXP bar speeds and a metric unit option!](https://www.pokecommunity.com/showpost.php?p=10275248)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
