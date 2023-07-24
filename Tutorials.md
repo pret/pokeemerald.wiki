@@ -304,7 +304,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Stair Warps](https://github.com/pret/pokeemerald/wiki/Stair-Warps)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Custom Border Dimensions](https://github.com/pret/pokeemerald/wiki/Custom-Border-Dimensions)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📙 [Fog Blending](https://www.pokecommunity.com/showpost.php?p=10222192&postcount=177)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
-📙 [Sideways Stairs](https://www.pokecommunity.com/showpost.php?p=10183669&postcount=121)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
+📙 [Sideways Stairs](https://www.pokecommunity.com/showthread.php?t=435887)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📙 [Adding Footprints](https://www.pokecommunity.com/showpost.php?p=10410294)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span> <span title="RHH">🧬</span>
 📄 [Remove Warp Fadescreen with a Flag](https://github.com/pret/pokeemerald/wiki/Remove-Warp-Fadescreen)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📄 [Spawn an invisible Player](https://github.com/pret/pokeemerald/wiki/Spawn-Invisible-Player)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
