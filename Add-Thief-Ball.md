@@ -844,9 +844,9 @@ index b7f0f693f..d1881fcf0 100644
 +	printstring STRINGID_PKMNDATAADDEDTODEX
 +	waitstate
 +BattleScript_SuccessBallThrowEndThiefGive::
++	givecaughtmon
 +	printfromtable gCaughtMonStringIds
 +	waitmessage B_WAIT_TIME_LONG
-+	givecaughtmon
 +	cleareffectsonfaint BS_TARGET
 +       goto BattleScript_HandleFaintedMon
  
