@@ -823,7 +823,7 @@ index b7f0f693f..d1881fcf0 100644
  BattleScript_SuccessBallThrow::
  	jumpifhalfword CMP_EQUAL, gLastUsedItem, ITEM_SAFARI_BALL, BattleScript_PrintCaughtMonInfo
  	incrementgamestat GAME_STAT_POKEMON_CAPTURES
-+	jumpifbyte CMP_EQUAL, gUsingThiefBall, THIEF_BALL_CAUGHT, BattleScript_SuccessBallThrowEndThief
++	jumpifbyte CMP_EQUAL, gUsingThiefBall, THIEF_BALL_CAUGHT, BattleScript_SuccessBallThrowThief
  BattleScript_PrintCaughtMonInfo::
  	printstring STRINGID_GOTCHAPKMNCAUGHT
  	trysetcaughtmondexflags BattleScript_TryNicknameCaughtMon
