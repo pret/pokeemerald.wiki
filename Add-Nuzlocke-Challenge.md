@@ -484,24 +484,54 @@ index 9dfe5d306..3840ca57d 100755
          gTasks[taskId].func = task;
      }
      else
+------------------------------ include/pokemon.h ------------------------------
+struct BoxPokemon
+{
+    u32 personality;
+    u32 otId;
+    u8 nickname[POKEMON_NAME_LENGTH];
+    u8 language;
+    u8 isBadEgg:1;
+    u8 hasSpecies:1;
+    u8 isEgg:1;
+-    u8 unused:5;
++    u8 dead:1;
++    u8 unused:4;
+    u8 otName[PLAYER_NAME_LENGTH];
+    u8 markings;
+    u16 checksum;
+    u16 unknown;
+
+    union
+    {
+        u32 raw[(NUM_SUBSTRUCT_BYTES * 4) / 4]; // *4 because there are 4 substructs, /4 because it's u32, not u8
+        union PokemonSubstruct substructs[4];
+    } secure;
+};
 
 -------------------------------- src/pokemon.c --------------------------------
+@@ -4150,13 +4150,15 @@ u32 GetBoxMonData(struct BoxPokemon *boxMon, s32 field, u8 *data)
+    }
+    case MON_DATA_LANGUAGE:
+        retVal = boxMon->language;
+        break;
++    case MON_DATA_DEAD:
++        retVal = boxMon->dead;
++        break;
+    case MON_DATA_SANITY_IS_BAD_EGG:
+        retVal = boxMon->isBadEgg;
+        break;
+
 index 67ae85f13..583a79d43 100644
 @@ -4150,13 +4150,15 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
          break;
      }
      case MON_DATA_LANGUAGE:
-         dataLang = *data & 0x7F;
--        boxMon->language = dataLang;
-+        boxMon->language &= 0x80;
-+        boxMon->language |= dataLang;
+         SET8(boxMon->language);
          break;
-     case MON_DATA_DEAD:
-         dataLang = (*data << 7) & 0x80;
--        boxMon->language = dataLang;
-+        boxMon->language &= 0x7F;
-+        boxMon->language |= dataLang;
-         break;
++     case MON_DATA_DEAD:
++         SET8(boxMon->dead);
++         break;
      case MON_DATA_SANITY_IS_BAD_EGG:
          SET8(boxMon->isBadEgg);
          break;
