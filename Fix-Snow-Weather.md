@@ -84,7 +84,7 @@ The snow is spawned based on gSpriteCoordOffsetX/Y, which is not updated until a
 
 ### Hail on Overworld
 Credit to Samu, To allow hail on when snow is present, go to **src/battle_util.c**
-Search for `switch (GetCurrentWeather())` (Around line 2908) and input these code below the `WEATHER_DROUGHT` code.
+Search for `switch (GetCurrentWeather())` (Around line 2504) and input these code below the `WEATHER_DROUGHT` code.
 ```c
                 case WEATHER_SNOW:
                     if (!(gBattleWeather & B_WEATHER_HAIL))
