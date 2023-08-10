@@ -99,30 +99,21 @@ Edit [src/data/pokemon_graphics/front_pic_anims.h](../blob/master/src/data/pokem
  static const union AnimCmd sAnim_EGG_1[] =
  {
  ...
+ };
+ ...
  
- static const union AnimCmd *const sAnims_CHIMECHO[] ={
-     sAnim_GeneralFrame0,
-     sAnim_CHIMECHO_1,
- };
-
-+static const union AnimCmd *const sAnims_MEWTHREE[] ={
-+    sAnim_GeneralFrame0,
-+    sAnim_MEWTHREE_1,
-+};
-
- static const union AnimCmd *const sAnims_EGG[] ={
-     sAnim_GeneralFrame0,
-     sAnim_EGG_1,
- };
+SINGLE_ANIMATION(Chimecho);
++SINGLE_ANIMATION(Mewthree);
+SINGLE_ANIMATION(Egg);
  ...
  const union AnimCmd *const *const gMonFrontAnimsPtrTable[] =
  {
-     ANIM_CMD(NONE),
-     ANIM_CMD(BULBASAUR),
+     [SPECIES_NONE]        = sAnims_None,
+     [SPECIES_BULBASAUR]   = sAnims_Bulbasaur,
      ...
-     ANIM_CMD(CHIMECHO),
-+    ANIM_CMD(MEWTHREE),
-     ANIM_CMD(EGG),
+     [SPECIES_CHIMECHO]    = sAnims_Chimecho,
++    [SPECIES_MEWTHREE]    = sAnims_Mewthree,
+     [SPECIES_EGG]         = sAnims_Egg,
      ...
 };
 ```
@@ -208,21 +199,9 @@ Edit [src/data/pokemon_graphics/front_pic_coordinates.h](../blob/master/src/data
  const struct MonCoords gMonFrontPicCoords[] =
  {
      ...
-     [SPECIES_CHIMECHO] =
-     {
-         .size = 0x37,
-         .y_offset = 6,
-     },
-+    [SPECIES_MEWTHREE] =
-+    {
-+        .size = 0x88,
-+        .y_offset = 0,
-+    },
-     [SPECIES_EGG] =
-     {
-         .size = 0x33,
-         .y_offset = 20,
-     },
+     [SPECIES_CHIMECHO]    = { .size = MON_COORDS_SIZE(24, 56), .y_offset =  6 },
++    [SPECIES_MEWTHREE]    = { .size = 0x88, .y_offset =  0 },
+     [SPECIES_EGG]         = { .size = MON_COORDS_SIZE(24, 24), .y_offset = 20 },
      ...
  };
 ```
@@ -246,21 +225,9 @@ Edit [src/data/pokemon_graphics/back_pic_coordinates.h](../blob/master/src/data/
  const struct MonCoords gMonBackPicCoords[] =
  {
      ...
-     [SPECIES_CHIMECHO] =
-     {
-         .size = 0x47,
-         .y_offset = 7,
-     },
-+    [SPECIES_MEWTHREE] =
-+    {
-+        .size = 0x78,
-+        .y_offset = 1,
-+    },
-     [SPECIES_EGG] =
-     {
-         .size = 0x36,
-         .y_offset = 10,
-     },
+     [SPECIES_CHIMECHO]    = { .size = MON_COORDS_SIZE(32, 56), .y_offset =  7 },
++    [SPECIES_MEWTHREE]    = { .size = 0x78, .y_offset =  1 },
+     [SPECIES_EGG]         = { .size = MON_COORDS_SIZE(24, 48), .y_offset = 10 },
      ...
  };
 ```
@@ -523,8 +490,7 @@ Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_i
 +       .baseSpeed     = 140,
 +       .baseSpAttack  = 194,
 +       .baseSpDefense = 120,
-+       .type1 = TYPE_PSYCHIC,
-+       .type2 = TYPE_PSYCHIC,
++       .types = { TYPE_PSYCHIC, TYPE_PSYCHIC },
 +       .catchRate = 3,
 +       .expYield = 255,
 +       .evYield_HP        = 0,
@@ -539,8 +505,7 @@ Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_i
 +       .eggCycles = 120,
 +       .friendship = 0,
 +       .growthRate = GROWTH_SLOW,
-+       .eggGroup1 = EGG_GROUP_UNDISCOVERED,
-+       .eggGroup2 = EGG_GROUP_UNDISCOVERED,
++       .eggGroups = { EGG_GROUP_UNDISCOVERED, EGG_GROUP_UNDISCOVERED },
 +       .abilities = {ABILITY_INSOMNIA, ABILITY_NONE},
 +       .safariZoneFleeRate = 0,
 +       .bodyColor = BODY_COLOR_PURPLE,
@@ -586,58 +551,62 @@ Edit [src/data/pokemon/level_up_learnsets_pointers.h](../blob/master/src/data/po
 
 Edit [src/data/pokemon/tmhm_learnsets.h](../blob/master/src/data/pokemon/tmhm_learnsets.h):
 ```diff
- const u32 gTMHMLearnsets[][2] =
+ const union {
+    ...
+ } gTMHMLearnsets[NUM_SPECIES] =
  {
-     [SPECIES_NONE]        = TMHM_LEARNSET(0),
+     [SPECIES_NONE] = {},
      ...
-     [SPECIES_CHIMECHO]    = TMHM_LEARNSET(TMHM(TM04_CALM_MIND)
-                                         ...
-                                         | TMHM(HM05_FLASH)),
+     [SPECIES_CHIMECHO] = { .learnset = {
+        ...
+        .FLASH = TRUE,
+    } },
 
-+    [SPECIES_MEWTHREE]   = TMHM_LEARNSET(TMHM(TM01_FOCUS_PUNCH)
-+                                        | TMHM(TM03_WATER_PULSE)
-+                                        | TMHM(TM04_CALM_MIND)
-+                                        | TMHM(TM06_TOXIC)
-+                                        | TMHM(TM07_HAIL)
-+                                        | TMHM(TM08_BULK_UP)
-+                                        | TMHM(TM10_HIDDEN_POWER)
-+                                        | TMHM(TM11_SUNNY_DAY)
-+                                        | TMHM(TM12_TAUNT)
-+                                        | TMHM(TM13_ICE_BEAM)
-+                                        | TMHM(TM14_BLIZZARD)
-+                                        | TMHM(TM15_HYPER_BEAM)
-+                                        | TMHM(TM16_LIGHT_SCREEN)
-+                                        | TMHM(TM17_PROTECT)
-+                                        | TMHM(TM18_RAIN_DANCE)
-+                                        | TMHM(TM20_SAFEGUARD)
-+                                        | TMHM(TM21_FRUSTRATION)
-+                                        | TMHM(TM22_SOLARBEAM)
-+                                        | TMHM(TM23_IRON_TAIL)
-+                                        | TMHM(TM24_THUNDERBOLT)
-+                                        | TMHM(TM25_THUNDER)
-+                                        | TMHM(TM26_EARTHQUAKE)
-+                                        | TMHM(TM27_RETURN)
-+                                        | TMHM(TM29_PSYCHIC)
-+                                        | TMHM(TM30_SHADOW_BALL)
-+                                        | TMHM(TM31_BRICK_BREAK)
-+                                        | TMHM(TM32_DOUBLE_TEAM)
-+                                        | TMHM(TM33_REFLECT)
-+                                        | TMHM(TM34_SHOCK_WAVE)
-+                                        | TMHM(TM35_FLAMETHROWER)
-+                                        | TMHM(TM37_SANDSTORM)
-+                                        | TMHM(TM38_FIRE_BLAST)
-+                                        | TMHM(TM39_ROCK_TOMB)
-+                                        | TMHM(TM40_AERIAL_ACE)
-+                                        | TMHM(TM41_TORMENT)
-+                                        | TMHM(TM42_FACADE)
-+                                        | TMHM(TM43_SECRET_POWER)
-+                                        | TMHM(TM44_REST)
-+                                        | TMHM(TM48_SKILL_SWAP)
-+                                        | TMHM(TM49_SNATCH)
-+                                        | TMHM(HM04_STRENGTH)
-+                                        | TMHM(HM05_FLASH)
-+                                        | TMHM(HM06_ROCK_SMASH)),
- };
++    [SPECIES_MEWTHREE] = { .learnset = {
++        .FOCUS_PUNCH = TRUE,
++        .WATER_PULSE = TRUE,
++        .CALM_MIND = TRUE,
++        .TOXIC = TRUE,
++        .HAIL = TRUE,
++        .BULK_UP = TRUE,
++        .HIDDEN_POWER = TRUE,
++        .SUNNY_DAY = TRUE,
++        .TAUNT = TRUE,
++        .ICE_BEAM = TRUE,
++        .BLIZZARD = TRUE,
++        .HYPER_BEAM = TRUE,
++        .LIGHT_SCREEN = TRUE,
++        .PROTECT = TRUE,
++        .RAIN_DANCE = TRUE,
++        .SAFEGUARD = TRUE,
++        .FRUSTRATION = TRUE,
++        .SOLAR_BEAM = TRUE,
++        .IRON_TAIL = TRUE,
++        .THUNDERBOLT = TRUE,
++        .THUNDER = TRUE,
++        .EARTHQUAKE = TRUE,
++        .RETURN = TRUE,
++        .PSYCHIC = TRUE,
++        .SHADOW_BALL = TRUE,
++        .BRICK_BREAK = TRUE,
++        .DOUBLE_TEAM = TRUE,
++        .REFLECT = TRUE,
++        .SHOCK_WAVE = TRUE,
++        .FLAMETHROWER = TRUE,
++        .SANDSTORM = TRUE,
++        .FIRE_BLAST = TRUE,
++        .ROCK_TOMB = TRUE,
++        .AERIAL_ACE = TRUE,
++        .TORMENT = TRUE,
++        .FACADE = TRUE,
++        .SECRET_POWER = TRUE,
++        .REST = TRUE,
++        .SKILL_SWAP = TRUE,
++        .SNATCH = TRUE,
++        .STRENGTH = TRUE,
++        .FLASH = TRUE,
++        .ROCK_SMASH = TRUE,
++    } },
 ```
 
 Edit [src/data/pokemon/tutor_learnsets.h](../blob/master/src/data/pokemon/tutor_learnsets.h):
@@ -679,6 +648,11 @@ Edit [src/data/pokemon/tutor_learnsets.h](../blob/master/src/data/pokemon/tutor_
 If you want to create a Pokémon which can breed, you will need to edit [src/data/pokemon/egg_moves.h](../blob/master/src/data/pokemon/egg_moves.h).
 
 ## 6. Define its cry
+First run these command to copy the Mewtwo sound files:
+```sh
+cp -r sound/direct_sound_samples/cries/mewtwo.bin sound/direct_sound_samples/cries/mewthree.bin
+cp -r sound/direct_sound_samples/cries/mewtwo.aif sound/direct_sound_samples/cries/mewthree.aif
+```
  In [sound/direct_sound_data.inc](../blob/master/sound/direct_sound_data.inc).
 ```diff
 	.align 2
@@ -692,17 +666,17 @@ If you want to create a Pokémon which can breed, you will need to edit [src/dat
 And linking it in [sound/cry_tables.inc](../blob/master/sound/cry_tables.inc). cry2 in particular is for reversed cries for moves like Growl
 ```diff
 ...
-	cry Cry_Latios  @ 869EEF4
-	cry Cry_Jirachi  @ 869EF00
-	cry Cry_Deoxys  @ 869EF0C
-	cry Cry_Chimecho  @ 869EF18
-+       cry Cry_Mewthree  @ 869EF18
+	cry Cry_Latios
+	cry Cry_Jirachi
+	cry Cry_Deoxys
+	cry Cry_Chimecho
++	cry Cry_Mewthree
 ...
-	cry2 Cry_Latios  @ 86A0124
-	cry2 Cry_Jirachi  @ 86A0130
-	cry2 Cry_Deoxys  @ 86A013C
-	cry2 Cry_Chimecho  @ 86A0148
-+       cry2 Cry_Mewthree  @ 86A0148
+	cry_reverse Cry_Latios
+	cry_reverse Cry_Jirachi
+	cry_reverse Cry_Deoxys
+	cry_reverse Cry_Chimecho
++	cry_reverse Cry_Mewthree
 
 ```
 
