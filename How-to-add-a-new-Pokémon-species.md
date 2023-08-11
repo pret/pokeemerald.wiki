@@ -82,21 +82,21 @@ You can define the animation order, in which the sprites will be shown. The firs
 Edit [src/data/pokemon_graphics/front_pic_anims.h](../blob/master/src/data/pokemon_graphics/front_pic_anims.h):
 ```diff
  ...
- static const union AnimCmd sAnim_CHIMECHO_1[] =
+ static const union AnimCmd sAnim_Chimecho_1[] =
  {
      ANIMCMD_FRAME(0, 15),
      ...
      ANIMCMD_END,
  };
 
-+static const union AnimCmd sAnim_MEWTHREE_1[] =
++static const union AnimCmd sAnim_Mewthree_1[] =
 +{
 +    ANIMCMD_FRAME(1, 30),
 +    ANIMCMD_FRAME(0, 20),
 +    ANIMCMD_END,
 +};
 
- static const union AnimCmd sAnim_EGG_1[] =
+ static const union AnimCmd sAnim_Egg_1[] =
  {
  ...
  };
