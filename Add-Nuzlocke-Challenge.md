@@ -3,10 +3,11 @@ By devolov
 **Goal:** Add in the ability to have the Nuzlocke challenge in the game in a way where a vanilla save file would still work.  
  
 ![pokeemerald-0](https://user-images.githubusercontent.com/36523934/211448320-efa34b1d-554a-491e-8f07-0cd2a10dcf60.png)
-![pokeemerald-1](https://user-images.githubusercontent.com/36523934/211448331-82a7bde1-80eb-4db8-ab12-93611380b1cb.png)
+![pokeemerald-1](https://user-images.githubusercontent.com/36523934/211448331-82a7bde1-80eb-4db8-ab12-93611380b1cb.png)  
 ![pokeemerald-2](https://user-images.githubusercontent.com/36523934/211448326-8184ca37-0a5b-4cbf-b484-a4c9e45deeb2.png)
-![pokeemerald_modern-0](https://github.com/pret/pokeemerald/assets/36523934/f87c96ac-6015-4cf8-a60f-88346b5482a3)
-
+![pokeemerald_modern-0](https://github.com/pret/pokeemerald/assets/36523934/f87c96ac-6015-4cf8-a60f-88346b5482a3)  
+![pokeemerald_modern-3](https://github.com/pret/pokeemerald/assets/36523934/a30139c5-6c34-48e5-b60d-0ac780f9f538)
+![pokeemerald_modern-4](https://github.com/pret/pokeemerald/assets/36523934/890c589c-8bde-47ab-ad9c-5fd0ec5d06a1)
 
 The rules for the Nuzlocke challenge:
 * [If a Pokemon faints, they cannot be revived.](#pokemon-that-faint-cannot-be-revived)
