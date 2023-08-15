@@ -122,7 +122,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Make Poké Balls usable outside of battles](https://www.pokecommunity.com/showthread.php?p=10539730#post10539730)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [Change bag sound with the ones from FR](https://www.pokecommunity.com/showpost.php?p=10205757)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [TM Case ported from FR and custom one!](https://www.pokecommunity.com/showpost.php?p=10378278)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
-📙 [Make reusable TMs unsellable](https://www.pokecommunity.com/showpost.php?p=10209376)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span></span><span title="RHH">🧬</span>
 📄 [Repeated Medicine Use](https://github.com/pret/pokeemerald/wiki/Repeated-Field-Medicine-Use)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Nature Mints](https://www.pokecommunity.com/showpost.php?p=10245635&postcount=191)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span>
 📄 [Remove the extra save confirmation](https://github.com/pret/pokeemerald/wiki/Remove-the-extra-save-confirmation)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
@@ -231,7 +230,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Update Sitrus Berry's effect to Gen 4 standard](https://github.com/pret/pokeemerald/wiki/Update-Sitrus-Berry's-effect-to-Gen-4-standard)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Gen IV+ White Out Money Calculation](https://www.pokecommunity.com/showpost.php?p=10137272&postcount=58)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Gracidea Item](https://www.pokecommunity.com/showpost.php?p=10219459&postcount=174)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
-📄 [Infinite TM usage](https://github.com/pret/pokeemerald/wiki/Infinite-TM-usage)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
+📄 [Infinite TM usage and unsellable](https://github.com/pret/pokeemerald/wiki/Infinite-TM-usage)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Only Buy TMs & HMs Once](https://www.pokecommunity.com/showpost.php?p=10182590&postcount=117)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Modifying TM & HM Moves](https://www.pokecommunity.com/showpost.php?p=10140674&postcount=60)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Item field effect functions to increase/decrease Individual Values](https://www.pokecommunity.com/showpost.php?p=10469674)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
