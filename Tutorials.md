@@ -443,7 +443,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Catch a Trainer's Pokémon](https://www.pokecommunity.com/showpost.php?p=10492545&postcount=2)|⭐|<span title="Battle">⚔</span>
 📄 [Adding Time Based Encounters](https://github.com/pret/pokeemerald/wiki/Adding-Time-Based-Encounters)|⭐|<span title="Battle">⚔</span><span title="Scripting">📝</span>
 📄 [Amulet Coin Effects If Anyone In Party is Holding It](https://github.com/pret/pokeemerald/wiki/Amulet-Coin-Effects-If-Anyone-In-Party-is-Holding-It)|⭐|<span title="Battle">⚔</span>
-📙 [Enable the usage of the SPECIES_UNOWN_(LETTER) constants for party data creation](https://www.pokecommunity.com/showpost.php?p=10654717&postcount=478)|⭐|<span title="Battle">⚔</span>
+📙 [Enable the usage of the SPECIES_UNOWN_(LETTER) constants for party creation](https://www.pokecommunity.com/showpost.php?p=10654717&postcount=478)|⭐|<span title="Battle">⚔</span>
 [⬆️ Back to the top](#list)
 
 ### Code
