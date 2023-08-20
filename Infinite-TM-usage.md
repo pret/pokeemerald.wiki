@@ -234,4 +234,4 @@ And that's it! TMs are now reusable just like in Gen 5!
 ![](https://i.imgur.com/tFDpY8B.png)
 ![](https://i.imgur.com/zA0lj2E.png)
 
-Optionally, see [this commit](https://github.com/LOuroboros/pokeemerald/commit/515c7cd3a345611f1fe755c7f71b1ba1e20bb88b) for an implementation by Karathan that turns TMs and HMs into a bitfield, freeing up some saveblock space. This saves space, but is slightly more complex.
+Optionally, now that your TMs are reusable, you can see [this code diff](https://github.com/DizzyEggg/pokeemerald/compare/master...LOuroboros:pokeemerald:sbirds_tmhm_system) for an implementation by SBird/Karathan that turns TMs and HMs into a bitfield, freeing up a good amount of space in the SaveBlock1.
