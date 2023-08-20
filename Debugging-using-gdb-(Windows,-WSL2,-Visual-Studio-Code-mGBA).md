@@ -35,7 +35,7 @@ echo $TODAYS_IP
 ### Zsh
 ```sh
 echo "export MGBA_EXECUTABLE=/path/to/your/windows/mGBA.exe" >> ~/.zshrc
-echo "export TODAYS_IP=$(ipconfig.exe | grep 'vEthernet (WSL)' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')" >> ~/.zshrc
+echo "export TODAYS_IP=$(ipconfig.exe | grep --binary-files=text 'vEthernet (WSL)' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')" >> ~/.zshrc
 source ~/.zshrc
 echo $TODAYS_IP
 ```
