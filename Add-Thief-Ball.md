@@ -898,6 +898,23 @@ index 06f30130d..7f73cb01e 100644
 +        SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
 +        SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
 +    }
++    else{ // Randomizes the IVs for the stolen Pokemon
++        u32 iv;
++        u16 value = Random();
++        iv = value & MAX_IV_MASK;
++        SetMonData(mon, MON_DATA_HP_IV, &iv);
++        iv = (value & (MAX_IV_MASK << 5)) >> 5;
++        SetMonData(mon, MON_DATA_ATK_IV, &iv);
++        iv = (value & (MAX_IV_MASK << 10)) >> 10;
++        SetMonData(mon, MON_DATA_DEF_IV, &iv);
++        value = Random();
++        iv = value & MAX_IV_MASK;
++        SetMonData(mon, MON_DATA_SPEED_IV, &iv);
++        iv = (value & (MAX_IV_MASK << 5)) >> 5;
++        SetMonData(mon, MON_DATA_SPATK_IV, &iv);
++        iv = (value & (MAX_IV_MASK << 10)) >> 10;
++        SetMonData(mon, MON_DATA_SPDEF_IV, &iv);
++    }
  
      for (i = 0; i < PARTY_SIZE; i++)
      {
