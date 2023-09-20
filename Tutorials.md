@@ -394,6 +394,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make the Person in the Intro Match the Save File](https://github.com/pret/pokeemerald/wiki/Make-the-Person-in-the-Intro-Match-the-the-Save-File)|⭐|<span title="GFX">🎨</span>
 📄 [Get Rid of Battery Run Dry Error Message](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Battery-Run-Dry-Error-Message)|⭐|<span title="GFX">🎨</span>
 📄 [Fixing the aspect ratio of the Pokémon logo on the title screen](https://github.com/pret/pokeemerald/wiki/Fixing-the-aspect-ratio-of-the-Pok%C3%A9mon-logo-on-the-title-screen)|⭐|<span title="GFX">🎨</span>
+📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="GFX">🎨</span>
 [⬆️ Back to the top](#list)
 
 ### Battling
@@ -444,6 +445,9 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding Time Based Encounters](https://github.com/pret/pokeemerald/wiki/Adding-Time-Based-Encounters)|⭐|<span title="Battle">⚔</span><span title="Scripting">📝</span>
 📄 [Amulet Coin Effects If Anyone In Party is Holding It](https://github.com/pret/pokeemerald/wiki/Amulet-Coin-Effects-If-Anyone-In-Party-is-Holding-It)|⭐|<span title="Battle">⚔</span>
 📙 [Enable the usage of the SPECIES_UNOWN_(LETTER) constants for party creation](https://www.pokecommunity.com/showpost.php?p=10654717&postcount=478)|⭐|<span title="Battle">⚔</span>
+📙 [Adding a New Move](https://www.pokecommunity.com/showthread.php?t=445273)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
+📙 [Soft EXP Level Caps](https://www.pokecommunity.com/showthread.php?t=435445)|⭐⭐|<span title="Battle">⚔</span>
+
 [⬆️ Back to the top](#list)
 
 ### Code
