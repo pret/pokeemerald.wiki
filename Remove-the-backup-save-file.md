@@ -125,11 +125,13 @@ If you now run a build you should get a working copy of Pokémon Emerald, but we
 In [`include/save.h`](https://github.com/pret/pokeemerald/blob/master/include/save.h):
 
 ```diff
- #define SECTOR_ID_SAVEBLOCK2          0
+-#define SECTOR_ID_SAVEBLOCK2          0
 -#define SECTOR_ID_SAVEBLOCK1_START    1
 -#define SECTOR_ID_SAVEBLOCK1_END      4
 -#define SECTOR_ID_PKMN_STORAGE_START  5
 -#define SECTOR_ID_PKMN_STORAGE_END   13
++#define SECTOR_ID_SAVEBLOCK2_START    0
++#define SECTOR_ID_SAVEBLOCK2_END      4
 +#define SECTOR_ID_SAVEBLOCK1_START    5
 +#define SECTOR_ID_SAVEBLOCK1_END     18
 +#define SECTOR_ID_PKMN_STORAGE_START 19
@@ -151,11 +153,12 @@ In [`src/save.c`](https://github.com/pret/pokeemerald/blob/master/src/save.c):
      u16 size;
  } static const sSaveSlotLayout[NUM_SECTORS_PER_SLOT] =
  {
-     SAVEBLOCK_CHUNK(struct SaveBlock2, 0), // SECTOR_ID_SAVEBLOCK2
+-    SAVEBLOCK_CHUNK(struct SaveBlock2, 0), // SECTOR_ID_SAVEBLOCK2
++    SAVEBLOCK_CHUNK(struct SaveBlock2, 0), // SECTOR_ID_SAVEBLOCK2_START
 +    SAVEBLOCK_CHUNK(struct SaveBlock2, 1),
 +    SAVEBLOCK_CHUNK(struct SaveBlock2, 2),
 +    SAVEBLOCK_CHUNK(struct SaveBlock2, 3),
-+    SAVEBLOCK_CHUNK(struct SaveBlock2, 4),
++    SAVEBLOCK_CHUNK(struct SaveBlock2, 4), // SECTOR_ID_SAVEBLOCK2_END
  
 -    SAVEBLOCK_CHUNK(struct SaveBlock1, 0), // SECTOR_ID_SAVEBLOCK1_START
 -    SAVEBLOCK_CHUNK(struct SaveBlock1, 1),
@@ -186,6 +189,13 @@ In [`src/save.c`](https://github.com/pret/pokeemerald/blob/master/src/save.c):
      SAVEBLOCK_CHUNK(struct PokemonStorage, 7),
      SAVEBLOCK_CHUNK(struct PokemonStorage, 8), // SECTOR_ID_PKMN_STORAGE_END
  };
+
+ // These will produce an error if a save struct is larger than the space
+ // alloted for it in the flash.
+-STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
++STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK2_END - SECTOR_ID_SAVEBLOCK2_START + 1), SaveBlock2FreeSpace);
+ STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
+ STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
 ```
 
-As implied by the comments here, it's important to ensure that the number of sectors you allocate to each chunk of the save match the constant definitions in `include/save.h`.
+Since `struct SaveBlock2` can now cover more than one sector, its static assert needed to be changed to reflect its size. As implied by the comments here, it's important to ensure that the number of sectors you allocate to each chunk of the save match the constant definitions in `include/save.h`.
