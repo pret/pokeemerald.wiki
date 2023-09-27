@@ -277,6 +277,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Setting EVs with Scripting Specials](https://www.pokecommunity.com/showpost.php?p=10162417&postcount=80)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [In-game Trading with Self](https://www.pokecommunity.com/showpost.php?p=10215480&postcount=169)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [Give Custom Mon](https://www.pokecommunity.com/showpost.php?p=10203404)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
+📙 [Create Party Mon](https://github.com/pret/pokeemerald/wiki/Temporarily-Replace-Player-or-Enemy-Party-Pokemon)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [Preserve Trainer Party Order](https://www.pokecommunity.com/showpost.php?p=10192507)|⭐⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [Wonder Trade](https://www.pokecommunity.com/showpost.php?p=10357573)|⭐|<span title="Script">📝</span>
 📙 [Get or Set a Pokémon's Seen/Caught flag from within a script](https://www.pokecommunity.com/showpost.php?p=10411816&postcount=302)|⭐|<span title="Script">📝</span>
