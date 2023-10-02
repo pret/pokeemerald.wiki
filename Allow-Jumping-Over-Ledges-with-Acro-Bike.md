@@ -1,10 +1,9 @@
 By Devolov
 
 **Goal:** To allow the player to jump over both sides of a ledge with the Acro Bike.
-Edit: Doesnt work as of 10/03/2023. More Issues occur: You cant jump over ledges with and without Bike.
 
 ![joop](https://user-images.githubusercontent.com/36523934/210288569-705db8f0-6ea7-4d5e-9388-63028c4476ff.gif)
-
+Edit: Doesnt work as of 10/03/2023. More Issues occur: You cant jump over ledges with and without Bike.
 
 In `event_object_movement.c`, add the following Includes:
 
