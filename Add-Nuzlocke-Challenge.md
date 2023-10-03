@@ -472,7 +472,33 @@ index a398d8457..dc7f8365b 100644
  
 ## Pokemon that Faint Cannot be Revived
 ```diff
+
 ------------------------------- src/party_menu.c -------------------------------
+
+static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
+{
+    u8 i, j;
+
+    sPartyMenuInternal->numActions = 0;
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
++   // This if statement causes dead pokemon to only be able to show summary, switch, and cancel. No field moves or items.
++   if (GetMonData(&mons[slotId], MON_DATA_DEAD) && FlagGet(FLAG_NUZLOCKE))
++   {
++       if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
++           AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SWITCH);
++       AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
++       return;
++   }
+
+    // Add field moves to action list
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        for (j = 0; sFieldMoves[j] != FIELD_MOVES_COUNT; j++)
+        {
+            if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == sFieldMoves[j])
+
+
+
 index 9dfe5d306..3840ca57d 100755
 @@ -4435,9 +4435,9 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
          canHeal = IsHPRecoveryItem(item);
@@ -615,6 +641,25 @@ index a115d778d..d7454c35d 100644
          ClearMail(&gSaveBlock1Ptr->mail[playerMail]);
  
      SWAP(*playerMon, *partnerMon, sTradeData->tempMon);
+
+-------------------------------- src/scrcmd.c --------------------------------
+bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
+{
+    u8 i;
+    u16 moveId = ScriptReadHalfword(ctx);
+
+    gSpecialVar_Result = PARTY_SIZE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
+        if (!species)
+            break;
+-       if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && MonKnowsMove(&gPlayerParty[i], moveId) == TRUE)
++       if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && MonKnowsMove(&gPlayerParty[i], moveId) == TRUE
++           && !(GetMonData(&gPlayerParty[i], MON_DATA_DEAD) && FlagGet(FLAG_NUZLOCKE)))
++           // Nuzlocke check to stop a dead Pokemon from using field moves.
+        {
+            gSpecialVar_Result = i;
 ```
 
 ## Can Only Catch First Pokemon
