@@ -537,7 +537,7 @@ static const u16 sMewthreeLevelUpLearnset[] = {
 ```
 
 Again, we need to register the learnset.
-Edit [src/data/pokemon/level_up_learnsets_pointers.h](../blob/master/src/data/pokemon/level_up_learnsets_pointers.h):
+Edit [src/data/pokemon/level_up_learnset_pointers.h](../blob/master/src/data/pokemon/level_up_learnset_pointers.h):
 ```diff
  const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
  {
