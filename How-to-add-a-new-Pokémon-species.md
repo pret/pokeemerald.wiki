@@ -320,6 +320,9 @@ Remember to increase the value of SPECIES_EGG by one.
 
 ## 2. Devise a name
 This name will be displayed in the game. It may be different than the identifier of the species constant, especially when there are special characters involved.
+
+**Name is limited by 10 characters.**
+
 Edit [src/data/text/species_names.h](../blob/master/src/data/text/species_names.h):
 ```diff
  const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1] = {
