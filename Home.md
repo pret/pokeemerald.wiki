@@ -10,3 +10,4 @@ Welcome to the pokeemerald wiki!
 - **[Useful Modding Tools](Useful-Modding-Tools):** Descriptions and links to tools useful for editing some parts of pokeemerald and creating custom content.
 - **[Feature Branches](Feature-Branches):** A list of branches dedicated to one or more individual features, useful either as a starting point for hacks or to combine with existing projects to add more features.
 - **[Tips and Tricks](https://github.com/pret/pokeemerald/wiki/Random-Info,-Tips,-and-Tricks):** A lot of cool tips and tricks brought to you by the community.
+- **[Shared Asset Repository](https://github.com/Pawkkie/Team-Aquas-Asset-Repo):** Repository of free to use assets that have been found / made by the community, run out of the Team Aqua's Hideout [Discord server](https://discord.com/invite/hX3a63RYzZ).
