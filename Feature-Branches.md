@@ -15,6 +15,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [dynamic-ow-pals](#dynamic-ow-pals)
 - [Day Night Systems](#Day-Night-Systems)
 - [Improved RNG](#Improved-RNG)
+- [Unbound Quest Menu](#Unbound-Quest-Menu)
 
 ## How to apply a feature branch
 
@@ -139,3 +140,14 @@ Note: ***THIS IS NOT A CLEAN FEATURE BRANCH*** which includes *only* the Day-Nig
 
 ### [DNS based on Merrp's DNS](https://github.com/quocmanh94/pokeemerald/tree/day_night_system)
 I have created a DNS based on Merrp's DNS, and it has been significantly improved compared to Merrp's DNS. In this system, I have removed HGSS-style Pokemon followers, retaining only a dynamic overworld palette system and including backward-compatible 16-bit graphics IDs for object events.
+
+## [Unbound Quest Menu](https://github.com/PokemonSanFran/pokeemerald/tree/unbound-quest-menu)
+Maintainers: Psf
+
+![](https://user-images.githubusercontent.com/77138753/178155255-16fa5351-8707-4f80-902e-f74801505cc1.png)
+
+This feature branch inspired by the quest system of Skeli789's Pokémon Unbound and based on [an initial implementation written by Ghoulslash](https://www.pokecommunity.com/showthread.php?t=434462) introduces a quest system to the game complemented with quest rewards, very customizable and easy to use.
+
+[Click here to check out its documentation](https://github.com/PokemonSanFran/pokeemerald/wiki/Unbound-Quest-Menu).
+
+Credits: Psf, Ghoulslash, Skeli789, HN, Karathan, Mcboy, Greenphx, BSBob, & MM
