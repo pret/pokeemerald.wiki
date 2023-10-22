@@ -141,6 +141,8 @@ Note: ***THIS IS NOT A CLEAN FEATURE BRANCH*** which includes *only* the Day-Nig
 ### [DNS based on Merrp's DNS](https://github.com/quocmanh94/pokeemerald/tree/day_night_system)
 I have created a DNS based on Merrp's DNS, and it has been significantly improved compared to Merrp's DNS. In this system, I have removed HGSS-style Pokemon followers, retaining only a dynamic overworld palette system and including backward-compatible 16-bit graphics IDs for object events.
 
+Note: ***THIS IS NOT A CLEAN FEATURE BRANCH***; [this branch also includes other modifications](https://github.com/pret/pokeemerald/compare/master...quocmanh94:pokeemerald:day_night_system) such as an improvement to the WaitForVBlank function or an error screen that pops if you have the wrong save type set in your device or emulator.
+
 ## [Unbound Quest Menu](https://github.com/PokemonSanFran/pokeemerald/tree/unbound-quest-menu)
 Maintainers: Psf
 
