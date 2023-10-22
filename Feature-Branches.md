@@ -14,7 +14,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [dexnav](#dexnav)
 - [dynamic-ow-pals](#dynamic-ow-pals)
 - [Day Night Systems](#Day-Night-Systems)
-- [Improved RNG](#Improved_RNG)
+- [Improved RNG](#Improved-RNG)
 
 ## How to apply a feature branch
 
@@ -111,7 +111,7 @@ Adds a simplified DexNav, complete with Search and Detector modes, creeping up t
 
 For more info, see this [Pokecommunity post](https://www.pokecommunity.com/showpost.php?p=10215653&postcount=1).
 
-## [Improved_RNG](https://github.com/kurausukun/pokeemerald/tree/pcg32)
+## [Improved-RNG](https://github.com/kurausukun/pokeemerald/tree/pcg32)
 Maintainers: Kurausukun
 
 Improves Emerald's RNG function drastically by using a full 32-bit RNG with 64-bit state based on the [PCG family of PRNGs](https://www.pcg-random.org). The implementation of PCG used here was written by ax6 in handwritten assembly in order to ensure performance since the RNG function runs once per frame. This branch also includes the fix to seed the RNG from the RTC, as well as reverting trainer ID generation to the R/S method (Emerald kept the method used in FRLG, which uses hardware timers rather than the RTC).
