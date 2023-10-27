@@ -139,9 +139,9 @@ This system is the highest fidelity of these three, with semi-transparent shadow
 Note: ***THIS IS NOT A CLEAN FEATURE BRANCH*** which includes *only* the Day-Night system like the other two; this branch also includes HGSS-style pokemon followers and a dynamic overworld palette system, among many other minor changes and tweaks to hundreds of source files. Merge at your own risk.
 
 ### [DNS based on Merrp's DNS](https://github.com/quocmanh94/pokeemerald/tree/day_night_system)
-I have created a DNS based on Merrp's DNS, and it has been significantly improved compared to Merrp's DNS. In this system, I have removed HGSS-style Pokemon followers, retaining only a dynamic overworld palette system and including backward-compatible 16-bit graphics IDs for object events.
+Based on Merrp's DNS, I have removed HGSS-style Pokemon followers, retaining only a dynamic overworld palette system and including backward-compatible 16-bit graphics IDs for object events. I also updated the light at PC and Market in some maps and added the palette when you battle at night.
 
-Note: ***THIS IS NOT A CLEAN FEATURE BRANCH***; [this branch also includes other modifications](https://github.com/pret/pokeemerald/compare/master...quocmanh94:pokeemerald:day_night_system) such as an improvement to the WaitForVBlank function or an error screen that pops if you have the wrong save type set in your device or emulator.
+Note: [I removed other modifications](https://github.com/pret/pokeemerald/compare/master...quocmanh94:pokeemerald:day_night_system) and kept only DNS.
 
 ## [Unbound Quest Menu](https://github.com/PokemonSanFran/pokeemerald/tree/unbound-quest-menu)
 Maintainers: Psf
