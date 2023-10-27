@@ -225,7 +225,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Headbutt in the overworld](https://www.pokecommunity.com/showpost.php?p=10401331)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📄 [FRLG/DP+ White Out Money Calculation](https://github.com/pret/pokeemerald/wiki/Better-White-Out-Money-Calculation)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Update Sitrus Berry's effect to Gen 4 standard](https://github.com/pret/pokeemerald/wiki/Update-Sitrus-Berry's-effect-to-Gen-4-standard)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
-📙 [Gen IV+ White Out Money Calculation](https://www.pokecommunity.com/showpost.php?p=10137272&postcount=58)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Gracidea Item](https://www.pokecommunity.com/showpost.php?p=10219459&postcount=174)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Infinite TM usage and unsellable](https://github.com/pret/pokeemerald/wiki/Infinite-TM-usage)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Only Buy TMs & HMs Once](https://www.pokecommunity.com/showpost.php?p=10182590&postcount=117)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
