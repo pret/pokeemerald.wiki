@@ -198,7 +198,7 @@ index ec8d67cbe..a1aa8207c 100644
     return LT_FINISH;
 }
 
-+static u32 LoopedTask_CannotAccesPC(s32 state)
++static u32 LoopedTask_CannotAccessPC(s32 state)
 +{
 +    switch (state)
 +    {
