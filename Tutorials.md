@@ -316,6 +316,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Curve low-leveled wild Pokemon](https://www.pokecommunity.com/showpost.php?p=10356613)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Randomizing the Player's party's moves](https://www.pokecommunity.com/showpost.php?p=10453539)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📄 [Speedy Pokecenter Healing](https://github.com/pret/pokeemerald/wiki/Speedy-Nurse-Joy)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
+📄 [Make Pokemon Not Heal When Going into PC](https://github.com/pret/pokeemerald/wiki/Make-Pokemon-Not-Heal-When-Going-into-PC)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📄 [Toggling Trainers "Seeing" You](https://github.com/pret/pokeemerald/wiki/Toggle-Trainer-Sight)|⭐|<span title="Overworld">🌎</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Allow Running From Trainer Battles](https://github.com/pret/pokeemerald/wiki/Allow-Running-From-Trainer-Battles)|⭐|<span title="Overworld">🌎</span>
 📄 [Cleanse Tag Avoid All Wild Encounters; PokeDoll Avoid Trainers Seeing You](https://github.com/pret/pokeemerald/wiki/Make-Cleanse-Tag-Avoid-All-Wild-Encounters-and-Usable-If-Held-By-Anyone-in-Your-Party;-Make-PokeDoll-Do-the-Same-for-Trainers-Seeing-You)|⭐|<span title="Overworld">🌎</span>
