@@ -8,13 +8,22 @@ This hack was made for me because I allow accessing the PC from the PokeNav, but
 
 ```diff
 ------------------------------ include/pokemon.h ------------------------------
-index 4490764df..377e03f30 100644
-@@ -94,10 +94,13 @@ enum {
+index 377e03f30..28c8d0207 100644
+@@ -11,8 +11,9 @@ enum {
+     MON_DATA_LANGUAGE,
+     MON_DATA_SANITY_IS_BAD_EGG,
+     MON_DATA_SANITY_HAS_SPECIES,
+     MON_DATA_SANITY_IS_EGG,
++    MON_DATA_IN_PC,
+     MON_DATA_OT_NAME,
+     MON_DATA_MARKINGS,
+     MON_DATA_CHECKSUM,
+     MON_DATA_ENCRYPT_SEPARATOR,
+@@ -94,9 +95,8 @@ enum {
      MON_DATA_SPEED2,
      MON_DATA_SPATK2,
      MON_DATA_SPDEF2,
      MON_DATA_DEAD,
-+    MON_DATA_IN_PC,
      MON_DATA_NATURE,
      MON_DATA_HIDDEN_NATURE,
 +    MON_DATA_BOX_HP,
