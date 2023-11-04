@@ -168,7 +168,7 @@ index 77cf2f9ae..73c32e5d9 100644
 +    if (hp_max <= 0xFF)  // If the HP is small enough to fully fit into a u8, put in the precise value
 +        hp_box = hp_curr;
 +    else  // Otherwise, round
-+        hp_box = DIV_ROUND(0xFF * hp_curr, hp_max);
++        hp_box = SAFE_DIV(0xFF * hp_curr, hp_max);
 +    if(hp_curr != 0 && hp_box == 0)  // to stop accidental fainting
 +        hp_box = 1;
 +    return hp_box;
@@ -182,7 +182,7 @@ index 77cf2f9ae..73c32e5d9 100644
 +    if (hp_max <= 0xFF)
 +        hp_curr = hp_box;
 +    else
-+        hp_curr = DIV_ROUND(hp_max * hp_box, 0xFF);
++        hp_curr = SAFE_DIV(hp_max * hp_box, 0xFF);
 +    return hp_curr; 
 +}
 +
