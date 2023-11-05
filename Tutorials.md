@@ -360,6 +360,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Ability to Create Multiple Secret Bases](https://github.com/pret/pokeemerald/wiki/Make-Multiple-Secret-Bases)|⭐| <span title="Overworld">🌎</span>
 📙 [New Mapsec / Map PopUp](https://www.pokecommunity.com/showthread.php?t=433496)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Converting/Porting FR Tilesets](https://github.com/pret/pokeemerald/wiki/Converting-to-FR-Tilesets)|⭐⭐⭐| <span title="Overworld">🌎</span>
+📙 [FakeRTC - An Unreal Time Clock](https://www.pokecommunity.com/showpost.php?p=10678054&postcount=480)|⭐⭐|<span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
