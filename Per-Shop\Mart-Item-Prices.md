@@ -20,9 +20,7 @@ Im not sure whether this works with poryscript or not, however, you can always j
 
 
 ## [How do I pull a feature branch?](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/Feature-Branches#how-do-i-pull-a-feature-branch)
-You use git remote add and git pull commands to pull in a feature branch.
-
-That is, 
+You use git remote add and git pull commands to pull in a feature branch. That is, 
 
 `git remote add team_aqua https://github.com/TeamAquasHideout/pokeemerald`
 
