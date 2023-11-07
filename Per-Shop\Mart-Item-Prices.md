@@ -23,7 +23,9 @@ Im not sure whether this works with poryscript or not, however, you can always j
 You use git remote add and git pull commands to pull in a feature branch.
 
 That is, 
+
 `git remote add team_aqua https://github.com/TeamAquasHideout/pokeemerald`
+
 `git pull team_aqua shop_pricing`
 
 (instructions from Pawkkie)
