@@ -22,7 +22,7 @@ And that's it!
 Here's the statement so you can copy-and-paste it (I always found it annoying to delete the pluses when I wanted to copy-and-paste statements written in a diff format)
 ```
        case TRAINER_CLASS_ELITE_FOUR:
-+            if (gTrainerBattleOpponent_A == TRAINER_SIDNEY)
-+                return MUS_VS_GYM_LEADER;
+            if (gTrainerBattleOpponent_A == TRAINER_SIDNEY)
+                return MUS_VS_GYM_LEADER;
             return MUS_VS_ELITE_FOUR;
 ```
