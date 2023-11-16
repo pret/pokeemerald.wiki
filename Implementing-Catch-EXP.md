@@ -164,9 +164,11 @@ Here's the clever devilry: `getexp` doesn't increase `gBattlescriptCurrInstr` wh
 
 So now that we know how `getexp` is structured, it'll be easier to read it. All the code is broken into a big `switch` statement that divides the code into these six batches, but since we know they're all going to run sequentially anyway (just not on the same frame), we can pretty much just ignore the `switch` and mentally read the whole `Cmd_getexp` function as one big chunk of code.
 
+Try reading the code for `getexp` yourself. You don't have to understand it all; just skim it until you see something that looks related to music. The music IDs in this game have names that start with `MUS_`. Come back here when you spot it, or if you can't find it.
+
 ### So where's that music coming from?
 
-I'll save you some time: it's in the third batch, or `case 2`. Beginning at line 3345:
+If you looked over the code and didn't spot what we're looking for, I'll save you some time: it's in the third batch, or `case 2`. Beginning at line 3345:
 
 ```c
 // music change in wild battle after fainting a poke
