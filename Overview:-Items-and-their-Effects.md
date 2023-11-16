@@ -124,6 +124,14 @@ static void ItemUseOnFieldCB_Rod(u8 taskId)
 The `StartFishing` function is defined in [`src/field_player_avatar.c`](https://github.com/pret/pokeemerald/blob/master/src/field_player_avatar.c), and kicks off the entire process of fishing.
 
 
+### A few more tips
+
+* Inside of an item use function, `gSpecialVar_ItemId` is the ID of the item being used.
+* A few helper functions, like `RemoveUsedItem()`, are available for common tasks.
+* `SetUpItemUseCallback` is itself a helper function to aid in properly closing the current bag (i.e. the normal Bag or the Battle Pyramid Bag) and moving on from the current screen (i.e. to the overworld or the party menu). Many item types use it, but some field-only items, like the bicycle, prefer an alternate helper function: `SetUpItemUseOnFieldCallback`. This alternate function brings the game directly back to the overworld, which is helpful if the item does something *on* the overworld.
+* The `gTasks[taskId].tUsingRegisteredKeyItem` variable indicates whether the item is being used via the Select button (i.e. it was hotkeyed). If an item opens a submenu, then its field use function will generally need this, in order to know how to set up the code to return from that screen; `ItemUseOutOfBattle_PokeblockCase` is an example.
+
+
 ## How using items on a Pokémon works
 
 Let's look at Revives (`ITEM_REVIVE`) and X-Accuracy (`ITEM_X_ACCURACY`) as examples. Heading back to [`src/data/items.h`](https://github.com/pret/pokeemerald/blob/master/src/data/items.h):
