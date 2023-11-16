@@ -3,5 +3,6 @@ What follows is a series of articles talking about how parts of the vanilla Poke
 ## Overview:
 - **[The Game Loop](Overview%E2%88%B6-The-Game-Loop)** - Introduction to the main game loop, main callbacks, sprite callbacks, and tasks.
 - **[The Task System](Overview%E2%88%B6-The-Task-System)** - More in depth about tasks and how they're used.
+- **[The Party Menu](https://github.com/pret/pokeemerald/wiki/Overview:-The-Party-Menu)** - An overview of the menu that shows the player's party.
 - (TODO)
 
