@@ -12,7 +12,7 @@ A helpful thing to know is that Game Freak actually built an entire scripting la
 
 ### The "successful catch" script
 
-We can find the scripts for Poké Balls' battle effects in `data/battle_scripts_2.s`. Let's look at the script for a successful catch:
+We can find the scripts for Poké Balls' battle effects in [`data/battle_scripts_2.s`](https://github.com/pret/pokeemerald/blob/master/data/battle_scripts_2.s). Let's look at the script for a successful catch:
 
 ```asm
 BattleScript_SuccessBallThrow::
@@ -78,7 +78,7 @@ Remember two sections ago when I said that a helpful thing to know is that Game 
 
 > A helpful thing to know is that Game Freak actually built an entire scripting language for the battle system, a lot like the scripting language used for overworld events, and they scripted a lot more than you'd expect. All of the move effects are scripted, but so are things like most of the process of catching a Wild Pokémon.
 
-Well, it turns out, there's a script command for awarding EXP, too, because winning a battle is also a script. If you go to `data/battle_scripts_1.s` and Ctrl + F for `xp`, you'll find a lot of stuff related to the move Explosion, but you'll *eventually* find *this:*
+Well, it turns out, there's a script command for awarding EXP, too, because winning a battle is also a script. If you go to [`data/battle_scripts_1.s`](https://github.com/pret/pokeemerald/blob/master/data/battle_scripts_1.s) and Ctrl + F for `xp`, you'll find a lot of stuff related to the move Explosion, but you'll *eventually* find *this:*
 
 ```asm
 BattleScript_GiveExp::
@@ -118,7 +118,7 @@ That... mostly works! There's some jank to it, though. The music for a successfu
 
 ## The C code for battle script commands
 
-Let's head to `src/battle_script_commands.c`. Each of the C functions that defines a command is named after the command itself, so if we Ctrl + F for `getexp`, we'll find the function we want: `Cmd_getexp`. Beginning at line 3241 and ending at line 3518, this is a bit of a big one! So before we continue, let's talk about how battle scripts actually *work*.
+Let's head to [`src/battle_script_commands.c`](https://github.com/pret/pokeemerald/blob/master/src/battle_script_commands.c). Each of the C functions that defines a command is named after the command itself, so if we Ctrl + F for `getexp`, we'll find the function we want: `Cmd_getexp`. Beginning at line 3241 and ending at line 3518, this is a bit of a big one! So before we continue, let's talk about how battle scripts actually *work*.
 
 ### How battle script and their commands work
 
@@ -202,7 +202,7 @@ Well, here's the trick. Remember back in the earlier explanation of the catch sc
 
 > The lines that aren't indented, and that end with two colons, are *labels*. That is, they define *named locations* for code. We can reference them from C code (for example, the hardcoded game engine can decide to run the script code starting at `BattleScript_SuccessBallThrow`), and we can also "jump" to them if certain conditions are met.
 
-You might be able to see where this is going: when the game decides that you've successfully caught a Pokémon, it sets the `gBattlescriptCurrInstr` "arrow" to point to `BattleScript_SuccessBallThrow`. Everything in battles is scripted except when it isn't, so let's Ctrl + F inside of `src/battle_script_commands.c` for `BattleScript_SuccessBallThrow`.
+You might be able to see where this is going: when the game decides that you've successfully caught a Pokémon, it sets the `gBattlescriptCurrInstr` "arrow" to point to `BattleScript_SuccessBallThrow`. Everything in battles is scripted except when it isn't, so let's Ctrl + F inside of [`src/battle_script_commands.c`](https://github.com/pret/pokeemerald/blob/master/src/battle_script_commands.c) for `BattleScript_SuccessBallThrow`.
 
 That takes us to line 9938, which is in the middle of `Cmd_handleballthrow`. There are actually two different places where we use C to have the script jump to `BattleScript_SuccessBallThrow` -- and an important thing to understand is that from the script's perspective, the jump is instant, but from C's perspective, we only jump when it's time to run the next script instruction; the rest of `Cmd_handleballthrow` still runs. So what does it do?
 
@@ -271,7 +271,7 @@ It... It's a script command. It's *always* a script command.
 
 ## Let's look at `drawlvlupbox`
 
-The `BattleScript_LevelUp` script in `data/battle_scripts_1.s` calls the `drawlvlupbox` function whether or not we've leveled up. The `Cmd_drawlvlupbox` function is very similar to `getexp`: it's another one of those commands that runs itself over and over in order to divide its work up across multiple frames. We can see that it sets a bunch of variables that look like `gBattle_BG2_Y`. I guess the battle engine checks these variables on every frame and uses them to decide where the four BG layers should be shifted to. It's probably meant as a way to let move animations easily manipulate graphics on the BG layers.
+The `BattleScript_LevelUp` script in [`data/battle_scripts_1.s`](https://github.com/pret/pokeemerald/blob/master/data/battle_scripts_1.s) calls the `drawlvlupbox` function whether or not we've leveled up. The `Cmd_drawlvlupbox` function is very similar to `getexp`: it's another one of those commands that runs itself over and over in order to divide its work up across multiple frames. We can see that it sets a bunch of variables that look like `gBattle_BG2_Y`. I guess the battle engine checks these variables on every frame and uses them to decide where the four BG layers should be shifted to. It's probably meant as a way to let move animations easily manipulate graphics on the BG layers.
 
 Why is `drawlvlupbox` shifting a BG layer, though, I wonder? Well, PRET left this handy-dandy code comment in `Cmd_drawlvlupbox`:
 
@@ -336,7 +336,7 @@ It took some digging, but we didn't actually have to change a lot of code. Let's
 
 # Just the code changes
 
-In `data/battle_scripts_2.s`:
+In [`data/battle_scripts_2.s`](https://github.com/pret/pokeemerald/blob/master/data/battle_scripts_2.s):
 
 ```diff
 BattleScript_SuccessBallThrow::
@@ -353,7 +353,7 @@ BattleScript_PrintCaughtMonInfo::
 	trysetcaughtmondexflags BattleScript_TryNicknameCaughtMon
 ```
 
-In `Cmd_getexp` in `src/battle_script_commands.c`:
+In `Cmd_getexp` in [`src/battle_script_commands.c`](https://github.com/pret/pokeemerald/blob/master/src/battle_script_commands.c):
 
 ```diff
 // music change in wild battle after fainting a poke
