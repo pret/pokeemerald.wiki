@@ -230,7 +230,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Infinite TM usage and unsellable](https://github.com/pret/pokeemerald/wiki/Infinite-TM-usage)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Only Buy TMs & HMs Once](https://www.pokecommunity.com/showpost.php?p=10182590&postcount=117)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Modifying TM & HM Moves](https://www.pokecommunity.com/showpost.php?p=10140674&postcount=60)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
-📙 [Item field effect functions to increase/decrease Individual Values](https://www.pokecommunity.com/showpost.php?p=10469674)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
+📙 [Item field effect functions to increase/decrease Individual Values (IVs)](https://www.pokecommunity.com/showpost.php?p=10469674)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📄 [Disable Bag use In Battle](https://github.com/pret/pokeemerald/wiki/Disable-Bag-Use-In-Battle)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Disable Catching Pokemon](https://github.com/pret/pokeemerald/wiki/Disable-Catching-Pokemon)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [More Trainer Items](https://www.pokecommunity.com/showpost.php?p=10131863&postcount=54)|⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
