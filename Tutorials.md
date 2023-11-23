@@ -426,7 +426,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Register pokémon you battle at the Battle Frontier in the Pokédex](https://www.pokecommunity.com/showpost.php?p=10271410)|⭐|<span title="Battle">⚔</span>
 📙 [Create Pokémon with Three Perfect IVs](https://www.pokecommunity.com/showpost.php?p=10410959)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Inherit moves from both parents](https://www.pokecommunity.com/showpost.php?p=10416415)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
-📙 [pokeemerald: Perfect IVs while breeding](https://www.pokecommunity.com/showpost.php?p=10449489)|⭐|<span title="Battle">⚔</span>
+📙 [Competitive IVs for eggs](https://www.pokecommunity.com/showpost.php?p=10449489)|⭐|<span title="Battle">⚔</span>
 📙 [REMOVING LEVEL FROM COMBAT STATISTICS EMERALD](https://www.pokecommunity.com/showpost.php?p=10521173)|⭐|<span title="Battle">⚔</span>
 📄 [Create Shiny Pokemon with a Flag](https://github.com/pret/pokeemerald/wiki/Shiny-Creation-With-a-Flag)|⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📄 [Change Starter Pokémon](https://github.com/pret/pokeemerald/wiki/Change-Starter-Pok%C3%A9mon)|⭐|<span title="Battle">⚔</span>
