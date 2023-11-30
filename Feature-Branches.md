@@ -160,6 +160,6 @@ Maintainers: Lunos
 
 This feature branch implements a feature introduced in Pokémon X/Y into Pokeemerald, through which the action of catching a Pokémon gives EXP. points to your own Pokémon.
 
-It's worth pointing out that this implementation is different than the one presented in [this tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-Catch-EXP).
+It's worth pointing out that this implementation is slightly different than the one presented in [this tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-Catch-EXP).
 
 Credits: DizzyEggg, ROM Hacking Hideout, Lunos
