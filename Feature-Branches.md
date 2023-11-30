@@ -16,6 +16,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [Day Night Systems](#Day-Night-Systems)
 - [Improved RNG](#Improved-RNG)
 - [Unbound Quest Menu](#Unbound-Quest-Menu)
+- [Experience Per Catch](#Experience-Per-Catch)
 
 ## How to apply a feature branch
 
@@ -153,3 +154,12 @@ This feature branch inspired by the quest system of Skeli789's Pokémon Unbound 
 [Click here to check out its documentation](https://github.com/PokemonSanFran/pokeemerald/wiki/Unbound-Quest-Menu).
 
 Credits: Psf, Ghoulslash, Skeli789, HN, Karathan, Mcboy, Greenphx, BSBob, & MM
+
+## [Experience Per Catch](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-8#post-10209772)
+Maintainers: Lunos
+
+This feature branch implements a feature introduced in Pokémon X/Y into Pokeemerald, through which the action of catching a Pokémon gives EXP. points to your own Pokémon.
+
+It's worth pointing out that this implementation is different than the one presented in [this tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-Catch-EXP).
+
+Credits: DizzyEggg, ROM Hacking Hideout, Lunos
