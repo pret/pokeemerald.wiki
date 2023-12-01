@@ -448,7 +448,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Enable the usage of the SPECIES_UNOWN_(LETTER) constants for party creation](https://www.pokecommunity.com/showpost.php?p=10654717&postcount=478)|⭐|<span title="Battle">⚔</span>
 📙 [Adding a New Move](https://www.pokecommunity.com/showthread.php?t=445273)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Soft EXP Level Caps](https://www.pokecommunity.com/showthread.php?t=435445)|⭐⭐|<span title="Battle">⚔</span>
-📄 [Adding Custom Status Conditions](https://docs.google.com/document/d/14vErGjM1deP479ds-CPPZTTOKOmQH9jZnRv_FQNn4nA/edit?usp=sharing)|⭐|<span title="Battle">⚔</span>
+📄 [Adding Custom Status Conditions](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit?usp=sharing)|⭐|<span title="Battle">⚔</span>
 
 [⬆️ Back to the top](#list)
 
