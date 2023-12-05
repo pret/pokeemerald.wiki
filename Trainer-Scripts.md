@@ -47,8 +47,8 @@ bool8 CheckForTrainersWantingBattle(void)
         
         gSelectedObjectEvent = objectEventId;
         gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
-        ScriptContext1_SetupScript(EventScript_ObjectApproachPlayer);
-        ScriptContext2_Enable();
+        ScriptContext_SetupScript(EventScript_ObjectApproachPlayer);
+        LockPlayerFieldControls();
         return TRUE;
     }
     
@@ -144,7 +144,7 @@ static u8 CheckTrainer(u8 objectEventId)
         gApproachingTrainers[gNoOfApproachingTrainers].objectEventId = objectEventId;
         gApproachingTrainers[gNoOfApproachingTrainers].trainerScriptPtr = scriptPtr;
         gApproachingTrainers[gNoOfApproachingTrainers].radius = approachDistance;
-        TrainerApproachPlayer(&gObjectEvents[objectEventId], approachDistance - 1);
+        InitTrainerApproachTask(&gObjectEvents[objectEventId], approachDistance - 1);
         gNoOfApproachingTrainers++;
 
         return ret;
@@ -202,14 +202,14 @@ Open [src/script.c](../blob/master/src/script.c) and add the following function:
 ```c
 bool8 LoadTrainerObjectScript(void)
 {
-    sScriptContext1.scriptPtr = gApproachingTrainers[gNoOfApproachingTrainers - 1].trainerScriptPtr;
+    sGlobalScriptContext.scriptPtr = gApproachingTrainers[gNoOfApproachingTrainers - 1].trainerScriptPtr;
     return TRUE;
 }
 ```
 
 Also, add `#include "trainer_see.h"` to the top of the file for this function to recognize `gApproachingTrainers`
 
-Finally, add `#include/event_scripts.h` at the top of [src/trainer_see.c](../blob/master/src/trainer_see.c)
+Finally, add `#include "event_scripts.h"` at the top of [src/trainer_see.c](../blob/master/src/trainer_see.c)
 
 ### How to Set Up:
 Rather than make a new object event template field, we can use the fact that `.trainerType` is conveniently 16 bits. Set up your object event the following way:
