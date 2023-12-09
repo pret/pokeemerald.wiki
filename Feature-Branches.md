@@ -17,6 +17,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [Improved RNG](#Improved-RNG)
 - [Unbound Quest Menu](#Unbound-Quest-Menu)
 - [Experience Per Catch](#Experience-Per-Catch)
+- [QOL Field Moves](#QoL-Field-Moves)
 
 ## How to apply a feature branch
 
@@ -163,3 +164,16 @@ This feature branch implements a feature introduced in Pokémon X/Y into Pokeeme
 It's worth pointing out that this implementation is slightly different than the one presented in [this tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-Catch-EXP).
 
 Credits: DizzyEggg, ROM Hacking Hideout, Lunos
+
+## [QoL Field Moves](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves)
+Maintainers: psf
+
+This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convenient.  
+This is a combination of the features ["Surfboard instead of HM Surf"](https://www.pokecommunity.com/showpost.php?p=10407444) by Pyredrid, and ["HM Items"](https://www.pokecommunity.com/showpost.php?p=10386496) by NobodySociety.  
+
+![68747470733a2f2f6769746875622d70726f64756374696f6e2d757365722d61737365742d3632313064662e73332e616d617a6f6e6177732e636f6d2f37373133383735332f3236383832393333372d38323362353833322d636665392d343364332d623436332d3464313063313564393234342e676966](https://github.com/pret/pokeemerald/assets/36523934/69dc6220-c0e9-46b3-9fe4-579aeb5e4529)
+
+Thank you very much to Archie for their contribution. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/qol-field-moves#contributors)
+
+
+Credits: psf, Pyredrid, NobodySociety, archie#5000
