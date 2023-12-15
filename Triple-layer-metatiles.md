@@ -123,9 +123,9 @@ In `BuyMenuDrawMapBg`:
              metatile = MapGridGetMetatileIdAt(x + i, y + j);
              if (BuyMenuCheckForOverlapWithMenuBg(i, j) == TRUE)
 -                metatileLayerType = MapGridGetMetatileLayerTypeAt(x + i, y + j);
-+                metatileLayerType = 0;
++                metatileLayerType = METATILE_LAYER_TYPE_NORMAL;
              else
-                 metatileLayerType = 1;
+                 metatileLayerType = METATILE_LAYER_TYPE_COVERED;
 ```
 
 This will get the size of the metatiles correct and will also update the `metatileLayerType` which we will use to do some tile reordering later. Next have a look at `BuyMenuDrawMapMetatile`:
@@ -137,7 +137,7 @@ This will get the size of the metatiles correct and will also update the `metati
      u16 offset2 = y * 64;
 -
 -    switch (metatileLayerType)
-+    if (metatileLayerType == 0)
++    if (metatileLayerType == METATILE_LAYER_TYPE_NORMAL)
      {
 -    case METATILE_LAYER_TYPE_NORMAL:
 -        BuyMenuDrawMapMetatileLayer(sShopData->tilemapBuffers[3], offset1, offset2, src);
