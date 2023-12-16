@@ -14,7 +14,7 @@ In `event_object_movement.c`, add the following Includes:
 +#include "bike.h"
 ```
 
-Than, in `GetLedgeJumpDirection`, make the follwoing change:
+Then, in `GetLedgeJumpDirection`, make the following change:
 
 ```diff
 u8 GetLedgeJumpDirection(s16 x, s16 y, u8 direction)
