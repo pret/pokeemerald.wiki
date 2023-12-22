@@ -87,7 +87,7 @@ static const u8 *sPaletteColorMapTypes;
 // ...
 ```
 
-Now it's time to remove the function and its call. The caller is `StartWeather()`:
+Now it's time to remove the function, its declaration, and its call. The caller is `StartWeather()`:
 ``` diff
 void StartWeather(void)
 {
@@ -208,6 +208,15 @@ static u8 None_Finish(void)
 // When the weather is changing, it gradually updates the palettes
 // towards the desired color map.
 static void UpdateWeatherColorMap(void)
+//...
+```
+Then search `static void BuildColorMaps(void);` and remove its declaration at the top of the file:
+```diff
+//...
+// This file's functions.
+static bool8 LightenSpritePaletteInFog(u8);
+-static void BuildColorMaps(void);
+static void UpdateWeatherColorMap(void);
 //...
 ```
 
