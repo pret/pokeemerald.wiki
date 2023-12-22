@@ -87,7 +87,7 @@ static const u8 *sPaletteColorMapTypes;
 // ...
 ```
 
-Now it's time to remove the function and its caller. The caller is `StartWeather()`:
+Now it's time to remove the function and its call. The caller is `StartWeather()`:
 ``` diff
 void StartWeather(void)
 {
