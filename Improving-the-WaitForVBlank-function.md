@@ -45,7 +45,7 @@ At the cost of one extra comparison in `main.c`, we can have the best of both wo
 static void WaitForVBlank(void)
 {
     gMain.intrCheck &= ~INTR_FLAG_VBLANK;
-    if(gWirelessCommType == 0)
+    if(!gWirelessCommType)
     {
         asm("swi 0x5");
         return;
