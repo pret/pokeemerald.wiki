@@ -27,7 +27,7 @@ struct Weather
 ```
 
 
-Now go into [src/field_weather.c](../blob/master/src/field_weather.c). At the top, we're going to define our rather large arrays that take the place of these color maps. These values were ripped from an unmodified Emerald's memory right after `BuildColorMaps` ran, so they are identical to the maps that the game normally builds.
+Now go into [src/field_weather.c](../blob/master/src/field_weather.c). At the top, we're going to define our rather large arrays that take the place of these color maps. These values were ripped from an unmodified Emerald's memory right after `BuildColorMaps()` ran, so they are identical to the maps that the game normally builds.
 
 ``` diff
 // ...
@@ -87,7 +87,7 @@ static const u8 *sPaletteColorMapTypes;
 // ...
 ```
 
-Now it's time to remove the function and its caller. The caller is `StartWeather`:
+Now it's time to remove the function and its caller. The caller is `StartWeather()`:
 ``` diff
 void StartWeather(void)
 {
@@ -119,7 +119,7 @@ void StartWeather(void)
 }
 ```
 
-And remove the `BuildColorMaps` function itself:
+And remove the `BuildColorMaps()` function itself:
 
 ``` diff
 //...
@@ -211,7 +211,7 @@ static void UpdateWeatherColorMap(void)
 //...
 ```
 
-Almost done! Now we just have to fix two functions that use the old color maps from `struct Weather`. First, CTRL + F to the `ApplyColorMap` function:
+Almost done! Now we just have to fix two functions that use the old color maps from `struct Weather`. First, CTRL + F to the `ApplyColorMap()` function:
 ``` diff
 static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
 {
@@ -266,7 +266,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
 //...
 ```
 
-Then, CTRL + F to find the `ApplyColorMapWithBlend` function:
+Then, CTRL + F to find the `ApplyColorMapWithBlend()` function:
 
 ```diff
 static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, u8 blendCoeff, u16 blendColor)
