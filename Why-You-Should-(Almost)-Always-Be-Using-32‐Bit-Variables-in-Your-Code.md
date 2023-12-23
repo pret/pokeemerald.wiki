@@ -1,3 +1,5 @@
+**TL;DR: Make it a rule to always use `u32`, `s32`, or `bool32` types for variables declared inside your functions and for your function parameters/return types. At the very least, your loop control variables should ABSOLUTELY ALWAYS be a 32-bit datatype.**
+
 ## The GBA Processor and You
 
 Every CPU has a native datatype, a type that it is designed to deal with better than any other. For the GBA CPU, that datatype is 32-bits wide. This is also sometimes referred to as a word. The GBA's instruction sets are optimized for word-sized chunks, so that is why you should be giving it 32-bit variables, as that's what it's best at handling.
