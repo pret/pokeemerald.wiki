@@ -10,7 +10,7 @@ On some level, 32-bit integers are all the GBA understands. The other datatypes 
 
 This is actually a trap in 99% of cases. Because the compiler has to emit shift instructions to convert your smaller datatypes into 32-bit integers every time they are referred to, your smaller datatypes actually take up *more* space in the ROM than if you were to just use `u32`, `s32`, and `bool32`. They also make your code run slower.
 
-Replacing almost every loop control variable in pokeemerald with 32-bit versions of their datatype saves over 4000 bytes in ROM, for example. This is because those shifts used to convert the datatypes are no longer there.
+Replacing almost every loop control variable in pokeemerald with 32-bit versions of their respective datatypes saves over 4000 bytes in ROM, for example. This is because those shifts used to convert the datatypes are no longer there.
 
 ## What Is the 1% Case Where I Would Use Smaller Datatypes?
 
