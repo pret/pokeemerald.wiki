@@ -61,4 +61,4 @@ Now, before this becomes another [goto](http://www.xkcd.com/292/) issue, non-int
 
 ## Further Reading
 
-[Tonc](https://www.coranac.com/tonc/text/toc.htm) is an excellent resource for understanding the GBA hardware and learning best practices for programming for the GBA. This wiki page is essentially a paraphrase of part of section 3.3.1. of [this Tonc page](https://www.coranac.com/tonc/text/first.htm). The entire "3.3. General notes on GBA programming" of that Tonc page is essential reading for getting the most out of your code with the least amount of effort.
+[Tonc](https://www.coranac.com/tonc/text/toc.htm) is an excellent resource for understanding the GBA hardware and learning best practices for programming for the GBA. This wiki page is essentially a paraphrase of part of section 3.3.1. of [this Tonc page](https://www.coranac.com/tonc/text/first.htm#sec-notes). The entire "3.3. General notes on GBA programming" of that Tonc page is essential reading for getting the most out of your code with the least amount of effort.
