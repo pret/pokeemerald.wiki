@@ -21,7 +21,7 @@ Generally, local variables and function parameters should be 32-bit in almost al
 **The takeaway here is, any variables you are declaring in the body of your functions and all of their function parameters should probably always be 32-bit. Stick to this rule and you will be in good shape.**
 
 ## Can You Give Me an Example of Why This Is Important?
-This following is an excerpt lifted directly from [Tonc](https://www.coranac.com/tonc/text/first.htm), which will be linked again for further reading in the next section.
+The following is an excerpt lifted directly from [Tonc](https://www.coranac.com/tonc/text/first.htm), which will be linked again for further reading in the next section.
 
 ### Ints versus non-ints
 
