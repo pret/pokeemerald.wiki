@@ -96,6 +96,42 @@ void StartWeather(void)
         u8 index = AllocSpritePalette(PALTAG_WEATHER);
         CpuCopy32(gFogPalette, &gPlttBufferUnfaded[OBJ_PLTT_ID(index)], PLTT_SIZE_4BPP);
 -        BuildColorMaps();
++        sPaletteColorMapTypes = sBasePaletteColorMapTypes;
+        gWeatherPtr->contrastColorMapSpritePalIndex = index;
+        gWeatherPtr->weatherPicSpritePalIndex = AllocSpritePalette(PALTAG_WEATHER_2);
+        gWeatherPtr->rainSpriteCount = 0;
+        gWeatherPtr->curRainSpriteIndex = 0;
+        gWeatherPtr->cloudSpritesCreated = 0;
+        gWeatherPtr->snowflakeSpriteCount = 0;
+        gWeatherPtr->ashSpritesCreated = 0;
+        gWeatherPtr->fogHSpritesCreated = 0;
+        gWeatherPtr->fogDSpritesCreated = 0;
+        gWeatherPtr->sandstormSpritesCreated = 0;
+        gWeatherPtr->sandstormSwirlSpritesCreated = 0;
+        gWeatherPtr->bubblesSpritesCreated = 0;
+        gWeatherPtr->lightenedFogSpritePalsCount = 0;
+        Weather_SetBlendCoeffs(16, 0);
+        gWeatherPtr->currWeather = 0;
+        gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
+        gWeatherPtr->readyForInit = FALSE;
+        gWeatherPtr->weatherChangeComplete = TRUE;
+        gWeatherPtr->taskId = CreateTask(Task_WeatherInit, 80);
+    }
+}
+```
+
+If using dynamic palettes, you will need to make the above changes but with an added for loop like so:
+``` diff
+void StartWeather(void)
+{
+    if (!FuncIsActiveTask(Task_WeatherMain))
+    {
+        u8 index = AllocSpritePalette(PALTAG_WEATHER);
+        CpuCopy32(gFogPalette, &gPlttBufferUnfaded[OBJ_PLTT_ID(index)], PLTT_SIZE_4BPP);
+-        BuildColorMaps();
++        for (i = 0; i < NUM_PALS_TOTAL; i++)
++            sBasePaletteColorMapTypes[i] = COLOR_MAP_DARK_CONTRAST;
++        sPaletteColorMapTypes = sBasePaletteColorMapTypes;
         gWeatherPtr->contrastColorMapSpritePalIndex = index;
         gWeatherPtr->weatherPicSpritePalIndex = AllocSpritePalette(PALTAG_WEATHER_2);
         gWeatherPtr->rainSpriteCount = 0;
