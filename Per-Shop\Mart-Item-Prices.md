@@ -8,6 +8,7 @@ To use this repo you declare shop scripts basically the same as before except no
 TestVariableMart:
     .2byte ITEM_PROTEIN, 100
     .2byte ITEM_CALCIUM, 120
+    .2byte ITEM_NONE
     release
     end
 ```
