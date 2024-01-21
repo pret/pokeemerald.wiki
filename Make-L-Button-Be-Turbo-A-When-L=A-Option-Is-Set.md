@@ -7,10 +7,10 @@ Add the line below.
 
 ```diff
     if (JOY_HELD(L_BUTTON))
-    {
++   {
         gMain.heldKeys |= A_BUTTON;
 +       gMain.newKeys ^= A_BUTTON;
-    }
++   }
 ```
 ***
 
