@@ -61,7 +61,7 @@ index e982858e7..8ef9833fa 100644
 +	checkitemtype VAR_0x8004 @ Don't add if it's a key item
 +	goto_if_eq VAR_RESULT, POCKET_KEY_ITEMS, EventScript_TryAddItemToPCObtainContinue
 +	addpcitem VAR_0x8004, VAR_0x8005
-+	call_if_eq VAR_RESULT, FALSE, EventScript_TryAddItemToPCObtainContinue
++	goto_if_eq VAR_RESULT, FALSE, EventScript_TryAddItemToPCObtainContinue
 +	setvar VAR_0x8007, 2  @ (0= full, 1= in pocket, 2=in PC) 
 +EventScript_TryAddItemToPCObtainContinue::
 +	return
@@ -140,7 +140,7 @@ index e982858e7..8ef9833fa 100644
 +	copyvar VAR_0x8004, ITEMID  @ pyramid_inchallenge modifies VAR_0x8004
 +	goto_if_eq VAR_RESULT, TRUE, EventScript_CheckPCSpaceContinue
 +	checkpcspace VAR_0x8004, VAR_0x8005
-+	call_if_eq VAR_RESULT, FALSE, EventScript_CheckPCSpaceContinue
++	goto_if_eq VAR_RESULT, FALSE, EventScript_CheckPCSpaceContinue
 +	setvar VAR_0x8007, 2  @ (0= full, 1= in pocket, 2=in PC) 
 +EventScript_CheckPCSpaceContinue::
 +	return
@@ -186,7 +186,7 @@ index e982858e7..8ef9833fa 100644
 +	checkitemtype VAR_0x8005 @ Don't add if it's a key item
 +	goto_if_eq VAR_RESULT, POCKET_KEY_ITEMS, EventScript_TryAddHiddenItemToPCContinue
 +	addpcitem VAR_0x8005
-+	call_if_eq VAR_RESULT, FALSE, EventScript_TryAddHiddenItemToPCContinue
++	goto_if_eq VAR_RESULT, FALSE, EventScript_TryAddHiddenItemToPCContinue
 +	setvar VAR_0x8007, 2  @ (0= full, 1= in pocket, 2=in PC) 
 +EventScript_TryAddHiddenItemToPCContinue::
 +	return
