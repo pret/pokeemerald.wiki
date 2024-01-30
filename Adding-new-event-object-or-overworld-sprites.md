@@ -89,8 +89,8 @@ Within **src/data/object_events/object_event_graphics_info.h**, add a new entry 
 ```c
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Example = { 
     .tileTag = 0xFFFF,
-    .paletteTag1 = OBJ_EVENT_PAL_EXAMPLE,
-    .paletteTag2 = OBJ_EVENT_PAL_TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_EXAMPLE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
     .height = 32,
@@ -107,12 +107,12 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Example = {
 };
 ```
 - `.tileTag` is always 0xFFFF.
-- `.paletteTag1` is the standard palette used by the overworld sprite.
-- `.paletteTag2` is the reflection palette used, for NPCs this is typically OBJ_EVENT_PAL_TAG_NONE.
+- `.paletteTag` is the standard palette used by the overworld sprite.
+- `.reflectionPaletteTag` is the reflection palette used, for NPCs this is typically OBJ_EVENT_PAL_TAG_NONE.
 - `.size` refers to the size in bytes of 1 frame of your overworld. It can be calculated by multiplying the width by height by bit depth (in this case 32x32x4) to get the size in bits, then divide by 8 to convert it into bytes.
 - `.width` is the width in pixels of one frame of your sprite sheet.
 - `.height` is the height in pixels of one frame of your sprite sheet.
-- `.paletteSlot`: There are 16 available palette slots. Slot 0 is used by the main character you play as, and slot 10 is used by special NPCs such as the cable car or invisible Kecleon. Note that whilst slot 0 is used by the main character, there are duplicate ObjectEventGraphicsInfo entries for your rival, which uses slot 10 instead so as not to load the wrong palette when both Brendan and May are on screen. (See [Caveat #1](#caveats) for more details.) If using an existing paletteTag1, the paletteSlot will likely need to match the paletteSlot of other overworlds using the same paletteTag1.
+- `.paletteSlot`: There are 16 available palette slots. Slot 0 is used by the main character you play as, and slot 10 is used by special NPCs such as the cable car or invisible Kecleon. Note that whilst slot 0 is used by the main character, there are duplicate ObjectEventGraphicsInfo entries for your rival, which uses slot 10 instead so as not to load the wrong palette when both Brendan and May are on screen. (See [Caveat #1](#caveats) for more details.) If using an existing paletteTag, the paletteSlot will likely need to match the paletteSlot of other overworlds using the same paletteTag.
 - `.shadowSize` When a movement taken by an NPC creates a shadow (e.g. jumping over a ledge), this determines what shadow sprite will be drawn under it.
 - `.inanimate` If set to TRUE then your overworld won't be animated, used for NPCs such as the dolls or cushions.
 - `.disableReflectionPaletteLoad` disables loading a reflection palette, e.g. for surfing or underwater overworlds.
