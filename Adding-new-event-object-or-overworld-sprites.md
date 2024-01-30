@@ -101,7 +101,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Example = {
     .tracks = TRACKS_FOOT,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = gObjectEventSpriteOamTables_32x32,
-    .anims = gObjectEventImageAnimTable_Standard,
+    .anims = sAnimTable_Standard,
     .images = gObjectEventPicTable_Example,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
@@ -119,7 +119,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Example = {
 - `.tracks` determines what tracks, if any, are left when moving through sand or similar tiles.
 - `.oam` The oam tables are located in **src/data/object_events/base_oam.h** and are size dependent.
 - `.subspriteTables` The subsprite tables are located in **src/data/object_events/object_event_subsprites.h** and are size dependent.
-- `.anims` The anim tables are located in **src/data/object_events/object_event_anims.h**. Most NPCs use gObjectEventImageAnimTable_Standard, which allows for the walking animation.
+- `.anims` The anim tables are located in **src/data/object_events/object_event_anims.h**. Most NPCs use sAnimTable_Standard, which allows for the walking animation.
 - `.images` refers to the pic table we just created.
 - `.affineAnims` allows for effects such as rotation and scale. Most overworlds use gDummySpriteAffineAnimTable, but Groudon and Kyogre do use such effects.
 
