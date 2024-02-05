@@ -2,7 +2,7 @@
 
 Interacting with almost any event in the Overworld (signs, hidden items, NPCs etc) plays a select sound. There is, however, an existing blacklist of Event Scripts which do not trigger the select sound, for example interacting with Dolls and Cushions in Secret Bases.
 
-Here we're going to extend this list of Event Scripts which bypass the select sound. This can be for an existing Event Script or a new one you've made, but we'll run an example using the sign Ever Grande City Pokeleague sign.
+Here we're going to extend this list of Event Scripts which bypass the select sound. This can be for an existing Event Script or a new one you've made, but we'll run an example using the Ever Grande City Pokeleague sign.
 
 The first important step is to copy the name of the Event Script which you don't want to make the select sound. Select your Event in Porymap and copy the Script field.
 
