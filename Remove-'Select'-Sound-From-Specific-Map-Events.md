@@ -109,4 +109,4 @@ static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatil
 }
 ```
 
-I'm **.skyeward** Feel free to contact me on Discord for questions, corrections etc. Happy hacking!
+I'm **.skyeward** on Discord, feel free to contact me for questions, corrections etc. Happy hacking!
