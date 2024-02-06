@@ -42,7 +42,7 @@ The `data` array is an array of 16 u16, in which we can put any data we want. Th
 static void Task_ExampleTask(u8 taskId)
 {
     // Access the task directly
-    gTasks[taskId]->sTimer++; // This is actually gTasks[taskId]->data[0]++;
+    gTasks[taskId]->tTimer++; // This is actually gTasks[taskId]->data[0]++;
     
     // Or you can make a pointer to the task data
     s16 *data = gTasks[taskId].data;
