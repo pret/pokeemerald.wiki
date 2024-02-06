@@ -26,7 +26,7 @@ For the files we got from the [object_events/pic/people](https://github.com/pret
 - [underwater.png](https://github.com/pret/pokeruby/blob/master/graphics/object_events/pics/people/brendan/underwater.png)
 - [watering.png](https://github.com/pret/pokeruby/blob/master/graphics/object_events/pics/people/brendan/watering.png)
 
-The above is for the brendan files, but may will have the same amount.
+The above is for the brendan files, but may will have the same amount and with the same names.
 
 ## 3. Editing the code
 
