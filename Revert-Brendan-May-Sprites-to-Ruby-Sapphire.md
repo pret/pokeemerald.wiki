@@ -10,7 +10,7 @@ Head over to the [pret/pokeruby](https://github.com/pret/pokeruby) repository an
 
 From the [intro](https://github.com/pret/pokeruby/tree/master/graphics/intro) folder, grab [intro2_brendan.png](https://github.com/pret/pokeruby/blob/master/graphics/intro/intro2_brendan.png) and [intro2_may.png](https://github.com/pret/pokeruby/blob/master/graphics/intro/intro2_may.png).
 
-From the [object_events/pic/people](https://github.com/pret/pokeruby/tree/master/graphics/object_events/pics/people) folder, download all the files in the [brendan](https://github.com/pret/pokeruby/tree/master/graphics/object_events/pics/people/brendan) and [may](https://github.com/pret/pokeruby/tree/master/graphics/object_events/pics/people/may] folders except for the normal.png in either folder. In pokeemerald, walking and running animation graphics are separated, and the ruby/sapphire equivalent is already included in the repository.
+From the [object_events/pic/people](https://github.com/pret/pokeruby/tree/master/graphics/object_events/pics/people) folder, download all the files in the [brendan](https://github.com/pret/pokeruby/tree/master/graphics/object_events/pics/people/brendan) and [may](https://github.com/pret/pokeruby/tree/master/graphics/object_events/pics/people/may) folders except for the normal.png in either folder. In pokeemerald, walking and running animation graphics are separated, and the ruby/sapphire equivalent is already included in the repository.
 
 ## 2. Hot-swapping the sprites
 
