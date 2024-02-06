@@ -400,6 +400,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Fixing the aspect ratio of the Pokémon logo on the title screen](https://github.com/pret/pokeemerald/wiki/Fixing-the-aspect-ratio-of-the-Pok%C3%A9mon-logo-on-the-title-screen)|⭐|<span title="GFX">🎨</span>
 📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="GFX">🎨</span>
 📄 [Changing the Battle Music Depending on the Opponent](https://github.com/pret/pokeemerald/wiki/Changing-the-Battle-Music-Depending-on-the-Opponent)|⭐|<span title="GFX">🎨</span>
+📄[Revert Brendan/May Sprites to Ruby/Sapphire](https://github.com/pret/pokeemerald/wiki/Revert-Brendan-May-Sprites-to-Ruby-Sapphire)|⭐|<span title="GFX">🎨</span>
 [⬆️ Back to the top](#list)
 
 ### Battling
