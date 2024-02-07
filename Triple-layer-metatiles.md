@@ -209,9 +209,9 @@ The script will yield `[OK]` for each successfully converted tileset.
 
 ## Using Porymap
 
-Luckily `porymap` supports this new system both visually and functionally. If you are using porymap you have to a flag in the `porymap.project.cfg` file which is located in your `pokeemerald` directory if you have used porymap before. Set the following flag:
-```
-enable_triple_layer_metatiles=1
-```
+Luckily `porymap` supports this new system both visually and functionally. Under the `Tilesets` tab in `Options -> Project Settings...` check the `Enable Triple Layer Metatiles` option. Then select `OK` and reload your project.
+
+If you are using an older version of porymap (<= 5.1.1) you must instead manually set `enable_triple_layer_metatiles` to `1` in the `porymap.project.cfg` file located in your `pokeemerald` directory.
+
 
 That's about it, you can now use porymap with Triple Layer support. Note that in the tileset editor a third layer appears and the Layer Type property disappears (It is not needed anymore)
