@@ -74,6 +74,6 @@ Note the `.2byte 0` is because structs are aligned to 4 byte boundaries. The new
 ## 5. Rebuild and test in Porymap
 - Make sure to `make clean` and rebuild before attempting changes to ensure mapjson and all the map data gets rebuilt with the new map layout. 
 
-- If you've opened your project with Porymap before there will be a `porymap.project.cfg` file in your root folder. In that file, set `use_custom_border_size` to `1`.
+- Open your project with Porymap, and under the `Maps` tab in `Options -> Project Settings...` check the `Enable Custom Border Size` option. Then select `OK` and reload your project.
 
-- Open your project with Porymap and you should now be able to change the size of the border with the `Change Dimensions` button while on the Map tab. 
+- You should now be able to change the size of the border with the `Change Dimensions` button while on the `Map` tab. 
