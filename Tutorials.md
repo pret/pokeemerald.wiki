@@ -125,6 +125,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Remove the extra save confirmation](https://github.com/pret/pokeemerald/wiki/Remove-the-extra-save-confirmation)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Shops with Single Items to Buy](https://www.pokecommunity.com/showpost.php?p=10133566&postcount=55)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📄 [Per Shop\Mart Item Prices](https://github.com/pret/pokeemerald/wiki/Per-Shop%5CMart-Item-Prices)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
+📄 [Add an EV\IV Stat Editor UI](https://github.com/pret/pokeemerald/wiki/Add-a-EV---IV-Stat-Editor-UI)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Move Item](https://www.pokecommunity.com/showpost.php?p=10120157)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10517557)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Bag Sorting](https://www.pokecommunity.com/showpost.php?p=10167488&postcount=84)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
