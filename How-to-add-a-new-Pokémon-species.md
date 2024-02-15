@@ -1,4 +1,4 @@
-#### `NOTE:` If you're using **RHH's pokeemerald-expansion**, you'll want to look at [their guide](https://github.com/rh-hideout/pokeemerald-expansion/wiki/How-to-add-a-new-Pok%C3%A9mon-species) instead, as it differs from vanilla.
+#### `NOTE:` If you're using **RHH's pokeemerald-expansion**, you'll want to look at [their guide](https://github.com/rh-hideout/pokeemerald-expansion/wiki/How-to-add-a-new-Pok%C3%A9mon-species-(Version-1.7.0-and-higher)) instead, as it differs from vanilla.
 
 Despite the persistent rumors about an incredibly strong third form of Mew hiding somewhere, it actually wasn't possible to catch it... OR WAS IT?
 In this tutorial, we will add a new Pokémon species to the game.
