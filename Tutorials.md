@@ -475,4 +475,5 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Add Sleep Mode](https://github.com/pret/pokeemerald/wiki/Add-Sleep-Mode)|⭐|<span title="Code">💻</span> <span title="UI">📋</span>
 📄 [Debugging using printf](https://github.com/pret/pokeemerald/wiki/Debugging-using-printf)|⭐|<span title="Code">💻</span> <span title="RHH">🧬</span>
 📄 [Debugging using gdb (Windows, WSL2, Visual Studio Code, mGBA)](https://github.com/pret/pokeemerald/wiki/Debugging-using-gdb-(Windows,-WSL2,-Visual-Studio-Code-mGBA))|⭐⭐⭐|<span title="Code">💻</span>
+📄 [Remove the backup save file](https://github.com/pret/pokeemerald/wiki/Remove-the-backup-save-file)|⭐|<span title="Code">💻</span>
 [⬆️ Back to the top](#list)
