@@ -2,7 +2,7 @@
 
 credit to ghoulslash
 
-It's common to want the replace emerald's graphics with FR styled ones, including tilesets. This tnutorial goes over the process of how to convert pokeemerald's tilesets with those from Fire Red/pokefirered
+It's common to want the replace emerald's graphics with FR styled ones, including tilesets. This tutorial goes over the process of how to convert pokeemerald's tilesets with those from Fire Red/pokefirered
 
 This tutorial explains how to copy a tileset from pokefirered over to pokeemerald and convert it to the correct metatile_attributes size.
 
