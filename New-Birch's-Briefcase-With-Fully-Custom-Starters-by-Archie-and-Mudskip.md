@@ -75,6 +75,8 @@ Code by Archie
 
 Graphics by Mudskip
 
+Custom Givemon Code By Ghoulslash and Lunos taken from the RHH Expansion
+
 UI Shell Code by ghoulslash
 
 Knowledge Download from Grunt Lucas
