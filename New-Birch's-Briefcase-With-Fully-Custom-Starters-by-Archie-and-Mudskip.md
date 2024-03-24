@@ -7,8 +7,6 @@ This branch should be Expansion compatible.
 
 ## Usage
 
-![andfromscript](https://github.com/pret/pokeemerald/assets/108838662/ce3d159a-d9e3-40da-b5c5-81fe883cb3f7)
-
 Just create a script and use callnative to call the UI, make sure to waitstate afterwards. Like this:
 ```
 YourEventScript::
@@ -17,6 +15,7 @@ YourEventScript::
    waitstate
    .... the rest of your script
 ```
+![andfromscript](https://github.com/pret/pokeemerald/assets/108838662/ce3d159a-d9e3-40da-b5c5-81fe883cb3f7)
 
 Create Changes to the Mons That Are Available Inside `src/ui_birch_case.c` as seen below
 ```
