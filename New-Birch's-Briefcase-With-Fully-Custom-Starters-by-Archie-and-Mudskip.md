@@ -33,8 +33,5 @@ Graphics by Mudskip
 
 UI Shell Code by ghoulslash
 
-HP Bar Code + Small Bits from PSFs hack written by Rioluwott
-
 Knowledge Download from Grunt Lucas
 
-Inspired by psf's Start Menu Design, and Rioluwotts ROWE Design
