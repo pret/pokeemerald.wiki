@@ -9,7 +9,7 @@ To apply these changes you have two options, either pull the branch from the Tea
 
 This branch is Expansion Compatible but if you are using the HGSS Pokedex you need to change one line in `pokdex_plus_hgss.c`:
 
-```
+```C
 static void Task_ClosePokedex(u8 taskId)
 {
     if (!gPaletteFade.active)
