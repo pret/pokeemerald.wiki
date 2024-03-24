@@ -77,7 +77,7 @@ Graphics by Mudskip
 
 UI Shell Code by ghoulslash
 
-HP Bar Code from PSFs hack written by Rioluwott
+HP Bar Code + Small Bits from PSFs hack written by Rioluwott
 
 Knowledge Download from Grunt Lucas
 
