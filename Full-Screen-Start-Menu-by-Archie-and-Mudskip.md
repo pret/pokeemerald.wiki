@@ -43,6 +43,9 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 (instructions from Pawkkie)
 
 ## Credits
+
 Code by Archie
+
 Graphics by Mudskip
+
 HP Bar Code from PSFs hack written by Rioluwott
