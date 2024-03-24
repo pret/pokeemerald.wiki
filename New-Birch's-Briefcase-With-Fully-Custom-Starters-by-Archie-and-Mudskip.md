@@ -12,7 +12,7 @@ This branch should be Expansion compatible.
 ## Usage
 
 Just create a script and use callnative to call the UI, make sure to waitstate afterwards. Like this:
-```
+```ASM
 YourEventScript::
    .... the beginning of your script
    callnative StartNewPokeballCaseUI
@@ -22,7 +22,7 @@ YourEventScript::
 ![andfromscript](https://github.com/pret/pokeemerald/assets/108838662/ce3d159a-d9e3-40da-b5c5-81fe883cb3f7)
 
 Create Changes to the Mons That Are Available Inside `src/ui_birch_case.c` as seen below
-```
+```C
 struct MonChoiceData{ // This is the format used to define a mon, everything left out will default to 0 and be blank or use the in game defaults
     u16 species; // Mon Species ID
     u8 level;   // Mon Level 5
