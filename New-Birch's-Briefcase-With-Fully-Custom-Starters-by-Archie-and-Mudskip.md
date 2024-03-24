@@ -57,7 +57,7 @@ static const struct MonChoiceData sStarterChoices[9] =
     [BALL_BOTTOM_SECOND]    = {SPECIES_NONE, 5},
 };
 
-``
+```
 
 
 ## [How do I pull a feature branch?](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/Feature-Branches#how-do-i-pull-a-feature-branch)
