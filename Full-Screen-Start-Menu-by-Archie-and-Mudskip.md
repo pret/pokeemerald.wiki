@@ -82,3 +82,10 @@ HP Bar Code + Small Bits from PSFs hack written by Rioluwott
 Knowledge Download from Grunt Lucas
 
 Inspired by psf's Start Menu Design, and Rioluwotts ROWE Design
+
+## Contact
+
+If you have questions or problems with the branch join the TAH Discord and ping me in the #romhacking-help channel for help:
+https://discord.gg/hX3a63RYzZ
+
+
