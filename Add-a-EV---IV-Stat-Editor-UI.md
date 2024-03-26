@@ -16,3 +16,9 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 `git pull team_aqua sandbox`
 
 (instructions from Pawkkie)
+
+## Contact
+
+If you have questions or problems with the branch join the TAH Discord and ping me in the #romhacking-help channel for help:
+https://discord.gg/hX3a63RYzZ
+
