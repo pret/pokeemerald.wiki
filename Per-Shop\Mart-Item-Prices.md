@@ -3,7 +3,7 @@ To apply these changes you have two options, either pull the branch from the Tea
 
 ## Usage
 To use this repo you declare shop scripts basically the same as before except now you add an additional argument to each table entry and add a "1" argument after every call to the pokemart script command whenever you are using this mode. 
-```    
+```asm    
     .align 2
 TestVariableMart:
     .2byte ITEM_PROTEIN, 100
@@ -28,4 +28,11 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 `git pull team_aqua shop_pricing`
 
 (instructions from Pawkkie)
+
+
+## Contact
+
+If you have questions or problems with the branch join the TAH Discord and ping me in the #romhacking-help channel for help:
+https://discord.gg/hX3a63RYzZ
+
 
