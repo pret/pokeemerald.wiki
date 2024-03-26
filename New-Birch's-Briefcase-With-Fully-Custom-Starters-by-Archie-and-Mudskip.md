@@ -81,3 +81,8 @@ UI Shell Code by ghoulslash
 
 Knowledge Download from Grunt Lucas
 
+
+## Contact
+
+If you have questions or problems with the branch join the TAH Discord and ping me in the #romhacking-help channel for help:
+https://discord.gg/hX3a63RYzZ
