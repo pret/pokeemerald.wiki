@@ -107,7 +107,7 @@ index ec8d67cbe..a1aa8207c 100644
  static u32 LoopedTask_OpenConditionSearchMenu(s32);
  static u32 LoopedTask_ReturnToConditionMenu(s32);
  static u32 LoopedTask_SelectRibbonsNoWinners(s32);
-+static u32 LoopedTask_CannotAccesPC(s32);
++static u32 LoopedTask_CannotAccessPC(s32);
  static u32 LoopedTask_ReShowDescription(s32);
  static u32 LoopedTask_OpenPokenavFeature(s32);
  static void LoadPokenavOptionPalettes(void);
@@ -129,7 +129,7 @@ index ec8d67cbe..a1aa8207c 100644
      [POKENAV_MENU_FUNC_RESHOW_DESCRIPTION]    = LoopedTask_ReShowDescription,
 -    [POKENAV_MENU_FUNC_OPEN_FEATURE]          = LoopedTask_OpenPokenavFeature
 +    [POKENAV_MENU_FUNC_OPEN_FEATURE]          = LoopedTask_OpenPokenavFeature,
-+    [POKENAV_MENU_FUNC_CANNOT_ACCESS_PC]      = LoopedTask_CannotAccesPC
++    [POKENAV_MENU_FUNC_CANNOT_ACCESS_PC]      = LoopedTask_CannotAccessPC
  };
  
  static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
