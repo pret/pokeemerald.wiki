@@ -203,13 +203,15 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Swapping Order of Genders in the Intro](https://www.pokecommunity.com/showpost.php?p=10217558&postcount=171)|⭐⭐|<span title="UI">📋</span>
 📙 [Preset Playable Character Name](https://www.pokecommunity.com/showpost.php?p=10371002)|⭐⭐|<span title="UI">📋</span>
 📙 [UI Helper](https://www.pokecommunity.com/showpost.php?p=10441093)|⭐⭐|<span title="UI">📋</span>
-📙 [Return/Frustation power in summary screen](https://www.pokecommunity.com/showpost.php?p=10575976&postcount=420)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
+📙 [Return/Frustration power in summary screen](https://www.pokecommunity.com/showpost.php?p=10575976&postcount=420)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [List Menu Item Coloring](https://github.com/pret/pokeemerald/wiki/List-Menu-Text-Coloring)|⭐|<span title="UI">📋</span>
 📄 [Make L Button Be Turbo A When L=A Option Is Set](https://github.com/pret/pokeemerald/wiki/Make-L-Button-Be-Turbo-A-When-L=A-Option-Is-Set)|⭐|<span title="UI">📋</span>
 📄 [Allow All Pokemon to Evolve Without Trading](https://github.com/pret/pokeemerald/wiki/Allow-All-Pokemon-to-Evolve-Without-Trading)|⭐|<span title="UI">🌎📋</span>
 📄 [Show Species That You're Switching For in the Party Menu](https://github.com/pret/pokeemerald/wiki/Show-Species-That-You're-Switching-For-in-the-Party-Menu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Show a throbber animation while the game is saving](https://github.com/pret/pokeemerald/wiki/Show-a-throbber-animation-while-the-game-is-saving)|⭐|<span title="UI">📋</span>
 📙 [Evolving a Pokémon from within the party screen](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-25#post-10780812)|⭐|<span title="UI">📋</span>
+📄 [Craft Menu / Crafting System](https://github.com/redsquidz/pokeemerald/wiki/Craft-Menu)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝
+
 [⬆️ Back to the top](#list)
 
 ### Item
