@@ -15,7 +15,7 @@ Credits to Deokishisu.
 The scripting macro, with commented description:
 ```c
 	@ applymovement with OBJ_EVENT_ID_PLAYER as the localid and a built-in waitmovement 0.
-	@ If wait is left empty, then waitmovement 0 is emitted.
+	@ If wait is not provided, then waitmovement 0 is emitted.
 	@ If you don't want that emitted (ex: the player and another NPC are moving
 	@ at the same time), then provide any argument for wait.
 	.macro applymoveplayer movements:req, wait, map
@@ -25,7 +25,7 @@ The scripting macro, with commented description:
 	.endif
 	.endm
 ```
-This is an `applymovement` command specifically for the player. This prevents having to type `OBJ_EVENT_ID_PLAYER`. It also has `waitmovement 0` built-in by default. If you don't want `waitmovement 0` to be emitted, provide any argument for `wait`.
+This is an `applymovement` command specifically for the player. This prevents having to type `OBJ_EVENT_ID_PLAYER`. It also has `waitmovement 0` built-in by default if the `wait` argument is not provided. If you don't want `waitmovement 0` to be emitted, provide any argument for `wait`.
 
 Example usages:
 ```c
@@ -68,7 +68,7 @@ Credits to Deokishisu.
 The scripting macro, with commented description:
 ```c
 	@ Calls Common_Movement_WalkInPlaceFaster(Up/Down/Left/Right) for provided localid.
-	@ If wait is left empty, then waitmovement 0 is emitted. If you don't want that
+	@ If wait is not provided, then waitmovement 0 is emitted. If you don't want that
 	@ emitted (ex: multiple NPCs are moving at the same time), then provide any
 	@ argument for wait.
 	.macro stepinplace localid:req, direction:req, wait
@@ -91,7 +91,7 @@ The scripting macro, with commented description:
 	.endif
 	.endm
 ```
-This turns the extremely common `walk_in_place_faster_*` movements into a single command, and optionally builds-in `waitmovement 0`. If you don't want `waitmovement 0` to be emitted, provide any argument for `wait`.
+This turns the extremely common `walk_in_place_faster_*` movements into a single command, and optionally builds-in `waitmovement 0` if the `wait` argument is not provided. If you don't want `waitmovement 0` to be emitted, provide any argument for `wait`.
 
 Example usages:
 ```c
@@ -113,7 +113,7 @@ Credits to Deokishisu.
 The scripting macro, with commented description:
 ```c
 	@ Does Common_Movement_WalkInPlaceFaster(Up/Down/Left/Right) for the player.
-	@ If wait is left empty, then waitmovement 0 is emitted. If you don't want that
+	@ If wait is not provided, then waitmovement 0 is emitted. If you don't want that
 	@ emitted (ex: multiple NPCs are moving at the same time), then provide any
 	@ argument for wait.
 	.macro stepinplaceplayer direction:req, wait
@@ -158,7 +158,7 @@ Credits to Deokishisu.
 The scripting macro, with commented description:
 ```c
 	@ applymovement with waitmovement built-in.
-	@ If wait is empty, waitmovement 0 is emitted.
+	@ If wait is not provided, waitmovement 0 is emitted.
 	@ If wait has a value, the emitted waitmovement will have that value.
 	@ i.e. if wait is 7, waitmovement 7 will be emitted.
 	@ If you don't want a waitmovement emitted, use applymovement instead.
@@ -206,7 +206,7 @@ The scripting macro, with commented description:
 	@ message should just be what the Pokemon says, not its species name.
 	@ Its species name is automatically buffered, rendering the msgbox as:
 	@ "SPECIES: MESSAGE"
-	@ If mode is left blank, it will use CRY_MODE_NORMAL. Otherwise,
+	@ If mode is not provided, it will use CRY_MODE_NORMAL. Otherwise,
 	@ it'll use the CRY_MODE_* constants.
 	.macro moncryscript species:req, message:req, mode
 	lock
@@ -225,7 +225,7 @@ The scripting macro, with commented description:
 ```
 This macro replicates the typical overworld NPC Pokémon script where it plays its cry and a message in the format of: "{SPECIES_NAME}: {MESSAGE}". The `message` parameter should only be the message part of the text and not include the species name. The species name is buffered separately. `release` and `end` are not included in this macro, in case the user wants to continue the script afterwards.
 
-If `mode` is left blank, `playmoncry` will use `CRY_MODE_NORMAL`. Provide any `CRY_MODE_*` constants in `mode` to override this behavior.
+If `mode` is not provided, `playmoncry` will use `CRY_MODE_NORMAL`. Provide any `CRY_MODE_*` constants in `mode` to override this behavior.
 
 Because the species name gets buffered in separately, this is not suitable for OW NPC Pokémon that print a nickname instead of their species name.
 
@@ -269,7 +269,7 @@ The scripting macro, with commented description:
 	@ applymovement LOCALID, Common_Movement_Delay48
 	@ waitmovement 0
 	@ -----
-	@ If emote is left blank, then it will do an exclamation mark emote.
+	@ If emote is not provided, then it will do an exclamation mark emote.
 	@ Other params include:
 	@ EMOTE_EXCLAM, EMOTE_QUESTION, and EMOTE_HEART. Invalid entries
 	@ do the exclamation mark emote.
@@ -290,7 +290,7 @@ The scripting macro, with commented description:
 	waitmovement 0
 	.endm
 ```
-This replicates the most common way to have NPCs emote in the game. It includes `SE_PIN` and the delay that occurs after the actual emote fires. If `emoteArg` is left blank, then an exclamation mark emote will occur. You can provide `EMOTE_QUESTION` or `EMOTE_HEART` to do the other emotes, however, these constants have to be added.
+This replicates the most common way to have NPCs emote in the game. It includes `SE_PIN` and the delay that occurs after the actual emote fires. If `emoteArg` is not provided, then an exclamation mark emote will occur. You can provide `EMOTE_QUESTION` or `EMOTE_HEART` to do the other emotes, however, these constants have to be added.
 
 In `include/constants/event_objects.h`, add the following:
 ```c
