@@ -295,6 +295,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Use variables with setmonmove](https://www.pokecommunity.com/showpost.php?p=10237041)|⭐|<span title="Script">📝</span>
 📙 [Text shortcut to print a Pokémon's nickname](https://www.pokecommunity.com/showpost.php?p=10498042)|⭐|<span title="Script">📝</span>
 📄 [Useful scripting commands](https://github.com/pret/pokeemerald/wiki/Useful-Scripting-Specials)|⭐|<span title="Script">📝</span>
+📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supplementary Scripting Macros](https://github.com/pret/pokeemerald/wiki/Supplementary-Scripting-Macros)|⭐|<span title="Script">📝</span>
 📄 [Dynamic Trade Names](https://github.com/pret/pokeemerald/wiki/Dynamic-Trade-Names)|⭐|<span title="Script">📝</span>
 📄 [Copy Metatile IDs Other Map](https://github.com/pret/pokeemerald/wiki/Set-Metatile-IDs-From-Another-Map)|⭐|<span title="Script">📝</span>
 [⬆️ Back to the top](#list)
