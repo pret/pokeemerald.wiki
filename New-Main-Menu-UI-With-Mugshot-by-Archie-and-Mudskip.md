@@ -5,7 +5,7 @@ https://github.com/pret/pokeemerald/assets/108838662/9221d27a-2dc9-4f7b-b896-20f
 
 
 ## Setup
-To apply these changes you have two options, either pull the branch from the TeamAqua fork of pokeemerald (instructions below), or copy in the changes by hand [Here is the diff](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:full_start_menu)
+To apply these changes you have two options, either pull the branch from the TeamAqua fork of pokeemerald (instructions below), or copy in the changes by hand [Here is the diff](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:main_menu)
 
 This branch is *likely* Expansion Compatible.
 
