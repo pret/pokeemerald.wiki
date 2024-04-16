@@ -127,6 +127,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Shops with Single Items to Buy](https://www.pokecommunity.com/showpost.php?p=10133566&postcount=55)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📄 [Per Shop\Mart Item Prices](https://github.com/pret/pokeemerald/wiki/Per-Shop%5CMart-Item-Prices)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📄 [Add an EV\IV Stat Editor UI](https://github.com/pret/pokeemerald/wiki/Add-a-EV---IV-Stat-Editor-UI)|⭐⭐|<span title="UI">📋</span>
+📄 [New Main Menu with Mugshot and Party](https://github.com/pret/pokeemerald/wiki/New-Main-Menu-UI-With-Mugshot-by-Archie-and-Mudskip)|⭐⭐|<span title="UI">📋</span>
 📄 [Full Screen Start Menu UI](https://github.com/pret/pokeemerald/wiki/Full-Screen-Start-Menu-by-Archie-and-Mudskip)|⭐⭐|<span title="UI">📋</span>
 📄 [New Birch's Briefcase With Fully Custom Starters](https://github.com/pret/pokeemerald/wiki/New-Birch's-Briefcase-With-Fully-Custom-Starters-by-Archie-and-Mudskip)|⭐⭐|<span title="UI">📋</span>
 📙 [Move Item](https://www.pokecommunity.com/showpost.php?p=10120157)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
