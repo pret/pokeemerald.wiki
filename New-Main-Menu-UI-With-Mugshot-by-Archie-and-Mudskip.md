@@ -12,6 +12,7 @@ This branch is *likely* Expansion Compatible.
 
 ## Usage
 ![hardware_windows](https://github.com/pret/pokeemerald/assets/108838662/96591491-2334-4b31-b273-37d63e39ac42)
+
 This Menu functions more or less the same as the original but there are some differences, the biggest one is that loading the game with no save will take you straight from the title screen into the New Game Birch Speech (or after that if you have done something to skip that). 
 
 Second, I have little clue how the Mystery Event and Gift tabs work, but I did test that their code was loading properly with the UI loading and stuff, so I imagine it works assuming you're using it how it was designed. I did not provide the warnings for Wireless Adapters not working with the Mystery stuff because it didn't seem necessary, and the Ereader initializing function seemed to do nothing / break the game so I commented it out. 
