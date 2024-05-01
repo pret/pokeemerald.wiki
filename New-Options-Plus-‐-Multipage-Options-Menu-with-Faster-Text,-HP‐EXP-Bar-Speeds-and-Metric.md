@@ -12,6 +12,13 @@ Unit system: Metric, Imperial
 HP bar speed: 0-10(instant)
 Exp bar speed: 0-10(instant)
 
+## [How do I pull a feature branch?](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/Feature-Branches#how-do-i-pull-a-feature-branch)
+You use git remote add and git pull commands to pull in a feature branch. That is, 
+
+`git remote add xaman https://github.com/TheXaman/pokeemerald/`
+
+`git pull xaman tx_optionsPlus`
+
 Credits: If you use this, you have to give credit to all following people!
 DizzyEgg
 Lunos
