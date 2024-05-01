@@ -2,9 +2,11 @@
 
 ![image](https://github.com/pret/pokeemerald/assets/108838662/5b4c6704-677b-4a22-b815-cdc634d08015) ![options_plus](https://github.com/pret/pokeemerald/assets/108838662/c2c1bd62-706f-4c81-8e2e-37236dd9176a)
 
+The Original themed version on the left, the [Archie - Mudskip Dark Theme on the right](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text%2C-HP%E2%80%90EXP-Bar-Speeds-and-Metric/_edit#archie---mudskip-theme)
+
 # Original Theme
 
-This is an improved options menu with the ability to scroll for more than the standard amount of options, developed by DizzyEgg. A new themed version by Mudskip and Archie can be found at the [bottom of the post. ](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text%2C-HP%E2%80%90EXP-Bar-Speeds-and-Metric/_edit#archie---mudskip-theme)
+This is an improved options menu with the ability to scroll for more than the standard amount of options, developed by DizzyEgg.
 
 [Original PokeCommunity Post By TheXaman](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-12#post-10275248)
 
