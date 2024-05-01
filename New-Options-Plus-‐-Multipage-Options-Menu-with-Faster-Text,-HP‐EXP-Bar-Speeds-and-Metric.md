@@ -11,6 +11,9 @@ This implementation slighty changes SaveBlock2, but I've been extra careful, and
 
 # Original Theme
 
+
+[Link to branch](https://github.com/TheXaman/pokeemerald/tree/tx_optionsPlus)
+
 ## Built in New Option Features:
 Text speed: Slow, Mid, Fast, Fatser (based on the [work of ella_trifle](https://www.pokecommunity.com/showpost.php?p=10400198&postcount=292))
 
@@ -45,7 +48,7 @@ ella_trifle
 
 # Archie - Mudskip Dark Theme
 
-This is an alternate branch based on top of TheXamans that adds only graphical changes (other than the code to make said graphical changes), all the credits for the original branch are still required as they did the majority of the work for the UI. Mudskip did the new graphics, Archie added the graphics into the game. We wanted to make the bottom text box dark themed because it would look so much better, but it needs to be default so you can see the changes for the frame option assuming you keep that in your hack. 
+This is an [alternate branch](https://github.com/TeamAquasHideout/pokeemerald/tree/thexaman_options_plus_dark_theme) based on top of TheXamans that adds only graphical changes (other than the code to make said graphical changes), all the credits for the original branch are still required as they did the majority of the work for the UI. Mudskip did the new graphics, Archie added the graphics into the game. We wanted to make the bottom text box dark themed because it would look so much better, but it needs to be default so you can see the changes for the frame option assuming you keep that in your hack. 
 
 Pulling the branch works exactly the same:
 ## [How do I pull a feature branch?](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/Feature-Branches#how-do-i-pull-a-feature-branch)
