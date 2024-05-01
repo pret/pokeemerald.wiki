@@ -1,4 +1,5 @@
 This is an improved options menu with the ability to scroll for more than the standard amount of options, developed by DizzyEgg.
+This implementation slighty changes SaveBlock2, but I've been extra careful, and as far as I can tell no problems with old savegames should occur.
 
 ![image](https://github.com/pret/pokeemerald/assets/108838662/5b4c6704-677b-4a22-b815-cdc634d08015) ![options_plus](https://github.com/pret/pokeemerald/assets/108838662/c2c1bd62-706f-4c81-8e2e-37236dd9176a)
 
