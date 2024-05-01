@@ -19,7 +19,7 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 
 `git pull xaman tx_optionsPlus`
 
-Credits: If you use this, you have to give credit to all following people!
+## Credits: If you use this, you have to give credit to all following people!
 DizzyEgg
 Lunos
 AsparagusEduardo
@@ -40,4 +40,12 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 `git pull team_aqua thexaman_options_plus_dark_theme`
 
 (instructions from Pawkkie)
+
+## Credits: If you use this, you have to give credit to all following people!
+DizzyEgg
+Lunos
+AsparagusEduardo
+ella_trifle
+Archie - Implement Theme in Code
+Mudskip - Graphics
 
