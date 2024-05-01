@@ -42,10 +42,11 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 (instructions from Pawkkie)
 
 ## Credits: If you use this, you have to give credit to all following people!
-DizzyEgg
-Lunos
-AsparagusEduardo
-ella_trifle
+DizzyEgg - Original Branch
+Lunos - Original Branch
+AsparagusEduardo - Original Branch
+ella_trifle - Original Branch
+
 Archie - Implement Theme in Code
 Mudskip - Graphics
 
