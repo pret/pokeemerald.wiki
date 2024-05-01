@@ -34,6 +34,10 @@ ella_trifle
 
 [Original PokeCommunity Post By TheXaman](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-12#post-10275248)
 
+
+***
+
+
 # Archie - Mudskip Dark Theme
 
 This is an alternate branch based on top of TheXamans that adds only graphical changes (other than the code to make said graphical changes), all the credits for the original branch are still required as they did the majority of the work for the UI. Mudskip did the new graphics, Archie added the graphics into the game. We wanted to make the bottom text box dark themed because it would look so much better, but it needs to be default so you can see the changes for the frame option assuming you keep that in your hack. 
