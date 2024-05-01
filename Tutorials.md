@@ -157,7 +157,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Faster HP Drain](https://github.com/pret/pokeemerald/wiki/Faster-HP-Drain)|⭐| <span title="UI">📋</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Hidden Power type in summary screen](https://www.pokecommunity.com/showpost.php?p=10269132)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Multi-Page Options Menu](https://github.com/pret/pokeemerald/wiki/Multipage-Options-Menu)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
-📙 [Improved scrolling options menu with instant text, HP and EXP bar speeds and a metric unit option!](https://www.pokecommunity.com/showpost.php?p=10275248)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
+📄 [Options Plus ‐ Multipage Options Menu with Faster Text, HP‐EXP Bar Speeds and Metric](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text,-HP%E2%80%90EXP-Bar-Speeds-and-Metric)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Colored stats by nature in summary screen](https://github.com/pret/pokeemerald/wiki/Colored-stats-by-nature-in-summary-screen)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📙 [DS-Style Party Screens](https://www.pokecommunity.com/showpost.php?p=10218092&postcount=173)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📙 [Make text speed-up like holding the A/B buttons automatically](https://www.pokecommunity.com/showpost.php?p=10266385)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
