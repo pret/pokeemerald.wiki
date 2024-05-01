@@ -4,6 +4,10 @@ This is an improved options menu with the ability to scroll for more than the st
 
 [The Original themed](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text,-HP%E2%80%90EXP-Bar-Speeds-and-Metric#original-theme) version on the left, the [Archie - Mudskip Dark Theme on the right](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text,-HP%E2%80%90EXP-Bar-Speeds-and-Metric#archie---mudskip-dark-theme)
 
+
+***
+
+
 # Original Theme
 
 ## Built in New Option Features:
