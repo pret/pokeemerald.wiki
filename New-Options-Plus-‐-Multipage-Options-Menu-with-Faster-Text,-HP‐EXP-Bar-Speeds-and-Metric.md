@@ -23,9 +23,6 @@ You use git remote add and git pull commands to pull in a feature branch. That i
 
 `git pull xaman tx_optionsPlus`
 
-
-[Original PokeCommunity Post By TheXaman](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-12#post-10275248)
-
 ## Credits: If you use this, you have to give credit to all following people!
 DizzyEgg
 
@@ -34,6 +31,8 @@ Lunos
 AsparagusEduardo
 
 ella_trifle
+
+[Original PokeCommunity Post By TheXaman](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-12#post-10275248)
 
 # Archie - Mudskip Dark Theme
 
