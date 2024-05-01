@@ -1,5 +1,3 @@
-# Options Plus
-
 ![image](https://github.com/pret/pokeemerald/assets/108838662/5b4c6704-677b-4a22-b815-cdc634d08015)
 
 This is an improved options menu with the ability to scroll for more than the standard amount of options, developed by DizzyEgg. A new themed version by Mudskip and Archie can be found at the bottom of the post. 
