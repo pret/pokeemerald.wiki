@@ -132,7 +132,7 @@ void AnimateSprites(void)
     }
 }
 ```
-A Sprite callback always returns `void` and takes ` struct Sprite *` as its only argument.  It's common for a Sprite callback to perform some animation or movement on the sprite, followed by destroying the sprite when it's lifetime is over.  `struct Sprite` contains an 8-element array called `data` for general purpose use by the Sprite callback.  This `data` array is initialized to all 0s.  Here is a simple example that moves a sprite across the screen, and then destroys itself:
+A Sprite callback always returns `void` and takes ` struct Sprite *` as its only argument.  It's common for a Sprite callback to perform some animation or movement on the sprite, followed by destroying the sprite when its lifetime is over.  `struct Sprite` contains an 8-element array called `data` for general purpose use by the Sprite callback.  This `data` array is initialized to all 0s.  Here is a simple example that moves a sprite across the screen, and then destroys itself:
 ```c
 MoveRight_SpriteCallback(struct Sprite *sprite)
 {
