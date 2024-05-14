@@ -91,18 +91,22 @@ The scripting macro, with commented description:
 		applymovement \localid, Common_Movement_WalkInPlaceFasterUp
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.elseif \direction == DIR_SOUTH
 		applymovement \localid, Common_Movement_WalkInPlaceFasterDown
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.elseif \direction == DIR_WEST
 		applymovement \localid, Common_Movement_WalkInPlaceFasterLeft
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.elseif \direction == DIR_EAST
 		applymovement \localid, Common_Movement_WalkInPlaceFasterRight
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.endif
 	.endm
 ```
@@ -136,18 +140,22 @@ The scripting macro, with commented description:
 		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.elseif \direction == DIR_SOUTH
 		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.elseif \direction == DIR_WEST
 		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.elseif \direction == DIR_EAST
 		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 		.ifb \wait
 			waitmovement 0
+		.endif
 	.endif
 	.endm
 ```
@@ -248,6 +256,8 @@ This will emit:
 	faceplayer
 	waitse
 	playmoncry SPECIES_MEOWTH, CRY_MODE_NORMAL
+	bufferspeciesname 1, SPECIES_MEOWTH
+	bufferstring 2, Text_SomeText
 	msgbox Text_MonCryScript
 	waitmoncry
         @ separated for clarity: below is not part of the command
@@ -284,6 +294,7 @@ The scripting macro, with commented description:
 			applymovement \localid, Common_Movement_Heart
 		.else
 			applymovement \localid, Common_Movement_ExclamationMark
+		.endif
 	.endif
 	waitmovement 0
 	applymovement \localid, Common_Movement_Delay48
