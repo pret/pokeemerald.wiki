@@ -112,6 +112,8 @@ Inside your project folder, head to graphics/pokenav/region_map/ and copy the 3 
 
 # 3. Formatting the Pokédex map
 
+## This is all currently just a big fat lie.
+
 Since our palette and tileset have already been built, all we need to do now is to edit the actual tilemap.
 
 1. If you closed Tilemap Studio inbetween, open it back up and drop your map.png in the small window to the left and map.bin to the bigger window on the right.
