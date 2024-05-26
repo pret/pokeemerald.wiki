@@ -2,7 +2,7 @@
 
 Credit: ghoulslash
 
-You can pull directly from their branch, here: https://github.com/ghoulslash/pokeemerald/tree/field-medicine
+You can pull directly from their branch, here: https://github.com/ghoulslash/pokeemerald/tree/field-medicine (no longer exists)
 
 If you're using a lot of potions at once, it can be annoying to keep returning to the bag after use. This simple fix keeps the menu open unless you run out of potions. The user will have to select `Cancel` or press `B` to exit the party menu. But this is intuitive.
 
