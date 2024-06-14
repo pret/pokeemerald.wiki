@@ -1,14 +1,14 @@
 I made walking animations for all of the NPC object events that don't have any in the original game, including gym leaders and the elite four. These are my own custom sprites, but I tried to keep them as close to the original Emerald style as possible. Feel free to modify them as you see fit.
 
-The repo can be found here: [https://github.com/Bivurnum/pokeemerald/tree/all_npcs_walk](https://github.com/Bivurnum/pokeemerald/tree/all_npcs_walk)
+The repo can be found here: [https://github.com/zettanivek/pokeemerald/tree/all-npcs-walk](https://github.com/zettanivek/pokeemerald/tree/all-npcs-walk)
 
 In the console just enter:  
-`git remote add bivurnum https://github.com/Bivurnum/pokeemerald`  
-`git pull bivurnum all_npcs_walk`
+`git remote add zettanivek https://github.com/zettanivek/pokeemerald`  
+`git pull zettanivek all_npcs_walk`
 
 Then you can use the object events like normal.
 
-Or, if you want to apply the changes manually, you can find the comparison with all of my changes here: [https://github.com/pret/pokeemerald/compare/master...Bivurnum:pokeemerald:all_npcs_walk](https://github.com/pret/pokeemerald/compare/master...Bivurnum:pokeemerald:all_npcs_walk)
+Or, if you want to apply the changes manually, you can find the comparison with all of my changes here: [https://github.com/pret/pokeemerald/compare/master...zettanivek:pokeemerald:all-npcs-walk](https://github.com/pret/pokeemerald/compare/master...zettanivek:pokeemerald:all-npcs-walk)
 
 Some notes:
 * All of the sprites of them just standing in place have not been altered, with the exception of one: I rounded out Sidney's head shape because I noticed that the original sprite was a bit misshapen. I think it looks much better now, but I do admit that it is a personal preference.
