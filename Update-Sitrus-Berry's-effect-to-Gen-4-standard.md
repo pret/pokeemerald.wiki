@@ -7,6 +7,7 @@ In Generation III the Sitrus Berry healed only 30 HP, an effect inherited from t
 3. [Teach the game what to do with it](#3-teach-the-game-what-to-do-with-it)
 4. [Edit the held item effect](#4-edit-the-held-item-effect)
 5. [Add hold effect define and usage for non-battle engine users](#5-add-hold-effect-define-and-usage)
+6. [Update item description](#6-update-sitrus-berry-item-description)
 
 ## 1. Define a new constant
 
@@ -110,6 +111,18 @@ You're going to want to add another case directly below this case. Copy paste th
                     effect = ITEM_HP_CHANGE;
                 }
                 break;
+```
+## 6. Update Sitrus Berry item description
+
+Lastly, we'll need to edit the Sitrus Berry item description to reflect its new effect.
+Open `src\data\text\item_descriptions.h` and locate `static const u8 sSitrusBerryDesc[] = _(`
+
+You can copy/paste the following code snippet, or edit it as you see fit (though be mindful of the character limit per line).
+```diff
+static const u8 sSitrusBerryDesc[] = _(
+    "A hold item that\n"
+    "restores 25% of\n"
+    "max HP in battle.");
 ```
 
 That's all!
