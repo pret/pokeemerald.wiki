@@ -4,7 +4,7 @@ The repo can be found here: [https://github.com/Bivurnum/pokeemerald/tree/all-np
 
 In the console just enter:  
 `git remote add Bivurnum https://github.com/Bivurnum/pokeemerald`  
-`git pull Bivurnum all_npcs_walk`
+`git pull Bivurnum all-npcs-walk`
 
 Then you can use the object events like normal.
 
