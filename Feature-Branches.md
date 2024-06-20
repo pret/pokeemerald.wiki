@@ -71,6 +71,8 @@ Enables NPCs to follow you in the overworld.
 
 For more information, see this [Pokecommunity post](https://www.pokecommunity.com/showthread.php?t=432529).
 
+There are also updated branches for the more recent versions of pokeemerald ([follow-me](https://github.com/Bivurnum/pokeemerald/tree/follow-me)), as well as rh-hideout's pokeemerald-expansion ([follow-me-expansion](https://github.com/Bivurnum/pokeemerald/tree/follow-me-expansion)).
+
 ## [sideways_stairs](https://github.com/ghoulslash/pokeemerald/tree/sideways_stairs)
 Maintainers: ghoulslash
 
