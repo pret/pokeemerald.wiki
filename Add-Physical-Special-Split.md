@@ -88,37 +88,38 @@ for (i = 0; i < ARRAY_COUNT(sHoldEffectToType); i++)
 We also need to make a similar change to the boosts that weather provides. In Gen 3, all types that can be boosted by weather are special types, so the code only checks for the boost if a special move is being used. All of the weather checks are conveniently bunched together, so we can just cut this section and paste it outside of the special check block:
 ```c
 if (WEATHER_HAS_EFFECT2)
+{
+    if (gBattleWeather & B_WEATHER_RAIN_TEMPORARY)
+    {
+        switch (type)
         {
-            if (gBattleWeather & B_WEATHER_RAIN_TEMPORARY)
-            {
-                switch (type)
-                {
-                case TYPE_FIRE:
-                    damage /= 2;
-                    break;
-                case TYPE_WATER:
-                    damage = (15 * damage) / 10;
-                    break;
-                }
-            }
+        case TYPE_FIRE:
+            damage /= 2;
+            break;
+        case TYPE_WATER:
+            damage = (15 * damage) / 10;
+            break;
+        }
+    }
 
-            // any weather except sun weakens solar beam
-            if ((gBattleWeather & (B_WEATHER_RAIN_ANY | B_WEATHER_SANDSTORM_ANY | B_WEATHER_HAIL_ANY)) && gCurrentMove == MOVE_SOLAR_BEAM)
-                damage /= 2;
+    // any weather except sun weakens solar beam
+    if ((gBattleWeather & (B_WEATHER_RAIN_ANY | B_WEATHER_SANDSTORM_ANY | B_WEATHER_HAIL_ANY)) && gCurrentMove == MOVE_SOLAR_BEAM)
+        damage /= 2;
 
-            // sunny
-            if (gBattleWeather & B_WEATHER_SUN_ANY)
-            {
-                switch (type)
-                {
-                case TYPE_FIRE:
-                    damage = (15 * damage) / 10;
-                    break;
-                case TYPE_WATER:
-                    damage /= 2;
-                    break;
-                }
-            }
+    // sunny
+    if (gBattleWeather & B_WEATHER_SUN_ANY)
+    {
+        switch (type)
+        {
+        case TYPE_FIRE:
+            damage = (15 * damage) / 10;
+            break;
+        case TYPE_WATER:
+            damage /= 2;
+            break;
+        }
+    }
+}
 ```
 
 The special check block ends just before the line that says `return damage + 2;`, so use that as a reference if you're lost in the `if` blocks. Another detail; if you want to be efficient, you can leave the Solar Beam code in the special block since it will only ever be special, but moving it out of the block does not cause it to stop working--instead, it will just be checked for every move, instead of just for special moves.
