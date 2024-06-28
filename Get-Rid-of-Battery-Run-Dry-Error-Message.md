@@ -58,6 +58,11 @@ void DoTimeBasedEvents(void);
 
 Finally, back in `main_menu.c`:
 ```diff
+ #include "window.h"
+ #include "mystery_gift_menu.h"
++#include "clock.h"
+```
+```diff
 static void Task_MainMenuCheckBattery(u8 taskId)
 {
     if (!gPaletteFade.active)
