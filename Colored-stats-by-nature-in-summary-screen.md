@@ -13,13 +13,13 @@ We will write a new function that accepts the nature modification as a parameter
 
 ```diff
 //...
-  static void SetMainMoveSelectorColor(u8 whichColor);
-  static void KeepMoveSelectorVisible(u8 firstSpriteId);
-+ static void BufferStat(u8 *dst, s8 natureMod, u32 stat, u32 strId, u32 n);
+ static void KeepMoveSelectorVisible(u8);
+ static void SummaryScreen_DestroyAnimDelayTask(void);
++static void BufferStat(u8 *dst, s8 natureMod, u32 stat, u32 strId, u32 n);
 
-  // const rom data
-  #include "data/text/move_descriptions.h"
-  #include "data/text/nature_names.h"
+ // const rom data
+ #include "data/text/move_descriptions.h"
+ #include "data/text/nature_names.h"
 //...
 
 ```
