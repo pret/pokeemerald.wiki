@@ -1,3 +1,5 @@
+**Credits:** Scyrous
+
 By default, Pokémon Emerald only includes the Choice Band, which boosts physical type-based moves, while restricting the holder to using only the first move selected in battle. The Choice Specs and Choice Scarf items (which boost special type-based moves and speed, respectively) were not added until generation IV. Let's add their effects to Pokémon Emerald.
 
 Please note that this tutorial will only add the hold effects, **not** the actual items. Additionally, this tutorial does **not** take into account any physical/special split alterations you may have made.
