@@ -212,6 +212,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Show a throbber animation while the game is saving](https://github.com/pret/pokeemerald/wiki/Show-a-throbber-animation-while-the-game-is-saving)|⭐|<span title="UI">📋</span>
 📙 [Evolving a Pokémon from within the party screen](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-25#post-10780812)|⭐|<span title="UI">📋</span>
 📄 [Craft Menu / Crafting System](https://github.com/redsquidz/pokeemerald/wiki/Craft-Menu)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝
+📄 [Make Move Relearner Teach Egg Moves With A Flag](https://github.com/pret/pokeemerald/wiki/Make-Move-Relearner-Teach-Egg-Moves-With-A-Flag)|⭐|<span title="UI">📋</span><span title="Script">📝
 
 [⬆️ Back to the top](#list)
 
