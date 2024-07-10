@@ -112,7 +112,7 @@ Inside your project folder, head to graphics/pokenav/region_map/ and copy the 3 
 
 # 3. Formatting the Pokédex map
 
-## This is all currently just a big fat lie.
+## I'm not going to pretend like I know how this works. For some reason when I was initially writing this, this part simply refused to work. Later when I tried again, it worked fine without any issues. Hence, take anything you see beyond this point with a pinch of salt
 
 Since our palette and tileset have already been built, all we need to do now is to edit the actual tilemap.
 
