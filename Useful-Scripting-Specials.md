@@ -5,6 +5,7 @@ This page will add some new scripting commands that may be useful for developing
 All specials need to be added to the table in `data/specials.inc` following other special definitions
 
 **Table of Contents:**
+- [Remove All Of an Item](#removeallitem)
 - [Get An Object's Position](#getobjectposition)
 - [Check an Object at a Position](#checkobjectat)
 - [Get Seen/Caught Mon](#getseenmon-and-getcaughtmon)
@@ -12,6 +13,31 @@ All specials need to be added to the table in `data/specials.inc` following othe
 - [Set Mon Ball](#setmonball)
 - [Check For Species](#checkforspecies)
 - [Get An Object's Facing Direction](#getobjectfacingdirection)
+
+### removeallitem
+
+credits to Pawwkie
+
+Remove all of a specific item from the player's bag, regardless of how many the player has.
+
+1. First, our scripting macro:
+
+```c
+@ Remove all of specified item from the player's bag
+.macro removeallitem itemId:req
+callnative RemoveAllItem
+.2byte \itemId
+.endm
+```
+
+2. Next, our special. Best suited for `src/scrcmd.c`.
+```c
+void RemoveAllItem(struct ScriptContext *ctx)
+{
+    u16 itemId = VarGet(ScriptReadHalfword(ctx));
+    RemoveBagItem(itemId, CountTotalItemQuantityInBag(itemId));
+}
+```
 
 ### getobjectposition
 
