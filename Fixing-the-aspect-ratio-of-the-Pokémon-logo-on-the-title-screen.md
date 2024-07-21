@@ -10,7 +10,7 @@ But once seen, it can't be unseen!
 ![fixed](https://user-images.githubusercontent.com/35422415/218575011-e280e630-1e52-4340-a4de-5663980cd548.jpg)
 
 All you need to do is replace `graphics\title_screen\pokemon_logo.png` with mine, from here:  
-https://camo.githubusercontent.com/dc431eaa0f74b7f6f1cff487623e4c11094c9abb189b2dd17b21998439b48475/68747470733a2f2f692e696d6775722e636f6d2f4a7a4e715770612e706e67
+https://github.com/pret/pokeemerald/blob/2b08d203f965babf7436cbcdd1743f3d030ed99e/graphics/title_screen/pokemon_logo_fix.png?raw=true
 
 Then `make` and you're done!
 
