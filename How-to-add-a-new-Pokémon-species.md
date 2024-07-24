@@ -78,7 +78,7 @@ Edit [src/anim_mon_front_pics.c](../blob/master/src/anim_mon_front_pics.c):
 ```
 
 ## 3. Animate the sprites
-This file specifies the sequence in which the Pokémon's two front sprites are shown in. The first number is the sprite index (which of the two front sprites will be used, 0 for the first sprite, 1 for the second sprite) and the second number is the number of frames said sprite is on screen for before it changes.
+This file specifies the sequence in which the Pokémon's two front sprites are shown in. The first number in each entry is the sprite index (which of the two front sprites will be used, 0 for the first sprite, 1 for the second sprite) and the second number is the number of frames said sprite is on screen for before it changes. 
 Edit [src/data/pokemon_graphics/front_pic_anims.h](../blob/master/src/data/pokemon_graphics/front_pic_anims.h):
 ```diff
  ...
