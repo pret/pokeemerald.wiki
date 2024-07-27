@@ -1,4 +1,4 @@
-**Credits:** Yak Attack, Kurausukun, Zatsu
+**Credits:** Scyrous, Yak Attack, Kurausukun, Zatsu
 
 In this guide, we will demonstrate how to modify the Move Relearner in Pokémon Emerald to teach egg moves instead of level-up moves. By setting a specific flag before executing the special command, we can temporarily alter the Move Relearner's functionality. This modification will allow egg moves to be taught to all Pokémon within the same evolution family, not just the base form. For instance, Charmander's egg moves can also be taught to Charmeleon and Charizard. Let's get started!
 
@@ -8,6 +8,7 @@ In this guide, we will demonstrate how to modify the Move Relearner in Pokémon 
 2. [Change static function and GetEggMoves](#2-change-static-function-and-geteggmoves)
 3. [Declare GetEggMoves](#3-declare-geteggmoves)
 4. [Edit move learner functionality](#4-edit-move-learner-functionality)
+5. [Exclude invalid Pokémon from list](#5-Exclude-invalid-pokemon-from-list)
 
 
 ***
@@ -103,6 +104,40 @@ We will also create an if/else statement that uses our renamed flag. If the flag
 
      for (i = 0; i < sMoveRelearnerStruct->numMenuChoices; i++)
 ```
+***
+
+## 5. Exclude invalid Pokémon from list
+
+Now for a little bit of extra polish. Plenty of Pokémon are unable to learn any egg moves. This applies to Pokémon in egg groups `DITTO`, `NO_EGGS_DISCOVERED` and `GENDER UNKNOWN`. The latter doesn't actually exist in Emerald's code, but we can use `MON_GENDERLESS` instead.
+
+Edit `src\pokemon.c`:
+
+```diff
+ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
+ {
+     u16 learnedMoves[MAX_MON_MOVES];
+     u16 moves[MAX_LEVEL_UP_MOVES];
+     u8 numMoves = 0;
+     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, 0);
+     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
+     int i, j, k;
+
++    if (FlagGet(FLAG_EGG_MOVES_TUTOR))
++    {
++        if (gSpeciesInfo[species].genderRatio == MON_GENDERLESS)
++            return 0;
++        
++        for (i = 0; i < 2; i++)
++            if (gSpeciesInfo[species].eggGroups[i] == EGG_GROUP_DITTO ||
++                gSpeciesInfo[species].eggGroups[i] == EGG_GROUP_NO_EGGS_DISCOVERED)
++                return 0;
++    }
++
+     if (species == SPECIES_EGG)
+         return 0;
+```
+If a Pokémon is genderless or belongs to the `DITTO` or `NO_EGGS_DISCOVERED` egg groups, it will now display "NOT ABLE!" in the party selection screen. Since Pokémon can belong to two different egg groups, we make sure to check both slots.
+
 ***
 
 To enable this functionality in-game, simply use `setflag FLAG_EGG_MOVES_TUTOR` before the relevant `special` commands are used. Naturally, make sure to use `clearflag FLAG_EGG_MOVES_TUTOR` before the end of any move relearner scripts.
