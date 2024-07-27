@@ -8,7 +8,7 @@ In this guide, we will demonstrate how to modify the Move Relearner in Pokémon 
 2. [Change static function and GetEggMoves](#2-change-static-function-and-geteggmoves)
 3. [Declare GetEggMoves](#3-declare-geteggmoves)
 4. [Edit move learner functionality](#4-edit-move-learner-functionality)
-5. [Exclude invalid Pokémon from list](#5-Exclude-invalid-pokemon-from-list)
+5. [Exclude invalid Pokémon from list](#5-exclude-invalid-pokémon-from-list)
 
 
 ***
