@@ -1,6 +1,6 @@
 Every time the player enters a Pokémon Center, the game checks for players that are currently in the Union Room. If it finds someone, the Pokémon Center nurse informs the player about them.
 
-However, this has the side effect of pausing the game mid-transition to do this. If one wants to keep this functionality only when the Wireless Adapter is connected, they can remove this hitch in the vast majority of situations by checking if the Wireless Adapter is present first and only checking the Union Room if it is. Otherwise, they could just omit the function call that checks the Union Room entirely to completely disable it. Both methods will be presented here.
+However, this has the side effect of pausing the game mid-transition to do this. If one wants to keep this functionality only when the Wireless Adapter is connected, they can remove this hitch in the vast majority of situations by checking if the Wireless Adapter is present first and only checking the Union Room if it is. Otherwise, they could just omit the function call that checks the Union Room entirely to completely disable it. Multiple methods to accomplish this will be presented here.
 
 # Method 1: Check the Union Room only when the Wireless Adapter is connected
 
@@ -23,7 +23,13 @@ This first checks if the Wireless Adapter is connected. If not, it jumps to a ne
 
 This removes the hitch while warping into the Pokémon Center when the Wireless Adapter is not connected, which will fix this for almost all players. Presumably, a player with the Wireless Adapter connected will want Wireless Adapter-related functionality, and this preserves that for that minority of players.
 
-# Method 2: Completely omit this check and remove the related scripts from the Pokémon Center nurse
+# Method 2: Check the Union Room only when the Wireless Adapter is connected AND move the check to the Nurse
+
+This is essentially a more elegant Method 1, but has more involved changes. With this method, the check is hidden in the nurse's healing field effect animation which is right before it is actually needed. This way, there is no lag when entering the Pokémon Center with or without the Wireless Adapter connected. It also moves all the Wireless Adapter-related checks for the Pokémon Center out of scripts and into C to increase the speed at which it runs and reduce any lag. The nurse's check is also only run once per `ON_MAP_RESUME` to mimic the original check and prevent the check from happening again if the player heals more than once and still only runs when the Wireless Adapter is actually connected. There is still a small hitch that occurs, but it is negligible because it is hidden in the nurse's animation for putting Poké Balls on the healing machine.
+
+As this is a little more work than method one, I will provide a commit from which the required changes can be copied. [This CrystalDust commit](https://github.com/Deokishisu/CrystalDust/commit/7388c921a41962e042dda63f13d76372df22bc7f) shows what needs to be done to accomplish this. Completely ignore the changes that happen in the `data/maps` folder of that commit, as they are CrystalDust-specific and unnecessary.
+
+# Method 3: Completely omit this check and remove the related scripts from the Pokémon Center nurse
 
 First, go to [data/scripts/cable_club.inc](../../blob/master/data/scripts/cable_club.inc) and comment out the following line:
 
