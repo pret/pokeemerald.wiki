@@ -123,7 +123,7 @@ This will emit:
 	applymovement 1, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	@ separated for clarity
-	applymovement 1, Common_Movement_WalkInPlaceFasterRight
+	applymovement 2, Common_Movement_WalkInPlaceFasterRight
 ```
 
 ## stepinplaceplayer
