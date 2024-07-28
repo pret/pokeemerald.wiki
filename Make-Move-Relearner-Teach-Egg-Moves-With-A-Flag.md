@@ -197,6 +197,18 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
      if (species == SPECIES_EGG)
          return 0;
 ```
+Lastly, we need to include an additional check for low-level Pokémon at the end of the function. These Pokémon cannot yet learn any moves from the regular move tutor, but should have access to egg moves.
+
+```diff
+         }
+     }
+ 
++    if (numMoves == 0 && numEggMoves > 0 && FlagGet(FLAG_EGG_MOVES_TUTOR))
++       return numEggMoves;
++
+     return numMoves;
+ }
+```
 If a Pokémon's egg move list is empty, the game will now correctly display "NOT ABLE!" in the party selection screen.
 
 ***
