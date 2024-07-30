@@ -1,0 +1,1 @@
+This feature branch adds all of the map preview screens from FireRed and LeafGreen to pokeemerald.
