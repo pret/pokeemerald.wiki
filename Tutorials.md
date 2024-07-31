@@ -411,6 +411,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="GFX">🎨</span>
 📄 [Changing the Battle Music Depending on the Opponent](https://github.com/pret/pokeemerald/wiki/Changing-the-Battle-Music-Depending-on-the-Opponent)|⭐|<span title="GFX">🎨</span>
 📄[Revert Brendan/May Sprites to Ruby/Sapphire](https://github.com/pret/pokeemerald/wiki/Revert-Brendan-May-Sprites-to-Ruby-Sapphire)|⭐|<span title="GFX">🎨</span>
+📄[Adding the Map Preview Screens from FRLG](https://github.com/pret/pokeemerald/wiki/Adding-the-Map-Preview-Screens-from-FRLG)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Battling
