@@ -1,8 +1,8 @@
 ![map_preview_example](https://github.com/Bivurnum/decomps-resources/blob/main/assets/gifs/map_preview_example.gif)
 
-I implemented FireRed's map preview screen feature in pokeemerald and pokeemerald-expansion. This will allow you to use these map preview screens for whatever maps you want.
+I implemented FireRed's map preview screen feature in pokeemerald and pokeemerald-expansion. This will allow you to use these map preview screens for whatever maps you want. Incidentally, I made this branch entirely from scratch before I found out that [ghoulslash had already done it](https://www.pokecommunity.com/threads/map-previews.435664/) years ago! Our code is very similar, mostly because the majority of it is just directly ported from pokefirered. Full credit to ghoulslash for beating me to the punch! However, I did make some tweaks to the code to make it a little easier for most people to use.
 
-The repo can be found here: [https://github.com/Bivurnum/pokeemerald/tree/frlg-map-previews](https://github.com/Bivurnum/pokeemerald/tree/frlg-map-previews)
+My repo can be found here: [https://github.com/Bivurnum/pokeemerald/tree/frlg-map-previews](https://github.com/Bivurnum/pokeemerald/tree/frlg-map-previews)
 
 Enter the following commands into the console:  
 `git remote add Bivurnum https://github.com/Bivurnum/pokeemerald`  
@@ -22,18 +22,16 @@ Then, you will go to src/map_preview_screen.c and add a new section in the `sMap
         .mapsec = MAPSEC_PETALBURG_WOODS,
         .type = MPS_TYPE_NON_CAVE,
         .flagId = FLAG_VISITED_PETALBURG_WOODS,
-        .tilesptr = sViridianForestMapPreviewTiles,
-        .tilemapptr = sViridianForestMapPreviewTilemap,
-        .palptr = sViridianForestMapPreviewPalette
+        .image = IMG_VIRIDIAN_FOREST
     }
 ```
 * `mapsec` is just the name of the map section your map is in.  
 * `type` will be either `MPS_TYPE_CAVE` or `MPS_TYPE_NON_CAVE`. If it is set to `MPS_TYPE_CAVE`, the game will perform the warp animation for entering a cave at the end of the map preview.
 * `flagId` is just the name of the flag you want to set when visiting this map for the first time. Petalburg Woods does not have one by default, so I repurposed one of the unused flags for use here.
-* The remaining three entries just define which image you want to use for the map preview. Make sure all three are for the same image.
+* `image` is the image you'd like to use for the preview screen. The full list of options can be found in include/map_preview_screen.h under `PreviewImageId`.
 
 That's all there is to it!
 
 ### Notes
-* Keep in mind that ON_FRAME mapscripts may not play nice with the map previews due to the player regaining control before the map preview has fully faded out.
+* Keep in mind that ON_FRAME mapscripts may not play nice with the map previews due to the player regaining control before the map preview screen has fully faded out.
 * This branch appropriates some of the unused system flags. If you aren't going to use the existing map previews (specifically for the FireRed map sections), you can delete any of those sections from the two map_preview_screen files listed earlier. This will free up those flags to be used elsewhere.
