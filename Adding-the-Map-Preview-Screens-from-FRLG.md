@@ -23,7 +23,7 @@ Then, you will go to src/map_preview_screen.c and add a new section in the `sMap
         .image = IMG_VIRIDIAN_FOREST
     }
 ```
-* `mapsec` is just the name of the map section your map is in.  
+* `mapsec` is just the name of the map section your map is in. This map preview will apply to all maps within this map section (but not when traveling between maps within the same map section).
 * `type` will be either `MPS_TYPE_CAVE` or `MPS_TYPE_NON_CAVE`. If it is set to `MPS_TYPE_CAVE`, the game will perform the warp animation for entering a cave at the end of the map preview.
 * `flagId` is just the name of the flag you want to set when visiting this map for the first time. The flag state determines how long the map preview will last on screen; it gets a shorter duration if the player has been to that map before. A lot of Emerald maps already have associated flags, but Petalburg Woods does not have one by default, so I repurposed one of the unused flags for use here. If you don't want to use a flag, you can enter FLAG_NULL here and the duration will have its own custom value.
 * `image` is the image you'd like to use for the preview screen. The full list of options can be found in include/map_preview_screen.h under `PreviewImageId`.
