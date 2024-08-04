@@ -121,8 +121,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Make Poké Balls usable outside of battles](https://www.pokecommunity.com/showthread.php?p=10539730#post10539730)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [Change bag sound with the ones from FR](https://www.pokecommunity.com/showpost.php?p=10205757)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [TM Case ported from FR and custom one!](https://www.pokecommunity.com/showpost.php?p=10378278)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
-📄 [Repeated Medicine Use](https://github.com/pret/pokeemerald/wiki/Repeated-Field-Medicine-Use)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span>
-📙 [Nature Mints](https://www.pokecommunity.com/showpost.php?p=10245635&postcount=191)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span>
+📄 [Repeated Medicine Use](https://github.com/pret/pokeemerald/wiki/Repeated-Field-Medicine-Use)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
+📙 [Nature Mints](https://www.pokecommunity.com/showpost.php?p=10245635&postcount=191)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span></span><span title="RHH">🧬</span>
 📄 [Remove the extra save confirmation](https://github.com/pret/pokeemerald/wiki/Remove-the-extra-save-confirmation)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Shops with Single Items to Buy](https://www.pokecommunity.com/showpost.php?p=10133566&postcount=55)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📄 [Per Shop\Mart Item Prices](https://github.com/pret/pokeemerald/wiki/Per-Shop%5CMart-Item-Prices)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
@@ -137,28 +137,28 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Coin Pokémarts](https://www.pokecommunity.com/showpost.php?p=10196356&postcount=139)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Increase Text Speed Beyond Fast](https://www.pokecommunity.com/showpost.php?p=10400198)|⭐|<span title="UI">📋</span><span title="Script">📝</span><span title="GFX">🎨</span>
 📙 [Use Fly/Flash from party menu if Pokémon is compatible](https://www.pokecommunity.com/showpost.php?p=10420068)|⭐|<span title="UI">📋</span><span title="Script">📝</span>
-📙 [SBird's Dynamic Multichoice](https://www.pokecommunity.com/showthread.php?t=489984)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span>
+📙 [SBird's Dynamic Multichoice](https://www.pokecommunity.com/showthread.php?t=489984)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span><span title="RHH">🧬</span>
 📙 [Allow specifying multi-choice options in scripts](https://www.pokecommunity.com/showpost.php?p=10158928)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span>
 📙 [Multichoice2 - Improved Multichoice Command](https://www.pokecommunity.com/showpost.php?p=10521985)|⭐⭐|<span title="UI">📋</span><span title="Script">📝</span>
 📙 [Simplistic Battle Intro](https://www.pokecommunity.com/showpost.php?p=10473117)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Quickly Run from Wild Battle by Holding Right](https://github.com/pret/pokeemerald/wiki/Quickly-Run-from-a-Battle-by-Holding-Right-While-the-Wild-Pok%C3%A9mon's-Name-Appears)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Gender-based Field Textboxes](https://www.pokecommunity.com/showpost.php?p=10383926&postcount=286)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
-📙 [Remove Map Popups On Maps With The Same Map Section](https://www.pokecommunity.com/showpost.php?p=10449889)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
-📄 [Chain Fishing](https://github.com/pret/pokeemerald/wiki/Chain-Fishing)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
+📙 [Remove Map Popups On Maps With The Same Map Section](https://www.pokecommunity.com/showpost.php?p=10449889)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="RHH">🧬</span>
+📄 [Chain Fishing](https://github.com/pret/pokeemerald/wiki/Chain-Fishing)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Adding Multi-region Support](https://github.com/pret/pokeemerald/wiki/Adding-Multi-region-Support)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span><span title="Code">💻</span>
 📙 [Pokémon Storage System in the Start Menu](https://www.pokecommunity.com/showpost.php?p=10127351&postcount=47)|⭐⭐|<span title="UI">📋</span><span title="Overworld">🌎</span>
 📙 [Editing Default Options Settings](https://www.pokecommunity.com/showpost.php?p=9967853&postcount=5)|⭐|<span title="UI">📋</span><span title="Overworld">🌎</span>
 📙 [Scrolling Multichoice Boxes for Scripts CHECK UPDATE](https://www.pokecommunity.com/showpost.php?p=9988938&postcount=12)|⭐⭐⭐|<span title="UI">📋</span><span title="Overworld">🌎</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10172069&postcount=95)|⭐⭐⭐|<span title="UI">📋</span><span title="Overworld">🌎</span>
-📙 [Disable Pokémon Animations](https://www.pokecommunity.com/showpost.php?p=10239948&postcount=189)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
+📙 [Disable Pokémon Animations](https://www.pokecommunity.com/showpost.php?p=10239948&postcount=189)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(And on Prof. Birch's intro Pokémon)](https://github.com/pret/pokeemerald/wiki/Disable-Pok%C3%A9mon-animation-on-Birch's-intro-Pok%C3%A9mon)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Spinda Second Frame Spot Addition](https://github.com/pret/pokeemerald/wiki/Spinda-Second-Frame-Spot-Addition)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Improving the Pace of Battles](https://www.pokecommunity.com/showpost.php?p=10266925)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
-📄 [Faster HP Drain](https://github.com/pret/pokeemerald/wiki/Faster-HP-Drain)|⭐| <span title="UI">📋</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span> <span title="RHH">🧬</span>
+📄 [Faster HP Drain](https://github.com/pret/pokeemerald/wiki/Faster-HP-Drain)|⭐| <span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Hidden Power type in summary screen](https://www.pokecommunity.com/showpost.php?p=10269132)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Multi-Page Options Menu](https://github.com/pret/pokeemerald/wiki/Multipage-Options-Menu)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📄 [Options Plus ‐ Multipage Options Menu with Faster Text, HP‐EXP Bar Speeds and Metric](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text,-HP%E2%80%90EXP-Bar-Speeds-and-Metric)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
-📄 [Colored stats by nature in summary screen](https://github.com/pret/pokeemerald/wiki/Colored-stats-by-nature-in-summary-screen)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
+📄 [Colored stats by nature in summary screen](https://github.com/pret/pokeemerald/wiki/Colored-stats-by-nature-in-summary-screen)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="RHH">🧬</span>
 📙 [DS-Style Party Screens](https://www.pokecommunity.com/showpost.php?p=10218092&postcount=173)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📙 [Make text speed-up like holding the A/B buttons automatically](https://www.pokecommunity.com/showpost.php?p=10266385)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📙 [Make text autoscroll](https://www.pokecommunity.com/showpost.php?p=10266389)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
@@ -185,12 +185,12 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Allow Move Relearner to Teach Moves that Pre Evolutions Know](https://github.com/pret/pokeemerald/wiki/Allow-Move-Relearner-to-Teach-Moves-that-Pre-Evolutions-Know)|⭐|<span title="UI">📋</span>
 📙 [Show Type Effectiveness In Battle](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Show Type Effectiveness In Battle Using Pre Existing Function and Toggle in Option Menu](https://github.com/pret/pokeemerald/wiki/Show-Type-Effectiveness-In-Battle-Using-Pre-Existing--Function-and-Disable-in-Option-Menu)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
-📄 [Add Description Submenu in Battles](https://github.com/pret/pokeemerald/wiki/Add-Description-Submenu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
+📄 [Add Description Submenu in Battles](https://github.com/pret/pokeemerald/wiki/Add-Description-Submenu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Change the limbo slots' hardcoded Unown cry](https://www.pokecommunity.com/showpost.php?p=10016137)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Change the Clock Time](https://www.pokecommunity.com/showpost.php?p=10481737)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📙 [Recover the R-button's Letter changing function of the naming screen.](https://www.pokecommunity.com/showpost.php?p=10541258&postcount=408)|⭐|<span title="UI">📋</span>
 📙 [Scroll Start Menu](https://www.pokecommunity.com/showpost.php?p=10540680&postcount=405)|⭐|<span title="UI">📋</span>
-📄 [Make the keyboard auto-switch to lowercase after the first character](https://github.com/pret/pokeemerald/wiki/Automatically-make-the-keyboard-switch-to-lowercase-after-the-first-character/)|⭐|<span title="UI">📋</span>
+📄 [Make the keyboard auto-switch to lowercase after the first character](https://github.com/pret/pokeemerald/wiki/Automatically-make-the-keyboard-switch-to-lowercase-after-the-first-character/)|⭐|<span title="UI">📋</span><span title="RHH">🧬</span>
 📙 [Auto-switch to Lower Case in Naming Screen](https://www.pokecommunity.com/showpost.php?p=10199896&postcount=139)|⭐|<span title="UI">📋</span>
 📙 [Move Pokémon as first PSS option](https://www.pokecommunity.com/showpost.php?p=10065761)|⭐|<span title="UI">📋</span>
 📄 [Allow the player to nickname their Pokémon from the party menu](https://github.com/pret/pokeemerald/wiki/Nickname-your-Pok%C3%A9mon-from-the-party-menu)|⭐|<span title="UI">📋</span>
@@ -220,7 +220,7 @@ Anything involving items.
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
-📄 [Set Up Item Balls on a Map Without Needing New Scripts](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts)|⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span>
+📄 [Set Up Item Balls on a Map Without Needing New Scripts](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts)|⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span><span title="RHH">🧬</span>
 📙 [Plural giveitem](https://www.pokecommunity.com/showpost.php?p=10177314&postcount=107)|⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [DPPt 2-in-1 Bike](https://www.pokecommunity.com/showpost.php?p=10161144&postcount=74) and [Alternative Implementation](https://www.pokecommunity.com/showpost.php?p=10217718&postcount=172)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📄 [Proper Plural "giveitem" Command](https://github.com/pret/pokeemerald/wiki/Plural-Giveitem)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
@@ -237,7 +237,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [FRLG/DP+ White Out Money Calculation](https://github.com/pret/pokeemerald/wiki/Better-White-Out-Money-Calculation)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Update Sitrus Berry's effect to Gen 4 standard](https://github.com/pret/pokeemerald/wiki/Update-Sitrus-Berry's-effect-to-Gen-4-standard)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Gracidea Item](https://www.pokecommunity.com/showpost.php?p=10219459&postcount=174)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
-📄 [Infinite TM usage and unsellable](https://github.com/pret/pokeemerald/wiki/Infinite-TM-usage)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
+📄 [Infinite TM usage and unsellable](https://github.com/pret/pokeemerald/wiki/Infinite-TM-usage)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Only Buy TMs & HMs Once](https://www.pokecommunity.com/showpost.php?p=10182590&postcount=117)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Modifying TM & HM Moves](https://www.pokecommunity.com/showpost.php?p=10140674&postcount=60)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📙 [Item field effect functions to increase/decrease Individual Values (IVs)](https://www.pokecommunity.com/showpost.php?p=10469674)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
@@ -269,15 +269,15 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Display Mugshots in the Overworld](https://www.pokecommunity.com/showpost.php?p=10345947&postcount=252)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Complementary Msgbox Macro)](https://www.pokecommunity.com/showpost.php?p=10593661&postcount=444)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [Headbutt tree for Pokeemerald](https://www.pokecommunity.com/showpost.php?p=10193109)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
-📙 [Gen. 4 Styled Deoxys Form Change in the Overworld](https://www.pokecommunity.com/showpost.php?p=10259063&postcount=197)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
-📙 [Rotom Form Change in Overworld](https://www.pokecommunity.com/showpost.php?p=10214373&postcount=168)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
+📙 [Gen. 4 Styled Deoxys Form Change in the Overworld](https://www.pokecommunity.com/showpost.php?p=10259063&postcount=197)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
+📙 [Rotom Form Change in Overworld](https://www.pokecommunity.com/showpost.php?p=10214373&postcount=168)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Resume Game After Whiting Out (Scripted Loss)](https://github.com/PokemonSanFran/pokeemerald/wiki/No-Whiteout-After-Player-Loss)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [Ability Tutor](https://www.pokecommunity.com/showpost.php?p=10196552&postcount=138)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span>
 📙 [New Movement Actions](https://www.pokecommunity.com/showpost.php?p=10160785&postcount=70)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10374475)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [Skipping the Poochyena Battle After Starter Choice](https://www.pokecommunity.com/showpost.php?p=9995188&postcount=16)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [Move camera to a coordinates and return camera to the player specials](https://www.pokecommunity.com/showpost.php?p=10211150)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
-📄 [Trigger Map Scripts By Flag](https://github.com/pret/pokeemerald/wiki/Trigger-Map-Scripts-By-Flag)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
+📄 [Trigger Map Scripts By Flag](https://github.com/pret/pokeemerald/wiki/Trigger-Map-Scripts-By-Flag)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="RHH">🧬</span>
 📙 [Change Object Event Movement Type in Real Time](https://www.pokecommunity.com/showpost.php?p=10163613&postcount=81)|⭐⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📙 [Custom Battle Music Via Scripting (Emerald / Firered)](https://www.pokecommunity.com/showpost.php?p=10341282)|⭐|<span title="Script">📝</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Earn battle points from trainer battles (with a variable)](https://www.pokecommunity.com/showpost.php?p=10422051)|⭐|<span title="Script">📝</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
@@ -286,7 +286,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [IV Checker NPC](https://www.pokecommunity.com/showpost.php?p=10160888&postcount=71)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [Setting EVs with Scripting Specials](https://www.pokecommunity.com/showpost.php?p=10162417&postcount=80)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [In-game Trading with Self](https://www.pokecommunity.com/showpost.php?p=10215480&postcount=169)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
-📙 [Give Custom Mon](https://www.pokecommunity.com/showpost.php?p=10203404)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
+📙 [Give Custom Mon](https://www.pokecommunity.com/showpost.php?p=10203404)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Create Party Mon](https://github.com/pret/pokeemerald/wiki/Temporarily-Replace-Player-or-Enemy-Party-Pokemon)|⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [Preserve Trainer Party Order](https://www.pokecommunity.com/showpost.php?p=10192507)|⭐⭐|<span title="Script">📝</span><span title="Battle">⚔</span>
 📙 [Wonder Trade](https://www.pokecommunity.com/showpost.php?p=10357573)|⭐|<span title="Script">📝</span>
@@ -307,8 +307,8 @@ Anything involving the overworld.
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
 📙 [Day/Night encounters](https://www.pokecommunity.com/showpost.php?p=10450677)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
-📙 [Overworld Expansion](https://www.pokecommunity.com/showpost.php?p=10221532&postcount=176)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
-📄 [Dynamic overworld palette system](https://github.com/pret/pokeemerald/wiki/Dynamic-overworld-palette-system)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
+📙 [Overworld Expansion](https://www.pokecommunity.com/showpost.php?p=10221532&postcount=176)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
+📄 [Dynamic overworld palette system](https://github.com/pret/pokeemerald/wiki/Dynamic-overworld-palette-system)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Stair Warps](https://github.com/pret/pokeemerald/wiki/Stair-Warps)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Custom Border Dimensions](https://github.com/pret/pokeemerald/wiki/Custom-Border-Dimensions)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📙 [Fog Blending](https://www.pokecommunity.com/showpost.php?p=10222192&postcount=177)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
@@ -372,7 +372,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Ability to Create Multiple Secret Bases](https://github.com/pret/pokeemerald/wiki/Make-Multiple-Secret-Bases)|⭐| <span title="Overworld">🌎</span>
 📙 [New Mapsec / Map PopUp](https://www.pokecommunity.com/showthread.php?t=433496)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Converting/Porting FR Tilesets](https://github.com/pret/pokeemerald/wiki/Converting-to-FR-Tilesets)|⭐⭐⭐| <span title="Overworld">🌎</span>
-📙 [FakeRTC - An Unreal Time Clock](https://www.pokecommunity.com/showpost.php?p=10678054&postcount=480)|⭐⭐|<span title="Code">💻</span>
+📙 [FakeRTC - An Unreal Time Clock](https://www.pokecommunity.com/showpost.php?p=10678054&postcount=480)|⭐⭐|<span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Remove the Select sound when interacting with a specific Event Script](https://github.com/pret/pokeemerald/wiki/Remove-'Select'-Sound-From-Specific-Map-Events)|⭐|<span title="Code">🌎📝</span>
 📄 [Add Walking Animations to All NPCs](https://github.com/pret/pokeemerald/wiki/Adding-Walking-Animations-to-All-NPCs)|⭐| <span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
@@ -384,13 +384,13 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 --|:-:|:-:
 📄 [Forcing Battle Anims for Major fights](https://github.com/pret/pokeemerald/wiki/Forcing-Battle-Animations-for-Major-Battles)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Trainer Class-Based Poké Balls](https://github.com/pret/pokeemerald/wiki/Trainer-Class-Based-Pok%C3%A9-Balls)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span> <span title="RHH">🧬</span>
-📙 [Enable the Opponent Trainers to throw Pokeball instead of dropping it directly to the battlefield.](https://www.pokecommunity.com/showpost.php?p=10546712&postcount=410)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
+📙 [Enable the Opponent Trainers to throw Pokeball instead of dropping it directly to the battlefield.](https://www.pokecommunity.com/showpost.php?p=10546712&postcount=410)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Adding a New Trainer Class](https://github.com/pret/pokeemerald/wiki/Adding-a-New-Trainer-Class)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Battle music changes depending on the map the player is in](https://github.com/pret/pokeemerald/wiki/Map-Based-Trainer-Battle-Music)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Trainer Backsprite Editing](https://github.com/pret/pokeemerald/wiki/Trainer-Backsprite-Editing)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Editing Battle Backgrounds](https://www.pokecommunity.com/showthread.php?t=419571)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Adding a New Trainer Image](https://github.com/pret/pokeemerald/wiki/Adding-a-New-Trainer-Front-Picture)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
-📄 [Custom Battle Transition Mugshots](https://github.com/pret/pokeemerald/wiki/Custom-Battle-Mugshots)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
+📄 [Custom Battle Transition Mugshots](https://github.com/pret/pokeemerald/wiki/Custom-Battle-Mugshots)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [New Battle Transitions](https://www.pokecommunity.com/showpost.php?p=10085164&postcount=1)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [De-linking Palette Sharing Between Player Back & Front Sprites](https://www.pokecommunity.com/showpost.php?p=9961636&postcount=2)|⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Implementing ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
@@ -426,7 +426,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Destiny Knot IV Inheritance Implementation](https://www.pokecommunity.com/showpost.php?p=10161151)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Power item and Destiny Knot breeding](https://www.pokecommunity.com/showpost.php?p=10488226)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Inherit Nature when Holding an Everstone](https://www.pokecommunity.com/showpost.php?p=10159052&postcount=68)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
-📙 [Gen 6-style Exp. Share](https://www.pokecommunity.com/showpost.php?p=10060538&postcount=26)|⭐|<span title="Battle">⚔</span>
+📙 [Gen 6-style Exp. Share](https://www.pokecommunity.com/showpost.php?p=10060538&postcount=26)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Gen 6-style Exp. Share - Alternative Option](https://github.com/pret/pokeemerald/wiki/Gen-6-style-Exp.-Share---Alternative-Option)|⭐|<span title="Items">🎒⚔</span>
 📄 [Obtain EXP. Points per catch](https://github.com/pret/pokeemerald/wiki/Implementing-Catch-EXP)|⭐⭐|<span title="Battle">⚔</span> <span title="RHH">🧬</span>
 📙 [Gen. 8 Synchronize](https://www.pokecommunity.com/showpost.php?p=10097171)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
@@ -456,13 +456,13 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Shifting to Pokémon Already in Battle Exits the Shift Menu](https://github.com/pret/pokeemerald/wiki/Shifting-to-Pok%C3%A9mon-Already-in-Battle-Exits-the-Shift-Menu)|⭐|<span title="Battle">⚔</span>
 📄 [Get Rid of Pokemon Disobeying You](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Pokemon-Disobeying-You)|⭐|<span title="Battle">⚔</span>
 📄 [Make Pokemon that Require a Fateful Encounter to be Legal to Always Be Set to Legal](https://github.com/pret/pokeemerald/wiki/Make-Pokemon-that-Require-a-Fateful-Encounter-to-be-Legal-to-Always-Be-Set-to-Legal)|⭐|<span title="Battle">⚔</span>
-📙 [Adding Hyper Training Stats](https://www.pokecommunity.com/showpost.php?p=10597632&postcount=446)|⭐|<span title="Code">💻</span>
+📙 [Adding Hyper Training Stats](https://www.pokecommunity.com/showpost.php?p=10597632&postcount=446)|⭐|<span title="Code">💻</span><span title="RHH">🧬</span>
 📙 [Catch a Trainer's Pokémon](https://www.pokecommunity.com/showpost.php?p=10492545&postcount=2)|⭐|<span title="Battle">⚔</span>
 📄 [Adding Time Based Encounters](https://github.com/pret/pokeemerald/wiki/Adding-Time-Based-Encounters)|⭐|<span title="Battle">⚔</span><span title="Scripting">📝</span>
 📄 [Amulet Coin Effects If Anyone In Party is Holding It](https://github.com/pret/pokeemerald/wiki/Amulet-Coin-Effects-If-Anyone-In-Party-is-Holding-It)|⭐|<span title="Battle">⚔</span>
 📙 [Enable the usage of the SPECIES_UNOWN_(LETTER) constants for party creation](https://www.pokecommunity.com/showpost.php?p=10654717&postcount=478)|⭐|<span title="Battle">⚔</span>
 📙 [Adding a New Move](https://www.pokecommunity.com/showthread.php?t=445273)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
-📙 [Soft EXP Level Caps](https://www.pokecommunity.com/showthread.php?t=435445)|⭐⭐|<span title="Battle">⚔</span>
+📙 [Soft EXP Level Caps](https://www.pokecommunity.com/showthread.php?t=435445)|⭐⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Adding Custom Status Conditions](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit?usp=sharing)|⭐|<span title="Battle">⚔</span>
 📙 [Wild Pokémon Drop Held Item on Fainting](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10833382)|⭐|<span title="Battle">⚔🎒</span>
 📄 [Add Choice Specs Scarf hold item effects](https://github.com/pret/pokeemerald/wiki/Add-Choice-Specs-Scarf-hold-item-effects)|⭐|<span title="Battle">⚔🎒</span>
