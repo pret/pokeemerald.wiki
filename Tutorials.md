@@ -130,8 +130,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [New Main Menu with Mugshot and Party](https://github.com/pret/pokeemerald/wiki/New-Main-Menu-UI-With-Mugshot-by-Archie-and-Mudskip)|⭐⭐|<span title="UI">📋</span>
 📄 [Full Screen Start Menu UI](https://github.com/pret/pokeemerald/wiki/Full-Screen-Start-Menu-by-Archie-and-Mudskip)|⭐⭐|<span title="UI">📋</span>
 📄 [New Birch's Briefcase With Fully Custom Starters](https://github.com/pret/pokeemerald/wiki/New-Birch's-Briefcase-With-Fully-Custom-Starters-by-Archie-and-Mudskip)|⭐⭐|<span title="UI">📋</span>
-📙 [Move Item](https://www.pokecommunity.com/showpost.php?p=10120157)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
-📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10517557)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
+📄 [Move Item](https://github.com/pret/pokeemerald/wiki/Move-Item)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Bag Sorting](https://www.pokecommunity.com/showpost.php?p=10167488&postcount=84)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Special that lets the Player choose an item from the bag](https://www.pokecommunity.com/showpost.php?p=10463639)|⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📙 [Coin Pokémarts](https://www.pokecommunity.com/showpost.php?p=10196356&postcount=139)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
