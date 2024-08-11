@@ -189,7 +189,9 @@ u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 +    if (FlagGet(FLAG_EGG_MOVES_TUTOR))
 +    {
 +        numEggMoves = GetEggMoves(mon, eggMoves);
-+        return numEggMoves;
++
++        if (numEggMoves == 0)
++            return 0;
 +    }
 +
      if (species == SPECIES_EGG)
