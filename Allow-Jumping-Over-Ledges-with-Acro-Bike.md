@@ -18,7 +18,6 @@ Then, in `GetLedgeJumpDirection`, make the following change:
 
 ```diff
 u8 GetLedgeJumpDirection(s16 x, s16 y, u8 direction)
-u8 GetLedgeJumpDirection(s16 x, s16 y, u8 direction)
 {
     static bool8 (*const ledgeBehaviorFuncs[])(u8) = {
         [DIR_SOUTH - 1] = MetatileBehavior_IsJumpSouth,
