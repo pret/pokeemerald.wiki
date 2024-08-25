@@ -481,7 +481,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [How to Support Savefile Backwards Compatibility](https://github.com/pret/pokeemerald/wiki/How-to-Support-Savefile-Backwards-Compatibility)|⭐⭐|<span title="Code">💻</span>
 📄 [Version Identification](https://github.com/pret/pokeemerald/wiki/Adding-Support-for-Connectivity-with-Other-Hacks-Whilst-Maintaining-Connectivity-with-Vanilla)|⭐|<span title="Code">💻</span>
 📄 [Enable trade with FRLG without beating the game](https://github.com/pret/pokeemerald/wiki/Enable-trade-with-FRLG-without-beating-the-game)|⭐|<span title="Code">💻</span>
-📄 [Extra save space with two lines of code](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-two-lines-of-code)|⭐|<span title="Code">💻</span>
+📄 [Extra save space with three lines of code](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-three-lines-of-code)|⭐|<span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Uniquely Shuffle Arrays](https://github.com/pret/pokeemerald/wiki/Uniquely-Shuffle-Array)|⭐⭐|<span title="Code">💻</span>
 📄 [Add Sleep Mode](https://github.com/pret/pokeemerald/wiki/Add-Sleep-Mode)|⭐|<span title="Code">💻</span> <span title="UI">📋</span>
 📄 [Debugging using printf](https://github.com/pret/pokeemerald/wiki/Debugging-using-printf)|⭐|<span title="Code">💻</span><span title="RHH">🧬</span>
