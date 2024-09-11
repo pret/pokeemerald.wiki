@@ -98,10 +98,10 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Keep the Camera from Making Waves](https://github.com/pret/pokeemerald/wiki/Keep-the-Camera-from-Making-Waves)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 📄 [Better Reflection System](https://github.com/pret/pokeemerald/wiki/Reflections)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 📙 [Force load offscreen object events with a flag](https://www.pokecommunity.com/showpost.php?p=10410338)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
-📙 [Restoring the Shred Split Battle Transition](https://www.pokecommunity.com/showpost.php?p=10449556)|⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span>
+📙 [Restoring the Shred Split Battle Transition](https://www.pokecommunity.com/showpost.php?p=10449556)|⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Improve the Loading of Battle Terrain](https://github.com/pret/pokeemerald/wiki/Improve-the-Loading-of-Battle-Terrain)|⭐⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span>
 📄 [Improving the WaitForVBlank function](https://github.com/pret/pokeemerald/wiki/Improving-the-WaitForVBlank-function)|⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Code">💻</span> <span title="RHH">🧬</span>
-📄 [Remove Expensive and Redundant `BuildColorMaps` Function](https://github.com/pret/pokeemerald/wiki/Optimization-%E2%80%90-Remove-Expensive-and-Redundant-%60BuildColorMaps()%60-Function)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="Code">💻</span>
+📄 [Remove Expensive and Redundant `BuildColorMaps` Function](https://github.com/pret/pokeemerald/wiki/Optimization-%E2%80%90-Remove-Expensive-and-Redundant-%60BuildColorMaps()%60-Function)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="Code">💻</span><span title="RHH">🧬</span>
 📙 [Don't reset pushable boulders when moving around the map](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10815220)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 [⬆️ Back to the top](#list)
 
@@ -166,7 +166,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Add Physical Special Split](https://github.com/pret/pokeemerald/wiki/add-physical-special-split)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Physical Special Split Icons In Battle](https://github.com/Jaizu/pokeemerald-public/commit/7eafd6e150ddfc91b2ea2cb52a18b5141a61d46e)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Physical Special Split Icons In Battle (RHH Expansion only)](https://www.pokecommunity.com/showpost.php?p=10527471)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
-📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
+📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Learn moves upon evolution](https://github.com/pret/pokeemerald/wiki/Learn-moves-upon-evolution)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Instead of Asking to Stop learning a New Move, You'll be Asked to Continue Learning](https://github.com/pret/pokeemerald/wiki/Instead-of-Asking-to-Stop-learning-a-New-Move,-You'll-be-Asked-to-Continue-Learning)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
@@ -190,7 +190,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Recover the R-button's Letter changing function of the naming screen.](https://www.pokecommunity.com/showpost.php?p=10541258&postcount=408)|⭐|<span title="UI">📋</span>
 📙 [Scroll Start Menu](https://www.pokecommunity.com/showpost.php?p=10540680&postcount=405)|⭐|<span title="UI">📋</span>
 📄 [Make the keyboard auto-switch to lowercase after the first character](https://github.com/pret/pokeemerald/wiki/Automatically-make-the-keyboard-switch-to-lowercase-after-the-first-character/)|⭐|<span title="UI">📋</span><span title="RHH">🧬</span>
-📙 [Auto-switch to Lower Case in Naming Screen](https://www.pokecommunity.com/showpost.php?p=10199896&postcount=139)|⭐|<span title="UI">📋</span>
+📙 [Auto-switch to Lower Case in Naming Screen](https://www.pokecommunity.com/showpost.php?p=10199896&postcount=139)|⭐|<span title="UI">📋</span><span title="RHH">🧬</span>
 📙 [Move Pokémon as first PSS option](https://www.pokecommunity.com/showpost.php?p=10065761)|⭐|<span title="UI">📋</span>
 📄 [Allow the player to nickname their Pokémon from the party menu](https://github.com/pret/pokeemerald/wiki/Nickname-your-Pok%C3%A9mon-from-the-party-menu)|⭐|<span title="UI">📋</span>
 📙 [Swap party screen slots using Select](https://www.pokecommunity.com/showpost.php?p=10420662)|⭐|<span title="UI">📋</span>
@@ -227,7 +227,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Surfboard](https://www.pokecommunity.com/showpost.php?p=10201173&postcount=140)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10407444)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Modifying the Pickup Ability's Item Table](https://www.pokecommunity.com/showpost.php?p=9987541&postcount=11)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
-📙 [Display Item Desciptions on First Obtain](https://www.pokecommunity.com/showpost.php?p=10126502&postcount=46)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
+📙 [Display Item Desciptions on First Obtain](https://www.pokecommunity.com/showpost.php?p=10126502&postcount=46)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span><span title="RHH">🧬</span>
 📙 [Register Items with L/R](https://www.pokecommunity.com/showpost.php?p=10134388&postcount=56)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Checking Ash Collected in Soot Sack](https://www.pokecommunity.com/showpost.php?p=10222284&postcount=178)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Remove the Need to Water Berries on Rainy Routes](https://www.pokecommunity.com/showpost.php?p=10349397&postcount=258)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
@@ -245,9 +245,9 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [More Trainer Items](https://www.pokecommunity.com/showpost.php?p=10131863&postcount=54)|⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📄 [Shuckle makes Berry Juice](https://github.com/pret/pokeemerald/wiki/Shuckle-makes-Berry-Juice)|⭐|<span title="Items">🎒</span>
 📙 [Increase bag item capacity](https://www.pokecommunity.com/showpost.php?p=10523495)|⭐|<span title="Items">🎒</span>
-📄 [Make the Bag Able to Hold 120 Items Instead of 30](https://github.com/pret/pokeemerald/wiki/Make-the-Bag-Able-to-Hold-120-Items-Instead-of-30)|⭐|<span title="Items">🎒</span>
+📄 [Make the Bag Able to Hold 120 Items Instead of 30](https://github.com/pret/pokeemerald/wiki/Make-the-Bag-Able-to-Hold-120-Items-Instead-of-30)|⭐|<span title="Items">🎒</span><span title="RHH">🧬</span>
 📄 [Item Automatically Goes to PC if Bag is Full](https://github.com/pret/pokeemerald/wiki/Item-Automatically-Goes-to-PC-if-Bag-is-Full)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>  
-📄 [Changing the Money Limit](https://github.com/pret/pokeemerald/wiki/Increase-money-limit)|⭐|<span title="Items">🎒</span>
+📄 [Changing the Money Limit](https://github.com/pret/pokeemerald/wiki/Increase-money-limit)|⭐|<span title="Items">🎒</span><span title="RHH">🧬</span>
 📄 [LGPE-Style Bonus Premier Balls](https://github.com/pret/pokeemerald/wiki/LGPE-Style-Bonus-Premier-Balls)|⭐|<span title="Items">🎒</span>
 📙 [New PokéBalls with Unique Images](https://www.pokecommunity.com/showpost.php?p=9998013&postcount=18)|⭐|<span title="Items">🎒</span>
 📙 [Editing Player PC Items](https://www.pokecommunity.com/showpost.php?p=9962254&postcount=2)|⭐|<span title="Items">🎒</span>
