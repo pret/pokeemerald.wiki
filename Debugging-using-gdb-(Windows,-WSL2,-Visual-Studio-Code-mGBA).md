@@ -5,7 +5,7 @@ When developing in the C programming language we usually use `gdb`, the `GNU Deb
 ## Prerequisites
 
  * mGBA >= 0.10.0
- * Visual Studio Code
+ * Visual Studio Code with "C/C++ Extension Pack" from Microsoft installed
  * `arm-none-eabi-gdb` (e.g. from <https://devkitpro.org/wiki/Getting_Started>)
  * Windows >= 10
  * WSL 2
