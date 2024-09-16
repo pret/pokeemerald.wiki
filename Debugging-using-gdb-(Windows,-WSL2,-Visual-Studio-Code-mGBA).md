@@ -28,14 +28,14 @@ We need to communicate between Windows <--> WSL 2 over a network interface. WSL 
 ### Bash
 ```sh
 echo "export MGBA_EXECUTABLE=/path/to/your/windows/mGBA.exe" >> ~/.bashrc
-echo "export TODAYS_IP=$(ipconfig.exe | grep --binary-files=text 'vEthernet (WSL)' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')" >> ~/.bashrc
+echo "export TODAYS_IP=$(ipconfig.exe | grep --binary-files=text 'vEthernet (WSL' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')" >> ~/.bashrc
 source ~/.bashrc
 echo $TODAYS_IP
 ```
 ### Zsh
 ```sh
 echo "export MGBA_EXECUTABLE=/path/to/your/windows/mGBA.exe" >> ~/.zshrc
-echo "export TODAYS_IP=$(ipconfig.exe | grep --binary-files=text 'vEthernet (WSL)' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')" >> ~/.zshrc
+echo "export TODAYS_IP=$(ipconfig.exe | grep --binary-files=text 'vEthernet (WSL' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')" >> ~/.zshrc
 source ~/.zshrc
 echo $TODAYS_IP
 ```
