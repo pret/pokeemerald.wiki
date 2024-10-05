@@ -2,7 +2,7 @@ Here in this tutorial we will increase the cap for metatiles from 1024 to 4096 b
 
 [Link to Code Changes (branch of TAH pokeemerald fork)](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:expanded_metatiles)
 
-## Description
+## Description:
 Increasing the metatile cap is pretty self explanatory but many people have asked exactly what that means for them so I will be redundantly clear here for anyone confused, skip if you understand already. Normally when you're creating a map you have access to 512 metatiles from each tileset (in pokeemerald at least) adding up to 1024 total metatiles you can use. Metatiles are the 16x16 tiles that you actually place down in porymap, made up of 3 layers of 4 8x8 tiles from the actual tileset image. This does not increase the size of the tileset, but it does quadruple the number of metatiles that you can create using your tileset which is probably more than you will ever need. Before you could use 512 metatiles per tileset, after these changes you can use 2048. 
 
 ## Code Changes:
@@ -16,7 +16,7 @@ Increasing the metatile cap is pretty self explanatory but many people have aske
 
 There are a handful of constants that need to be changed in the fieldmap header files. The bit masks have to be changed so that the metatile id goes from 10 to 12 bits. This is what allows the game to register ids up to 4096. The collision section is reduced to 1 bit because thats all that is ever used. The elevation mask is reduced by 1 bit as well to gain more space. This one isn't required if you're okay with 2048 metatiles, but other changes will be required as well. The other changes found in the link are to change the metatile count constants to 2048 for primary and 4096 for total count, and then to change a couple of values in event_object_movement.c from 15 to 7 which is the new elevation max. This needs to be done so that the crossed arrows elevation used for bridges is now updated to the new max, which is now 7. 
 
-## Porymap Changes
+## Porymap Changes:
 After changing this stuff some updates will need to be made in Porymap, to only use 8 elevations you will want to change the elevation image to [collisions.png](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:expanded_metatiles#diff-6c4b0999c63b8075c2f40236e22668f2a3b39e2c8a7aceb5b3c5112c7a0af99a) this new one, and change the max elevation number to 7 which you can do in Porymaps settings here:
 ![image](https://github.com/user-attachments/assets/23770bb9-92ca-4a05-80a5-1fbb6c4965d7) 
 ![collisions](https://github.com/user-attachments/assets/1013baec-85aa-4b24-be54-cadce6aafd00)
@@ -27,7 +27,7 @@ With the constants updated and the settings changed in porymap, after reloading 
 
 If you do not have python installed you will need to install it. After running this script all your maps should be converted into the new format. If you used any elevations greater than 6 in your maps those areas will be the wrong elevation and will need to be fixed but 99% of maps don't use any above 5 so that shouldn't be a common issue, Mossdeep is affected in vanilla but idk about anywhere else. Anyway, reload porymap and your maps should be back to normal again. If you did not get rid of the elevation bit, you will have to make changes to the Python program so that the new elevation bitmask is four bits instead of three like it is currently. 
 
-## Porytiles Compatibility
+## Porytiles Compatibility:
 As is tradition for Porytiles, documentation will be left as an exercise for the reader...
 Here is what Lucas had to say about it:
 ![image](https://github.com/user-attachments/assets/e15adcbc-cdd9-41ca-bab6-47a3527f61ce)
