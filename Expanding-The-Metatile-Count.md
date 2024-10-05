@@ -26,6 +26,6 @@ If you do not have python installed you will need to install it. After running t
 
 ## Porytiles Compatibility
 As is tradition for Porytiles, documentation will be left as an exercise for the reader...
-Here is a hint
+Here is what Lucas had to say about it:
 ![image](https://github.com/user-attachments/assets/e15adcbc-cdd9-41ca-bab6-47a3527f61ce)
 
