@@ -9,12 +9,10 @@ There are a handful of constants that need to be changed in the fieldmap header 
 ![image](https://github.com/user-attachments/assets/f13dd752-50f3-4636-bfbb-fddaba946734)
 ![image](https://github.com/user-attachments/assets/cab4dae1-3e59-4c49-bfdb-891253235570)
 
-
-
-![collisions](https://github.com/user-attachments/assets/1013baec-85aa-4b24-be54-cadce6aafd00)
-
+### Porymap Changes
 After changing this stuff some updates will need to be made in Porymap, to only use 8 elevations you will want to change the elevation image to [collisions.png](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:expanded_metatiles#diff-6c4b0999c63b8075c2f40236e22668f2a3b39e2c8a7aceb5b3c5112c7a0af99a) this new one, and change the max elevation number to 7 which you can do in Porymaps settings here:
 ![image](https://github.com/user-attachments/assets/23770bb9-92ca-4a05-80a5-1fbb6c4965d7) 
+![collisions](https://github.com/user-attachments/assets/1013baec-85aa-4b24-be54-cadce6aafd00)
 
 With the constants updated and the settings changed in porymap, after reloading you will be able to use 4096 metatiles in your maps. However, you may notice that every single map you have made is broken. This is normal, the binary map data needs to be converted into the new format so porymap can properly recognize it. For that there is a python script in the repo [Found Here](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:expanded_metatiles#diff-c3df1e40c1b5d00f49a865124d83eec99a27ce7ef954d71b52c52fc0d5582460). This script when in the main pokeemerald folder of your project is ran using:
 ```python3 expand_metatiles.py```
