@@ -18,6 +18,7 @@ There are a handful of constants that need to be changed in the fieldmap header 
 
 ## Porymap Changes:
 After changing this stuff some updates will need to be made in Porymap, to only use 8 elevations you will want to change the elevation image to [collisions.png](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:expanded_metatiles#diff-6c4b0999c63b8075c2f40236e22668f2a3b39e2c8a7aceb5b3c5112c7a0af99a) this new one, and change the max elevation number to 7 which you can do in Porymaps settings here:
+
 ![image](https://github.com/user-attachments/assets/23770bb9-92ca-4a05-80a5-1fbb6c4965d7) 
 ![collisions](https://github.com/user-attachments/assets/1013baec-85aa-4b24-be54-cadce6aafd00)
 
