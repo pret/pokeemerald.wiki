@@ -34,8 +34,11 @@ Here is what Lucas had to say about it:
 
 ## Credits
 Tutorial by Archie
+
 Python Script by Archie ~~and ChatGPT for lazy boilerplate~~
+
 Porymap Compatibility Already Existed From The Awesome Dev Team
+
 
 ## Contact
 If you have questions or problems with the branch join the TAH Discord and ping me in the #romhacking-help channel for help:
