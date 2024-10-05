@@ -33,7 +33,7 @@ Here is what Lucas had to say about it:
 ![image](https://github.com/user-attachments/assets/e15adcbc-cdd9-41ca-bab6-47a3527f61ce)
 
 ## Credits
-* Tutorial by Archie
+* Tutorial by Archie (with help from GriffinR and inspired by Dragonfly)
 * Python Script by Archie ~~and ChatGPT for lazy boilerplate~~
 * Porymap Compatibility Already Existed From The Awesome Dev Team
 
