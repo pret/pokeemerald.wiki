@@ -6,7 +6,12 @@ Some context for the changes:
 
 ![image](https://github.com/user-attachments/assets/9accabbf-7a4b-4a4f-a9f8-6edd4e8d5051)
 
-There are a handful of constants that need to be changed in the fieldmap header files. The bit masks have to be changed so that the metatile id goes from 10 to 12 bits. This is what allows the game to register ids up to 4096. The collision section is reduced to 1 bit because thats all that is ever used. The elevation mask is reduced by 1 bit as well to gain more space. This one isn't required if you're okay with 2048 metatiles, but other changes will be required as well. 
+There are a handful of constants that need to be changed in the fieldmap header files. The bit masks have to be changed so that the metatile id goes from 10 to 12 bits. This is what allows the game to register ids up to 4096. The collision section is reduced to 1 bit because thats all that is ever used. The elevation mask is reduced by 1 bit as well to gain more space. This one isn't required if you're okay with 2048 metatiles, but other changes will be required as well. The other changes found in the link are to change the metatile count constants to 2048 for primary and 4096 for total count, and then to change a couple of values in event_object_movement.c from 15 to 7 which is the new elevation max. This needs to be done so that the crossed arrows elevation used for bridges is now updated to the new max, which is now 7. 
 
-After changing this stuff some updates will need to be made in porymap, to only use 8 elevations you will want to change the elevation image to this new one which you can do in Porymaps settings here:
-![image](https://github.com/user-attachments/assets/23770bb9-92ca-4a05-80a5-1fbb6c4965d7) ![collisions](https://github.com/user-attachments/assets/1013baec-85aa-4b24-be54-cadce6aafd00)
+![collisions](https://github.com/user-attachments/assets/1013baec-85aa-4b24-be54-cadce6aafd00)
+
+After changing this stuff some updates will need to be made in Porymap, to only use 8 elevations you will want to change the elevation image to this new one, and change the max elevation number to 7 which you can do in Porymaps settings here:
+![image](https://github.com/user-attachments/assets/23770bb9-92ca-4a05-80a5-1fbb6c4965d7) 
+
+With the constants updated and the settings changed in porymap, after reloading you will be able to use 4096 metatiles in your maps. However, you may notice that every single map you have made is broken. This is normal, the binary map data needs to be converted into the new format so porymap can properly recognize it. For that there is a python script in the repo. This script when in the main pokeemerald folder of your project is ran using:
+```python3 [expand_metatiles.py](https://github.com/pret/pokeemerald/compare/master...TeamAquasHideout:pokeemerald:expanded_metatiles#diff-c3df1e40c1b5d00f49a865124d83eec99a27ce7ef954d71b52c52fc0d5582460)```
