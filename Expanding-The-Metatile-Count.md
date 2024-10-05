@@ -25,7 +25,7 @@ With the constants updated and the settings changed in porymap, after reloading 
 If you do not have python installed you will need to install it. After running this script all your maps should be converted into the new format. If you used any elevations greater than 6 in your maps those areas will be the wrong elevation and will need to be fixed but 99% of maps don't use any above 5 so that shouldn't be a common issue, Mossdeep is affected in vanilla but idk about anywhere else. Anyway, reload porymap and your maps should be back to normal again. If you did not get rid of the elevation bit, you will have to make changes to the Python program so that the new elevation bitmask is four bits instead of three like it is currently. 
 
 ## Porytiles Compatibility
-As is tradition for Porytiles documentation will be left as an exercise for the reader...
+As is tradition for Porytiles, documentation will be left as an exercise for the reader...
 Here is a hint
 ![image](https://github.com/user-attachments/assets/e15adcbc-cdd9-41ca-bab6-47a3527f61ce)
 
