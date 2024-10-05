@@ -8,10 +8,9 @@ There are a handful of constants that need to be changed in the fieldmap header 
 <details open>
 <summary>Code Change Screenshots</summary>
 <br>
-<img src="https://github.com/user-attachments/assets/9accabbf-7a4b-4a4f-a9f8-6edd4e8d5051" alt="Screenshot 3" width="300">
-![image](https://github.com/user-attachments/assets/9accabbf-7a4b-4a4f-a9f8-6edd4e8d5051)
-![image](https://github.com/user-attachments/assets/f13dd752-50f3-4636-bfbb-fddaba946734)
-![image](https://github.com/user-attachments/assets/cab4dae1-3e59-4c49-bfdb-891253235570)
+<img src="https://github.com/user-attachments/assets/9accabbf-7a4b-4a4f-a9f8-6edd4e8d5051" alt="Screenshot 3" width="600">
+<img src="https://github.com/user-attachments/assets/f13dd752-50f3-4636-bfbb-fddaba946734" alt="Screenshot 3" width="600">
+<img src="https://github.com/user-attachments/assets/cab4dae1-3e59-4c49-bfdb-891253235570" alt="Screenshot 3" width="600">
 </details>
 
 
