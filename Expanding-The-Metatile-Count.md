@@ -1,5 +1,3 @@
-# apparently I broke this and didn't realize, don't use until this message is gone 
-
 Here in this tutorial we will increase the cap for metatiles from 1024 to 4096 by removing the redundant collision bit and decreasing the possible elevations from 16 to 8. You can also get 2048 metatiles with just the unused collision bit, without affecting elevation, the process would be largely the same as described here with some small changes:
 
 ## Why Would I Want This:
@@ -29,6 +27,9 @@ With the constants updated and the settings changed in porymap, after reloading 
 ```python3 expand_metatiles.py```
 
 If you do not have python installed you will need to install it. After running this script all your maps should be converted into the new format. If you used any elevations greater than 6 in your maps those areas will be the wrong elevation and will need to be fixed but 99% of maps don't use any above 5 so that shouldn't be a common issue, Mossdeep is affected in vanilla but idk about anywhere else. Anyway, reload porymap and your maps should be back to normal again. If you did not get rid of the elevation bit, you will have to make changes to the Python program so that the new elevation bitmask is four bits instead of three like it is currently. 
+
+## Metatile Labels
+All the metatile labels for secondary tileset metatiles that you have created will have to be updated. There is a very easy way to do this though. Just open include/constants/metatile_labels.h and do a Find and Replace for 0x2 with 0x8 and then another for 0x3 with 0x9. This should convert all the vanilla metatile labels into the new ranges. 
 
 ## Porytiles Compatibility:
 As is tradition for Porytiles, documentation will be left as an exercise for the reader...
