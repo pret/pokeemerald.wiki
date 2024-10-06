@@ -468,6 +468,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding Custom Status Conditions](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit?usp=sharing)|⭐|<span title="Battle">⚔</span>
 📙 [Wild Pokémon Drop Held Item on Fainting](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10833382)|⭐|<span title="Battle">⚔🎒</span>
 📄 [Add Choice Specs Scarf hold item effects](https://github.com/pret/pokeemerald/wiki/Add-Choice-Specs-Scarf-hold-item-effects)|⭐|<span title="Battle">⚔🎒</span>
+📄 [Improve Partner Battle Code](https://github.com/pret/pokeemerald/wiki/Improve-Partner-Battle-Code/)|⭐|<span title="Battle">🐛⚔🎒</span>
 
 [⬆️ Back to the top](#list)
 
