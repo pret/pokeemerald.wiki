@@ -33,10 +33,10 @@ Then, you will go to src/map_preview_screen.c and add a new section in the `sMap
 In the include/map_preview_screen.h file, there are a few configs you can customize for the map previews.
 * `MPS_DURATION_LONG` determines how many frames the map preview lasts on screen the first time the player enters that map.
 * `MPS_DURATION_SHORT` determines how many frames the map preview lasts on screen after the map's flag has been set.
-* `MPS_DURATION_NO_FLAG` determines how many frames the map preview lasts if the flag has been set to `FLAG_NULL`.
+* `MPS_DURATION_NO_FLAG` determines how many frames the map preview lasts if the flag has been set to `MPS_FLAG_NULL`.
 * `MPS_DURATION_ALWAYS` overrides all other duration values if it is set to anything but 0.
 * `MPS_WEATHER_FADE_SPEED` determines how quickly the fade to black animation plays at the end of `MPS_TYPE_WEATHER`. A larger value makes it fade out slower. A smaller value (even a negative number) makes it fade out faster.
 
 ### Notes
 * Keep in mind that ON_FRAME mapscripts may not play nice with the `MPS_TYPE_BASIC` map previews due to the mapscript running before the map preview screen has fully faded out. You could use `MPS_TYPE_WEATHER` to get around this.
-* This branch appropriates some of the unused system flags. If you aren't going to use the existing map previews (specifically for the FireRed map sections), you can delete any of those sections from the two map_preview_screen files listed earlier. This will free up those flags to be used elsewhere.
+* This branch appropriates some of the unused system flags. If you aren't going to use the existing map previews (specifically for the FireRed map sections), you can delete any of those sections from the two map_preview_screen files listed earlier. Or you can replace the `flagId`s with `MPS_FLAG_NULL`. This will free up those flags to be used elsewhere.
