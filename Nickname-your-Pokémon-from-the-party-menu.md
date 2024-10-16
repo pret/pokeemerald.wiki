@@ -47,15 +47,15 @@ sPartyMenuInternal->numActions = 0;
      Task_ClosePartyMenu(taskId);
 }
 
-+ void ChangePokemonNickname(void);
-+ static void CursorCb_Nickname(u8 taskId)
-+ {
-+     PlaySE(SE_SELECT);
-+     gSpecialVar_0x8004 = gPartyMenu.slotId;
-+     sPartyMenuInternal->exitCallback = ChangePokemonNickname;
-+     Task_ClosePartyMenu(taskId);
-+ }
-+    
++void ChangePokemonNickname(void);
++static void CursorCb_Nickname(u8 taskId)
++{
++    PlaySE(SE_SELECT);
++    gSpecialVar_0x8004 = gPartyMenu.slotId;
++    sPartyMenuInternal->exitCallback = ChangePokemonNickname;
++    Task_ClosePartyMenu(taskId);
++}
++
 static void CB2_ShowPokemonSummaryScreen(void)
 {
     if (gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
@@ -83,9 +83,9 @@ In **[src/data/party_menu.h](https://github.com/pret/pokeemerald/blob/master/src
 And finally, in [src/strings.c](https://github.com/pret/pokeemerald/blob/master/src/strings.c):
 
 ```diff
-const u8 gText_PokeBalls[] = _("POKé BALLS");
-const u8 gText_Berry[] = _("BERRY");
-const u8 gText_Berries[] = _("BERRIES");
+ const u8 gText_PokeBalls[] = _("POKé BALLS");
+ const u8 gText_Berry[] = _("BERRY");
+ const u8 gText_Berries[] = _("BERRIES");
 +const u8 gText_Nickname[] = _("NICKNAME");
 ```
 
@@ -126,6 +126,14 @@ To do this, we'll make the following changes inside [src/party_menu.c](https://g
  #define PARTY_PAL_FAINTED      (1 << 1)
 ```
 ```diff
+ static void CB2_ShowPokemonSummaryScreen(void);
+ static void UpdatePartyToBattleOrder(void);
+ static void CB2_ReturnToPartyMenuFromSummaryScreen(void);
++static void CB2_ReturnToPartyMenuFromNicknameScreen(void);
+ static void SlidePartyMenuBoxOneStep(u8);
+ static void Task_SlideSelectedSlotsOffscreen(u8);
+```
+```diff
      Task_ClosePartyMenu(taskId);
  }
  
@@ -133,7 +141,7 @@ To do this, we'll make the following changes inside [src/party_menu.c](https://g
 +static void ChangePokemonNicknamePartyScreen_CB(void)
 +{
 +    SetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar2);
-+    CB2_ReturnToPartyMenuFromSummaryScreen();
++    CB2_ReturnToPartyMenuFromNicknameScreen();
 +}
 +
 +static void ChangePokemonNicknamePartyScreen(void)
@@ -152,18 +160,21 @@ To do this, we'll make the following changes inside [src/party_menu.c](https://g
      Task_ClosePartyMenu(taskId);
  }
 ```
-
-Now, when you're returned to the party screen after assigning a nickname to a Pokémon, you will notice that the party slot that is highlighted is the slot of the Pokémon whose summary screen data you last saw, instead of the slot of the Pokémon you just changed the nickname of, as anyone would expect.
-
-This happens as a result of reusing the `CB2_ReturnToPartyMenuFromSummaryScreen` function, which sets the currently highlighted slot stored in the global variable `gPartyMenu.slotId`, to the same value held by another global variable, `gLastViewedMonIndex`, used by the summary screen.
-
-Thus, in order to correct this, we just need to remove its usage from the `CB2_ReturnToPartyMenuFromSummaryScreen` function.
-
 ```diff
 static void CB2_ReturnToPartyMenuFromSummaryScreen(void)
 {
     gPaletteFade.bufferTransferDisabled = TRUE;
--   gPartyMenu.slotId = gLastViewedMonIndex;
+    gPartyMenu.slotId = gLastViewedMonIndex;
     InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
 }
++
++static void CB2_ReturnToPartyMenuFromNicknameScreen(void)
++{
++    gPaletteFade.bufferTransferDisabled = TRUE;
++    InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
++}
 ```
+
+Now, when you're returned to the party screen after assigning a nickname to a Pokémon, the highlighted slot is the one for the Pokémon whose nickname was just changed, as expected.
+
+To achieve this, the function `CB2_ReturnToPartyMenuFromNicknameScreen` was introduced specifically for handling nickname changes from the party menu. Removing `gLastViewedMonIndex` from the summary screen callback would introduce an unintended regression where switching Pokémon in the summary screen and closing it wouldn't highlight the last viewed Pokémon anymore. Therefore, the new `CB2_ReturnToPartyMenuFromNicknameScreen` function was added to handle this particular case while keeping the summary screen behavior intact.
