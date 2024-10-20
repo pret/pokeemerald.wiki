@@ -194,7 +194,7 @@ void CursorCb_MoveItem(u8 taskId)
     {
         gPartyMenu.action = PARTY_ACTION_SWITCH;
 
-        // show "Move item to where" in bottom left
+        // show "Move {STR_VAR_2} to where?" in bottom left
         CopyItemName(item, gStringVar2);
         DisplayPartyMenuStdMessage(PARTY_MSG_MOVE_ITEM_WHERE);
         // update color of first selected box
