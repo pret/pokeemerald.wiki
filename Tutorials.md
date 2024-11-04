@@ -375,6 +375,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [FakeRTC - An Unreal Time Clock](https://www.pokecommunity.com/showpost.php?p=10678054&postcount=480)|⭐⭐|<span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Remove the Select sound when interacting with a specific Event Script](https://github.com/pret/pokeemerald/wiki/Remove-'Select'-Sound-From-Specific-Map-Events)|⭐|<span title="Code">🌎📝</span>
 📄 [Add Walking Animations to All NPCs](https://github.com/pret/pokeemerald/wiki/Adding-Walking-Animations-to-All-NPCs)|⭐| <span title="Overworld">🌎</span>
+📄 [Make Ledge Jumps Check Collision](https://github.com/pret/pokeemerald/wiki/Make-Ledge-Jumps-Check-Collision)|⭐| <span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
