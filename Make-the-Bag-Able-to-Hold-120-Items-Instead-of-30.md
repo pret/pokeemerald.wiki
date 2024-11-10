@@ -37,6 +37,25 @@ So we change the following:
 +    /*0x3598*/ u8 unused_3598[0x18];
 ```
 
+If the number of unique item slots is 102 or higher, it's possible for the player to hold more than 9999 of a single item (for example, 102 item slots * 99 antidotes = over 10,000 antidotes). When the player goes to buy an item at the Poké Mart, the game displays the amount the player already owns. However, the window wasn't designed to handle values over 9999, which causes an overflow when the player possesses 10,000 or more of a single item.
+
+Make the following change in `src\shop.c`:
+```diff
+ static void Task_BuyHowManyDialogueInit(u8 taskId)
+ {
+     s16 *data = gTasks[taskId].data;
+
+     u16 quantityInBag = CountTotalItemQuantityInBag(tItemId);
+     u16 maxQuantity;
+
+     DrawStdFrameWithCustomTileAndPalette(WIN_QUANTITY_IN_BAG, FALSE, 1, 13);
+-    ConvertIntToDecimalStringN(gStringVar1, quantityInBag, STR_CONV_MODE_RIGHT_ALIGN, MAX_ITEM_DIGITS + 1);
++    ConvertIntToDecimalStringN(gStringVar1, quantityInBag, STR_CONV_MODE_RIGHT_ALIGN, MAX_ITEM_DIGITS + 2);
+```
+As an alternative, you can use `+ 6` instead of `+ 2` to align the string to the right side of the window instead.
+
+***
+
 And that's it. Obviously this can also be a reference for when you want to widen other save data, or only make the item pocket hold 60 unique items instead of 120. Though note that having more than 255 items can break some places, as some locations may be using `u8` to hold the size. 
 
 Since the data is shifted, the byte order for everything between `bagPocket_Items` and `unused_3598` is in a new byte location in the struct. This is what breaks using old save files.  
