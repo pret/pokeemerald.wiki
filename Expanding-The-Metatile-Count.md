@@ -9,7 +9,7 @@ Increasing the metatile cap is pretty self explanatory for some but many people 
 <summary>Code Change Screenshots</summary>
 <br>
 <img src="https://github.com/user-attachments/assets/9accabbf-7a4b-4a4f-a9f8-6edd4e8d5051" alt="Screenshot 3" width="800">
-<img src="https://github.com/user-attachments/assets/114ff8b2-79be-4d04-9365-06070f32165f" alt="Screenshot 3" width="800">
+<img src="https://github.com/user-attachments/assets/e9b6f901-f993-460c-892b-7950031d2742" alt="Screenshot 3" width="800">
 <img src="https://github.com/user-attachments/assets/cab4dae1-3e59-4c49-bfdb-891253235570" alt="Screenshot 3" width="600">
 </details>
 
