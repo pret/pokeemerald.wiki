@@ -413,6 +413,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄[Revert Brendan/May Sprites to Ruby/Sapphire](https://github.com/pret/pokeemerald/wiki/Revert-Brendan-May-Sprites-to-Ruby-Sapphire)|⭐|<span title="GFX">🎨</span>
 📄[Adding the Map Preview Screens from FRLG](https://github.com/Bivurnum/decomps-resources/wiki/FRLG-Map-Previews)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 📄[Expanding the Total Metatile Count to 4096](https://github.com/pret/pokeemerald/wiki/Expanding-The-Metatile-Count)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
+📄[Removing the Animation Affines](https://github.com/pret/pokeemerald/wiki/Removing-the-Animation-Affines)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 
 [⬆️ Back to the top](#list)
 
