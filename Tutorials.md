@@ -67,8 +67,8 @@ Tutorials may use diff syntax to show edits:
 
 ```diff
  this is some code
--delete red - lines
-+add green + lines
+-delete - lines
++add + lines
 ```
 
 ## List
@@ -91,7 +91,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 --|:-:|:-:
 📄 [Make space for EWRAM Data for Summary screen](https://github.com/pret/pokeemerald/wiki/Make-space-for-EWRAM-Data-for-Summary-screen)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span> 💻
 📄 [Not showing dex entries until getting the Pokédex](https://github.com/pret/pokeemerald/wiki/Not-showing-dex-entries-until-getting-the-Pok%C3%A9dex)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span>
-📙 [Wrong Save Type Error Screen](https://www.pokecommunity.com/showpost.php?p=10449518)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span>
 📄 [Implement Missing Text Function RESET_FONT](https://github.com/pret/pokeemerald/wiki/Implement-Missing-Text-Function-RESET_FONT)|⭐|<span title="Bugfix">🐛</span> <span title="Script">📝</span> <span title="Overworld">🌎</span>
 📄 [Surf Dismount Ground Effects](https://github.com/pret/pokeemerald/wiki/Surfing-Dismount-Ground-Effects)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 📄 [Fix Snow Weather](https://github.com/pret/pokeemerald/wiki/Fix-Snow-Weather)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
@@ -110,6 +109,7 @@ User interface of the game, such as menus, dropdowns, options, selections, etc.
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
+📙 [Customizing the boot flash memory error screen](https://www.pokecommunity.com/showpost.php?p=10449518)|⭐|<span title="Bugfix">🐛</span> <span title="UI">📋</span>
 📙 [Debug Menu](https://www.pokecommunity.com/showpost.php?p=10220970&postcount=175)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Add Ability to Avoid Battle Damage in Debug Menu](https://github.com/pret/pokeemerald/wiki/Add-Ability-to-Avoid-Battle-Damage-in-Debug-Menu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Register items in a list menu!](https://www.pokecommunity.com/showpost.php?p=10380770)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
