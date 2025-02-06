@@ -16,18 +16,19 @@ bool32 IsMirageIslandPresent(void)
     bool32 species;
     u32 personality;
     int i, j;
+    struct Pokemon * curMon = &gPlayerParty[0];
+    struct Pokemon * partyEnd = &gPlayerParty[PARTY_SIZE];
 
     #pragma GCC unroll 4
-    for (i = 0; i < PARTY_SIZE; i++)
+    do
     {
-        species = gPlayerParty[i].box.hasSpecies;
-        if(species)
-        {
-            personality = gPlayerParty[i].box.personality & 0xFFFF;
-            if (personality == rnd)
-                return TRUE;
-        }
-    }
+        species = curMon->box.hasSpecies;
+        if (!species) 
+            break;
+        personality = curMon->box.personality & 0xFFFF;
+        if (personality == rnd)
+            return TRUE;
+    } while (++curMon < partyEnd);
 
     #pragma GCC unroll 4
     for (i = 0; i < TOTAL_BOXES_COUNT; i++)
