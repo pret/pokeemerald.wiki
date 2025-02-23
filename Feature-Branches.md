@@ -63,7 +63,7 @@ Note: previously had three separate branches (`battle_engine`, `pokemon_expansio
 For more information see [pokeemerald Expansion's wiki](https://github.com/rh-hideout/pokeemerald-expansion/wiki).
 
 ## [follow_me](https://github.com/ghoulslash/pokeemerald/tree/follow_me)
-Maintainers: ghoulslash
+Maintainers: ghoulslash, Bivurnum
 
 ![](https://i.imgur.com/TiFG6Zb.gif) ![](https://i.imgur.com/IhjXL3B.gif) ![](https://i.imgur.com/jRnha2N.gif) ![](https://i.imgur.com/sHoHjxh.mp4)
 
@@ -71,7 +71,9 @@ Enables NPCs to follow you in the overworld.
 
 For more information, see this [Pokecommunity post](https://www.pokecommunity.com/showthread.php?t=432529).
 
-There are also updated branches for the more recent versions of pokeemerald ([follow-me](https://github.com/Bivurnum/pokeemerald/tree/follow-me)), as well as rh-hideout's pokeemerald-expansion 1.9+ ([follow-me-expansion](https://github.com/Bivurnum/pokeemerald-expansion/tree/follow-me)).
+Bivurnum has adapted updated branches for the more recent versions of pokeemerald ([follow-me](https://github.com/Bivurnum/pokeemerald/tree/follow-me)), as well as rh-hideout's pokeemerald-expansion 1.9+ ([follow-me-expansion](https://github.com/Bivurnum/pokeemerald-expansion/tree/follow-me)).
+
+A guide for the expansion version can be found [here](https://github.com/Bivurnum/decomps-resources/wiki/follow%E2%80%90me-for-pokeemerald%E2%80%90expansion).
 
 ## [sideways_stairs](https://github.com/ghoulslash/pokeemerald/tree/sideways_stairs)
 Maintainers: ghoulslash
