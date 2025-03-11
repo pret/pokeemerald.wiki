@@ -377,6 +377,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Add Walking Animations to All NPCs](https://github.com/pret/pokeemerald/wiki/Adding-Walking-Animations-to-All-NPCs)|⭐| <span title="Overworld">🌎</span>
 📄 [Make Ledge Jumps Check Collision](https://github.com/pret/pokeemerald/wiki/Make-Ledge-Jumps-Check-Collision)|⭐| <span title="Overworld">🌎</span>
 📄 [Make Mirage Island Check PC Pokémon](https://github.com/pret/pokeemerald/wiki/Make-Mirage-Island-Check-PC-Pok%C3%A9mon)|⭐| <span title="Overworld">🌎</span>
+📙 [Tileset Animation Tutorial](https://www.pokecommunity.com/threads/tile-inserting-animating-tutorial.422362/)|⭐| <span title="Overworld">🌎🎨</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
