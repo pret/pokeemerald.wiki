@@ -18,6 +18,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [Unbound Quest Menu](#Unbound-Quest-Menu)
 - [Experience Per Catch](#Experience-Per-Catch)
 - [QOL Field Moves](#QoL-Field-Moves)
+- [Fishing Minigame (Stardew Valley style)](#fishing-minigame)
 
 ## How to apply a feature branch
 
@@ -181,3 +182,11 @@ Thank you very much to Archie for their contribution. [Please read more about th
 
 
 Credits: psf, Pyredrid, NobodySociety, archie#5000
+
+## [Fishing Minigame](https://github.com/Bivurnum/pokeemerald/tree/fishing-minigame)
+Maintainers: Bivurnum
+
+This branch adds a custom minigame in the style of Stardew Valley's fishing game. It is highly customizable.  
+Documentation and merge instructions can be found [here](https://github.com/Bivurnum/decomps-resources/wiki/Fishing-Minigame-(Stardew-Valley-style)).
+
+![](https://github.com/Bivurnum/decomps-resources/blob/main/assets/gifs/fishing_minigame/fishing_game_ow_example.gif)
