@@ -5,6 +5,7 @@ This page will detail helpful or time-saving extensions to the existing scriptin
 - [applymoveplayer](#applymoveplayer)
 - [stepinplace](#stepinplace)
 - [stepinplaceplayer](#stepinplaceplayer)
+- [faceoriginaldir](#faceoriginaldir)
 - [turnplayer](#turnplayer)
 - [moncryscript](#moncryscript)
 - [emote](#emote)
@@ -173,6 +174,38 @@ This will emit:
 	waitmovement 0
 	@ separated for clarity
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+```
+
+## faceoriginaldir
+
+<sub><sup>Credits to Deokishisu.</sup></sub>
+The scripting macro, with commented description:
+```c
+	@ Calls Common_Movement_FaceOriginalDirection for provided localid.
+	@ If wait is left empty, then waitmovement 0 is emitted. If you don't want that
+	@ emitted (ex: multiple NPCs are moving at the same time), then provide any
+	@ argument for wait.
+	.macro faceoriginaldir localid:req, wait
+	applymovement \localid, Common_Movement_FaceOriginalDirection
+	.ifb \wait
+		waitmovement 0
+	.endif
+	.endm
+```
+This turns the `Common_Movement_FaceOriginalDirection` movement into a single command, and optionally builds-in `waitmovement 0` if the `wait` argument is not provided. If you don't want `waitmovement 0` to be emitted, provide any argument for `wait`.
+
+Example usages:
+```c
+	faceoriginaldir 1
+        @ separated for clarity
+        faceoriginaldir 3, 2
+```
+This will emit:
+```c
+	applymovement 1, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	@ separated for clarity
+	applymovement 3, Common_Movement_FaceOriginalDirection
 ```
 
 ## turnplayer
