@@ -177,8 +177,8 @@ This will emit:
 ```
 
 ## faceoriginaldir
-
 <sub><sup>Credits to Deokishisu.</sup></sub>
+
 The scripting macro, with commented description:
 ```c
 	@ Calls Common_Movement_FaceOriginalDirection for provided localid.
