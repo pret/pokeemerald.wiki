@@ -74,7 +74,7 @@ For more information, see this [Pokecommunity post](https://www.pokecommunity.co
 
 Bivurnum has adapted updated branches for the more recent versions of pokeemerald ([follow-me](https://github.com/Bivurnum/pokeemerald/tree/follow-me)), as well as rh-hideout's pokeemerald-expansion 1.9+ ([follow-me-expansion](https://github.com/Bivurnum/pokeemerald-expansion/tree/follow-me)).
 
-A guide for the expansion version can be found [here](https://github.com/Bivurnum/decomps-resources/wiki/follow%E2%80%90me-for-pokeemerald%E2%80%90expansion).
+A guide for the expansion version can be found [here](https://github.com/Bivurnum/decomps-resources/wiki/Follower-NPCs-for-pokeemerald%E2%80%90expansion).
 
 ## [sideways_stairs](https://github.com/ghoulslash/pokeemerald/tree/sideways_stairs)
 Maintainers: ghoulslash
