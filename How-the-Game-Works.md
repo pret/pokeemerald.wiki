@@ -5,5 +5,6 @@ What follows is a series of articles talking about how parts of the vanilla Poke
 - **[The Task System](Overview%E2%88%B6-The-Task-System)** - More in depth about tasks and how they're used.
 - **[The Party Menu](https://github.com/pret/pokeemerald/wiki/Overview:-The-Party-Menu)** - An overview of the menu that shows the player's party.
 - **[Items and their Effects](https://github.com/pret/pokeemerald/wiki/Overview:-Items-and-their-Effects)** - A look at items and their gameplay behaviors.
+- **[Latent Functions](https://github.com/pret/pokeemerald/wiki/Latent-Functions)** - Some game functions can be interrupted by game UI and other events, and have to wait for those to complete.
 - (TODO)
 
