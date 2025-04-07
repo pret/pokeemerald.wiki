@@ -132,7 +132,7 @@ We need to understand this stuff because `getexp`... doesn't work like that.
 
 ### How `getexp` works
 
-The `getexp` command has to do a *lot* of calculations, and Game Freak didn't want to lag the game, so they decided to split those calculations into six batches. The `getexp` command relies on a counter in order to know what batch it needs to run next. The counter is called `gBattleScripting.getexpState` in C, and `sGIVEEXP_STATE` in scripts: that's why we always have to run a `setbyte sGIVEEXP_STATE, 0` script command before we run `getexp`.
+The `getexp` command awards EXP to participants in a battle, one participant at a time. As part of this process, the command may trigger UI pop-ups that the player has to dismiss, and this means that the command needs to be programmed so that it can be interrupted (when a UI pop-up appears) and resumed later (when the pop-up is dismissed). To enable this, Game Freak split the `getexp` command's calculations into six batches, using a counter to know what batch it needs to run next. The counter is called `gBattleScripting.getexpState` in C, and `sGIVEEXP_STATE` in scripts: that's why we always have to run a `setbyte sGIVEEXP_STATE, 0` script command before we run `getexp`.
 
 Here's the clever trick: `getexp` doesn't increase `gBattlescriptCurrInstr` when it finishes, unless it's finished the sixth batch. So what ends up happening before that batch?
 
@@ -162,7 +162,7 @@ Here's the clever trick: `getexp` doesn't increase `gBattlescriptCurrInstr` when
 1. `Cmd_getexp` finishes running. We're finally free.
 1. The battle script engine wants to run the next command. Finally, it sees the command after `getexp`, which for our catch script is `trysetcaughtmondexflags`.
 
-So now that we know how `getexp` is structured, it'll be easier to read it. All the code is broken into a big `switch` statement that divides the code into these six batches, but since we know they're all going to run sequentially anyway (just not on the same frame), we can pretty much just ignore the `switch` and mentally read the whole `Cmd_getexp` function as one big chunk of code.
+Put simply: `getexp` runs repeatedly, once per frame, and does its job whenever it can. If it can't run on any given frame &mdash; if there's something in the way, like EXP-earning UI &mdash; then it'll just try again on the next frame. So now that we know how `getexp` is structured, it'll be easier to read it. All the code is broken into a big `switch` statement that divides the code into these six batches, but since we know they're all going to run sequentially anyway (just not on the same frame), we can pretty much just ignore the `switch` and mentally read the whole `Cmd_getexp` function as one big chunk of code.
 
 Try reading the code for `getexp` yourself. You don't have to understand it all; just skim it until you see something that looks related to music. The music IDs in this game have names that start with `MUS_`. Come back here when you spot it, or if you can't find it.
 
@@ -273,7 +273,7 @@ It's a script command. Battles use tons of scripting; the script commands are al
 
 ## Let's look at `drawlvlupbox`
 
-The `BattleScript_LevelUp` script in [`data/battle_scripts_1.s`](https://github.com/pret/pokeemerald/blob/master/data/battle_scripts_1.s) calls the `drawlvlupbox` function. The `Cmd_drawlvlupbox` function is very similar to `getexp`: it's another one of those commands that runs itself over and over in order to divide its work up across multiple frames. We can see that it sets a bunch of variables that look like `gBattle_BG2_Y`. I guess the battle engine checks these variables on every frame and uses them to decide where the four BG layers should be shifted to. It's probably meant as a way to let move animations easily manipulate graphics on the BG layers.
+The `BattleScript_LevelUp` script in [`data/battle_scripts_1.s`](https://github.com/pret/pokeemerald/blob/master/data/battle_scripts_1.s) calls the `drawlvlupbox` function. The `Cmd_drawlvlupbox` function is very similar to `getexp`: it's another one of those commands that runs over the course of multiple frames, as a way of dealing with interruptions such as game UI. We can see that it sets a bunch of variables that look like `gBattle_BG2_Y`. I guess the battle engine checks these variables on every frame and uses them to decide where the four BG layers should be shifted to. It's probably meant as a way to let move animations easily manipulate graphics on the BG layers.
 
 Why is `drawlvlupbox` shifting a BG layer, though, I wonder? Well, PRET left this handy-dandy code comment in `Cmd_drawlvlupbox`:
 
@@ -333,6 +333,67 @@ https://github.com/pret/pokeemerald/assets/831497/aa051a34-336a-4cac-b950-f57140
 
 It works! The music is correct, and we don't glitch out the Pokédex text! We've implemented catch EXP.
 
+There's just one more problem...
+
+## What happens if a Pokemon evolves from catch EXP?
+
+In this video, I have a Level 99 Magikarp that's just 1 EXP away from evolving. Let's catch a Pokemon to level it up, and see what happens after the battle.
+
+https://github.com/user-attachments/assets/b43830f3-9550-4964-98a9-2a81db8624da
+
+Oh no! Magikarp grew to Level 100, but it didn't evolve. I've forever missed my chance to get a Gyarados! But why did this happen? This problem's a little harder to find, but if we dig through code related to evolution, we'll eventually see that the evolution process is kicked off by the battle engine, when a battle ends. The code which handles it, in [`battle_main.c`](https://github.com/pret/pokeemerald/blob/master/src/battle_main.c), is part of the `FreeResetData_ReturnToOvOrDoEvolutions` function, which looks like this:
+
+```c
+static void FreeResetData_ReturnToOvOrDoEvolutions(void)
+{
+    if (!gPaletteFade.active)
+    {
+        ResetSpriteData();
+        if (gLeveledUpInBattle == 0 || gBattleOutcome != B_OUTCOME_WON)
+        {
+            gBattleMainFunc = ReturnFromBattleToOverworld;
+            return;
+        }
+        else
+        {
+            gBattleMainFunc = TryEvolvePokemon;
+        }
+    }
+
+    FreeAllWindowBuffers();
+    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
+    {
+        FreeMonSpritesGfx();
+        FreeBattleResources();
+        FreeBattleSpritesData();
+    }
+}
+```
+
+The key thing to focus on is this: if no Pokemon leveled up during the battle, or if the battle outcome isn't `B_OUTCOME_WON`, then we progress directly to the overworld. The battle engine only kicks off the evolution checks and processes if at least one Pokemon leveled up *and* the battle outcome is `B_OUTCOME_WON`. My Magikarp leveled up, so maybe the problem is the battle outcome. Sure enough, those are defined in [`constants/battle.h`](https://github.com/pret/pokeemerald/blob/master/include/constants/battle.h), and there's a separate outcome for ending a battle by catching a Wild Pokemon: `B_OUTCOME_CAUGHT`.
+
+Let's change the function to check for that:
+
+```diff
+static void FreeResetData_ReturnToOvOrDoEvolutions(void)
+{
+    if (!gPaletteFade.active)
+    {
+        ResetSpriteData();
+-        if (gLeveledUpInBattle == 0 || gBattleOutcome != B_OUTCOME_WON)
++        if (gLeveledUpInBattle == 0 || (gBattleOutcome != B_OUTCOME_WON && gBattleOutcome != B_OUTCOME_CAUGHT))
+        {
+            gBattleMainFunc = ReturnFromBattleToOverworld;
+            return;
+        }
+```
+
+If we test that change, here's what we see:
+
+https://github.com/user-attachments/assets/81b8d3e7-0c4b-4e70-8244-283d973d25e7
+
+The bug is fixed! Pokemon that level up from catch EXP can now evolve.
+
 It took some digging, but we didn't actually have to change a lot of code. Let's recap...
 
 
@@ -390,4 +451,20 @@ In `Cmd_displaydexinfo` in `src/battle_script_commands.c`:
             gBattleCommunication[0]++;
         }
         break;
+```
+
+In `FreeResetData_ReturnToOvOrDoEvolutions` near the end of [`battle_main.c`](https://github.com/pret/pokeemerald/blob/master/src/battle_main.c):
+
+```diff
+static void FreeResetData_ReturnToOvOrDoEvolutions(void)
+{
+    if (!gPaletteFade.active)
+    {
+        ResetSpriteData();
+-        if (gLeveledUpInBattle == 0 || gBattleOutcome != B_OUTCOME_WON)
++        if (gLeveledUpInBattle == 0 || (gBattleOutcome != B_OUTCOME_WON && gBattleOutcome != B_OUTCOME_CAUGHT))
+        {
+            gBattleMainFunc = ReturnFromBattleToOverworld;
+            return;
+        }
 ```
