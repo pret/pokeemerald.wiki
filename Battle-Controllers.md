@@ -20,9 +20,7 @@ The following battle controllers exist:
 * The opponent NPC
 * The opponent player
 * The player's past actions in a recorded battle
-* The player's past link opponent in a recorded battle[^no-recorded-npc-controller]
-
-[^no-recorded-npc-controller]: There is no controller for recorded NPC opponents or allies; the NPC opponent controller is used. The NPC AI may be deterministic, or it may take recorded battle data into account on its own without needing an entire separate controller.
+* The player's past link opponent in a recorded battle<sup><a name="footnote-src-no-recorded-npc-controller" href="#footnote-no-recorded-npc-controller">[1]</a></sup>
 
 ## Control flow
 
@@ -108,7 +106,7 @@ The `gBattleBufferA[gActiveBattler]` buffer is laid out as follows:
 | 1 | `u8` | A request ID: one of the `REQUEST_` constants in [`battle_controllers.h`](https://github.com/pret/pokeemerald/tree/master/include/battle_controllers.h). |
 | 2 | `u8` | Either zero, indicating that `gActiveBattler` is the Pokémon to access, or a bitmask indicating which party member(s) of `gActiveBattler`'s party to access. The vanilla implementation will hit a buffer overflow if retrieving data for more than two Pokémon simultaneously. |
 
-Send your response by calling `BtlController_EmitDataTransfer(BUFFER_B, size, data)`. Multi-byte fields are encoded as little-endian. Fields use the smallest number of bytes possible (e.g. three bytes for the Pokémon's OT ID). Use the local-player controller implementation as a reference.[^getmondata-buffer]
+Send your response by calling `BtlController_EmitDataTransfer(BUFFER_B, size, data)`. Multi-byte fields are encoded as little-endian. Fields use the smallest number of bytes possible (e.g. three bytes for the Pokémon's OT ID). Use the local-player controller implementation as a reference.
 
 For completeness' sake, here's a list of places that can emit this message:
 
@@ -237,13 +235,11 @@ Choose an item (or PokeBlock) to use by calling `BtlController_EmitOneReturnValu
 
 Note that the battle engine doesn't appear to be fully responsible for *actually using* the item:
 
-* When the local player chooses to use an item, the item use callback[^item-use-callback], if one exists, is invoked as part of the item selection process, before the item ID is sent to the battle system: the effects of the item are applied before the battle system ever gets a chance to know what's happened, and the battle system isn't specifically told what those effects were. This, it seems, is why items aren't usable in Link Battles: all item effects are designed to run locally, with no provisions made to let them synch.
+* When the local player chooses to use an item, the item use callback<sup><a name="footnote-src-item-use-callback" href="#footnote-item-use-callback">[2]</a></sup>, if one exists, is invoked as part of the item selection process, before the item ID is sent to the battle system: the effects of the item are applied before the battle system ever gets a chance to know what's happened, and the battle system isn't specifically told what those effects were. This, it seems, is why items aren't usable in Link Battles: all item effects are designed to run locally, with no provisions made to let them synch.
 
   That said, there are some items that are specifically designed to integrate into the battle system exclusively, such as Poke Balls, Poke Dolls, Fluffy Tails, and so on. These are handled by `HandleAction_UseItem`, defined in [`battle_util.c`](https://github.com/pret/pokeemerald/tree/master/src/battle_util.c). That function relies on `gLastUsedItem` to know what item the controller chose.
 
 * When an NPC chooses to use an item, it sets flags in `gBattleStruct->AI_itemFlags` indicating the effect that the item will have, and it consumes the item. These flags are then acted upon by `HandleAction_UseItem` in order to actually apply the item's effects... indirectly, of course: it invokes a battle script based on what kind of effect the item will have, and the `useitemonopponent` script command actually applies the item's effects by way of a call to `PokemonUseItemEffects`.
-
-[^item-use-callback]: An example of an item use callback is `ItemUseCB_Medicine`, defined in [`party_menu.c`](https://github.com/pret/pokeemerald/tree/master/src/party_menu.c). This callback is invoked as part of the Party Menu's tasks, after `gSpecialVar_ItemId` has already been set to the target item, and is responsible for checking whether a medicine item is usable, for actually executing the item's effect (by way of a call to `ExecuteTableBasedItemEffect`, which wraps `PokemonUseItemEffects`, which is what NPC items ultimately call down into as well), and for removing the item from the player's bag if it's single-use. `ItemUseCB_Medicine` makes no attempt whatsoever to communicate with the battle system, nor to leave any log of what actions it took (i.e. whether it consumed and applied the item).
 
 ### `CONTROLLER_CHOOSEPOKEMON`
 The controller responded to `CHOOSEACTION` by deciding to switch Pokémon, so now it has to pick a Pokémon to send out. Alternatively, the controller can cancel and return to choosing an action.
@@ -331,9 +327,7 @@ At the start of a battle, the background art slides into view. This command kick
 
 The `gBattleBufferA[gActiveBattler][1]` byte is a terrain ID &mdash; one of the `BATTLE_TERRAIN_` constants from [`constants/battle.h`](https://github.com/pret/pokeemerald/tree/master/include/constants/battle.h).
 
-All controllers should[^introslide-no-data] handle this the same way: pass the terrain ID as an argument to `HandleIntroSlide` (from [`battle_anim.h`](https://github.com/pret/pokeemerald/tree/master/include/battle_anim.h)); then `gIntroSlideFlags |= 1`; then finish handling the command. The battle engine emits this command toward the battler at position 0 on the field without caring what controller will end up receiving it (see `BattleIntroPrepareBackgroundSlide` in [`battle_main.c`](https://github.com/pret/pokeemerald/tree/master/src/battle_main.c)).
-
-[^introslide-no-data]: If you want to experiment and try to implement something new, then go nuts, but be aware: your controller *must not* respond with any data. The battle intro uses `CONTROLLER_GETMONDATA` to load data for the four Pokémon initially on the battlefield, but doesn't bother to read that data until after `CONTROLLER_INTROSLIDE` has been handled. Responding to this message will overwrite your prior response to the `CONTROLLER_GETMONDATA` message, causing the battle engine to initialize `gBattleMons` with corrupt data.
+All controllers should<sup><a name="footnote-src-introslide-no-data" href="#footnote-introslide-no-data">[3]</a></sup> handle this the same way: pass the terrain ID as an argument to `HandleIntroSlide` (from [`battle_anim.h`](https://github.com/pret/pokeemerald/tree/master/include/battle_anim.h)); then `gIntroSlideFlags |= 1`; then finish handling the command. The battle engine emits this command toward the battler at position 0 on the field without caring what controller will end up receiving it (see `BattleIntroPrepareBackgroundSlide` in [`battle_main.c`](https://github.com/pret/pokeemerald/tree/master/src/battle_main.c)).
 
 It's not clear to me why controllers are tasked with handling this, since it's not per-battler state. Maybe, at one point, Game Freak had intended for each battler to have their own background art? That would've made sense for situations like the player standing on grass and fishing up a Wild Pokémon. Getting that to work would probably require completely retooling how the background terrain art is implemented, though.
 
@@ -355,3 +349,16 @@ Your controller should call `RecordedBattle_RecordAllBattlerData(&gBattleBufferA
 | `LINK_STANDBY_MSG_ONLY` | Check if the current battle is a Link Battle, and only if so, display the "Link standby..." battle string. |
 | `LINK_STANDBY_STOP_BOUNCE_ONLY` | Perform the same actions as you would for `CONTROLLER_ENDBOUNCE`. |
 | `LINK_STANDBY_MSG_STOP_BOUNCE` | Perform both of the above two actions. |
+
+----
+
+## Footnotes
+
+<!-- GitHub Markdown supports footnotes... EXCEPT on wiki pages. -->
+
+<a name="footnote-no-recorded-npc-controller"></a>**[1]** There is no controller for recorded NPC opponents or allies; the NPC opponent controller is used. The NPC AI may be deterministic, or it may take recorded battle data into account on its own without needing an entire separate controller. [↩](#footnote-src-no-recorded-npc-controller)
+
+<a name="footnote-item-use-callback"></a>**[2]** An example of an item use callback is `ItemUseCB_Medicine`, defined in [`party_menu.c`](https://github.com/pret/pokeemerald/tree/master/src/party_menu.c). This callback is invoked as part of the Party Menu's tasks, after `gSpecialVar_ItemId` has already been set to the target item, and is responsible for checking whether a medicine item is usable, for actually executing the item's effect (by way of a call to `ExecuteTableBasedItemEffect`, which wraps `PokemonUseItemEffects`, which is what NPC items ultimately call down into as well), and for removing the item from the player's bag if it's single-use. `ItemUseCB_Medicine` makes no attempt whatsoever to communicate with the battle system, nor to leave any log of what actions it took (i.e. whether it consumed and applied the item). [↩](#footnote-src-item-use-callback)
+
+<a name="footnote-introslide-no-data"></a>**[3]** If you want to experiment and try to implement something new, then go nuts, but be aware: your controller *must not* respond with any data. The battle intro uses `CONTROLLER_GETMONDATA` to load data for the four Pokémon initially on the battlefield, but doesn't bother to read that data until after `CONTROLLER_INTROSLIDE` has been handled. Responding to this message will overwrite your prior response to the `CONTROLLER_GETMONDATA` message, causing the battle engine to initialize `gBattleMons` with corrupt data. [↩](#footnote-src-introslide-no-data)
+
