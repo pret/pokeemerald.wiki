@@ -39,7 +39,7 @@ Here is what Lucas had to say about it:
 
 ## Credits
 * Tutorial by Archie (with help from GriffinR and inspired by Dragonfly)
-* Python Script by Archie ~~and ChatGPT for lazy boilerplate~~
+* Python Script by Archie
 * Porymap Compatibility Already Existed From The Awesome Dev Team
 
 
