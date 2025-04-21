@@ -86,6 +86,8 @@ const struct SpriteFrameImage gObjectEventPicTable_Example[] = {
 If the frames in your sprite sheet are in a different order to the example shown above, then this table will need re-arranging.
 ## 5. Adding a new ObjectEventGraphicsInfo entry
 Within **src/data/object_events/object_event_graphics_info.h**, add a new entry for your overworld.
+
+Note for pokeemerald-expansion users: `disableReflectionPaletteLoad` has been replaced by `compressed`. It's best to just leave it as `FALSE`.
 ```c
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Example = { 
     .tileTag = 0xFFFF,
