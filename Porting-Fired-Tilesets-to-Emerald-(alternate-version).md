@@ -71,3 +71,5 @@ Download this repository: https://github.com/ExpoSeed/pokeemerald/tree/frlg-tile
 Next, copy and paste the files from data/tilesets/secondary from ExpoSeed's repository into your own.
 
 That's all! Hope this helps!
+
+Note: if things still look corrupted, run `make clean` and then `make -j` in Ubuntu to see your changes in-game.
