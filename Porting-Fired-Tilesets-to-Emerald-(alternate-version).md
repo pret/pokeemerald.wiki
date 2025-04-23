@@ -11,7 +11,8 @@ Go to `include/fieldmap.h` and change both `NUM_TILES_IN_PRIMARY` and `NUM_METAT
 # src/data/tilesets
 Go to `src/data/tilesets` and open `graphics.h`. Make a new entry at the bottom of the file. In this instance I will use the tileset for Pallet Town.
 
-`const u16 gTilesetPalettes_PalletTown[][16] =
+```
+const u16 gTilesetPalettes_PalletTown[][16] =
 {
     INCBIN_U16("data/tilesets/secondary/pallet_town/palettes/00.gbapal"),
     INCBIN_U16("data/tilesets/secondary/pallet_town/palettes/01.gbapal"),
@@ -30,21 +31,24 @@ Go to `src/data/tilesets` and open `graphics.h`. Make a new entry at the bottom 
     INCBIN_U16("data/tilesets/secondary/pallet_town/palettes/14.gbapal"),
     INCBIN_U16("data/tilesets/secondary/pallet_town/palettes/15.gbapal"),
 };
-`
+```
 
 Add this line directly underneath the lines of code you just pasted:
-`const u32 gTilesetTiles_PalletTown[] = INCBIN_U32("data/tilesets/secondary/pallet_town/tiles.4bpp.lz");`
+
+```const u32 gTilesetTiles_PalletTown[] = INCBIN_U32("data/tilesets/secondary/pallet_town/tiles.4bpp.lz");```
 
 Next, open up `metatiles.h`.
 Paste the code at the bottom (replace as necessary)
 
-`const u16 gMetatiles_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatiles.bin");
-const u16 gMetatileAttributes_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatile_attributes.bin");`
+```const u16 gMetatiles_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatiles.bin");
+const u16 gMetatileAttributes_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatile_attributes.bin");
+```
 
 Next, go into `headers.h`.
 Paste this code on the bottom:
 
-`const struct Tileset gTileset_PalletTown =
+```
+const struct Tileset gTileset_PalletTown =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
@@ -53,7 +57,8 @@ Paste this code on the bottom:
     .metatiles = gMetatiles_PalletTown,
     .metatileAttributes = gMetatileAttributes_PalletTown,
     .callback = NULL,
-};`
+};
+```
 
 # data/tilesets/secondary
 (This works for data/tilesets/primary too, this part is easy.)
