@@ -55,4 +55,13 @@ Paste this code on the bottom:
     .callback = NULL,
 };`
 
+# data/tilesets/secondary
+(This works for data/tilesets/primary too, this part is easy.)
+
+(WARNING: For the tilesets to work in-game, you will have to repeat all the above steps until you have all the tilesets named. If you do not define the names in the game's code, the game WILL NOT be able to read them and you CANNOT use them in porymap!!!)
+
+Download this repository: https://github.com/ExpoSeed/pokeemerald/tree/frlg-tilesets
+
+Next, copy and paste the files from data/tilesets/secondary from ExpoSeed's repository into your own.
+
 That's all! Hope this helps!
