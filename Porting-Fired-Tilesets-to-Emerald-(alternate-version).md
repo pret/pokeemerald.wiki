@@ -40,7 +40,8 @@ Add this line directly underneath the lines of code you just pasted:
 Next, open up `metatiles.h`.
 Paste the code at the bottom (replace as necessary)
 
-```const u16 gMetatiles_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatiles.bin");
+```
+const u16 gMetatiles_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatiles.bin");
 const u16 gMetatileAttributes_PalletTown[] = INCBIN_U16("data/tilesets/secondary/pallet_town/metatile_attributes.bin");
 ```
 
