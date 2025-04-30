@@ -17,6 +17,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [Improved RNG](#Improved-RNG)
 - [Unbound Quest Menu](#Unbound-Quest-Menu)
 - [Experience Per Catch](#Experience-Per-Catch)
+- [Multiple Abilities](#Multiple-Abilities)
 - [QOL Field Moves](#QoL-Field-Moves)
 - [Fishing Minigame (Stardew Valley style)](#fishing-minigame)
 
@@ -169,6 +170,15 @@ This feature branch implements a feature introduced in Pokémon X/Y into Pokeeme
 It's worth pointing out that this implementation is slightly different than the one presented in [this tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-Catch-EXP).
 
 Credits: DizzyEggg, ROM Hacking Hideout, Lunos
+
+## [Multiple Abilities](https://github.com/bassforte123/pokeemerald-complete/tree/Trait-System)
+Maintainers: Bassforte
+
+This feature branch for Expansion allows multiple abilities to be assigned to each pokemon.  Includes a spreadsheet for organization and to auto generate the related custom code lines.
+
+![](https://github.com/user-attachments/assets/b8a08ca3-6b1e-4093-87b0-c1fffe214050)
+
+Credits: Bassforte, ROM Hacking Hideout
 
 ## [QoL Field Moves](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves)
 Maintainers: psf
