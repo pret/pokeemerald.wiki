@@ -299,7 +299,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Dynamic Trade Names](https://github.com/pret/pokeemerald/wiki/Dynamic-Trade-Names)|⭐|<span title="Script">📝</span>
 📄 [Copy Metatile IDs Other Map](https://github.com/pret/pokeemerald/wiki/Set-Metatile-IDs-From-Another-Map)|⭐|<span title="Script">📝</span>
 📄 [Ability Switcher via special](https://github.com/pret/pokeemerald/wiki/Ability-Switcher-via-special)|⭐|<span title="Script">📝</span>
-📄 [Generate random nicknames on each Pokemon naming screen](https://github.com/CharlesAverill/pokefirered/wiki/Generate-random-nicknames-on-each-Pokemon-naming-screen)|⭐|<span title="Script">📝</span>
+📄 [Generate random nicknames on each Pokemon naming screen (FireRed)](https://github.com/CharlesAverill/pokefirered/wiki/Generate-random-nicknames-on-each-Pokemon-naming-screen)|⭐|<span title="Script">📝</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
