@@ -37,7 +37,7 @@ JASC-PAL
 255 255 255
 213 213 205
 ```
-## 2. In `battle.h` efine the Window IDs that are about to be added:  
+## 2. In `include/constants/battle.h` efine the Window IDs that are about to be added:  
 ```diff
 #define B_WIN_VS_MULTI_PLAYER_4  20
 #define B_WIN_VS_OUTCOME_DRAW    21
