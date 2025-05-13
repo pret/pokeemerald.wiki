@@ -125,7 +125,7 @@ In `item_use.c`, define what happens when you select the cleanse tag:
 
 ```
 
-Make that newly togge-able flag affect the encounter rate in `wild_enocunters.c`:
+Make that newly togge-able flag affect the encounter rate in `wild_encounters.c`:
 ```diff
 #include "constants/weather.h"
 #include "constants/flags.h"
