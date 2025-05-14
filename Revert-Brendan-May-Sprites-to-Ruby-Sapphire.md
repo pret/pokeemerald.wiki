@@ -1,6 +1,6 @@
-This tutorial is out-of-date.
+<big>This tutorial is out-of-date.</big>
 
-[spoiler]This tutorial will show you how to change the sprites of Brendan and May so that they match their Ruby and Sapphire sprites (I refer to this as de-greening the sprites)
+<small>This tutorial will show you how to change the sprites of Brendan and May so that they match their Ruby and Sapphire sprites (I refer to this as de-greening the sprites)
 
 * [Obtaining the necessary sprites](#1-obtaining-the-necessary-sprites)
 * [Hot-swapping the sprites](#2-hot-swapping-the-sprites)
@@ -84,4 +84,4 @@ with:
 + const u32 gObjectEventPic_MayRunning[] = INCBIN_U32("graphics/object_events/pics/people/ruby_sapphire_may/running.4bpp");
 ```
 
-Make sure to build and compile to test in game.[/spoiler]
+Make sure to build and compile to test in game.</small>
