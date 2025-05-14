@@ -414,7 +414,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Fixing the aspect ratio of the Pokémon logo on the title screen](https://github.com/pret/pokeemerald/wiki/Fixing-the-aspect-ratio-of-the-Pok%C3%A9mon-logo-on-the-title-screen)|⭐|<span title="GFX">🎨</span>
 📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="GFX">🎨</span>
 📄 [Changing the Battle Music Depending on the Opponent](https://github.com/pret/pokeemerald/wiki/Changing-the-Battle-Music-Depending-on-the-Opponent)|⭐|<span title="GFX">🎨</span>
-📄[Revert Brendan/May Sprites to Ruby/Sapphire](https://github.com/pret/pokeemerald/wiki/Revert-Brendan-May-Sprites-to-Ruby-Sapphire)|⭐|<span title="GFX">🎨</span>
 📄[Adding the Map Preview Screens from FRLG](https://github.com/Bivurnum/decomps-resources/wiki/FRLG-Map-Previews)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 📄[Expanding the Total Metatile Count to 4096](https://github.com/pret/pokeemerald/wiki/Expanding-The-Metatile-Count)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 📄[Removing the Animation Affines](https://github.com/pret/pokeemerald/wiki/Removing-the-Animation-Affines)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
