@@ -11,7 +11,7 @@ to the end of the list.
 
 ## Setting the Trainer Class Display Name
 We will want to see the class name in game, so let's do that here.
-Open src/data/text/trainer_class_names.h. Add a new entry to the gTrainerClassNames array for your trainer. For the King trainer class, I'll add the following to the end of the array:
+Open src/data/text/trainer_class_names.h. (If you're using newer versions of pokeemerald-expansion, this is found in `src/battle_main.c`). Add a new entry to the gTrainerClassNames array for your trainer. For the King trainer class, I'll add the following to the end of the array:
 `[TRAINER_CLASS_KING] = _("{PKMN} KING"),`
 The value of the name cannot be longer than 13 characters by default!
 
