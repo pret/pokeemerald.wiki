@@ -212,7 +212,7 @@ We'll make this same change to line 90 of "/include/battle_main.h". This line de
 + extern const u8 gTypeEffectiveness[339];
 ```
 
-With that, a new Type has been successfully added to the game. This Type can now be added to moves and Pokémon via "/src/data/battle_moves.h" and "/src/data/pokemon/base_stats.h" as desired. For this tutorial, we'll make Treecko a Fairy/Grass-Type Pokémon, Zigzagoon a Dragon-Type Pokémon, and make Pound a Fairy move.
+With that, a new Type has been successfully added to the game. This Type can now be added to moves and Pokémon via `/src/data/battle_moves.h` and `/src/data/pokemon/species_info.h` as desired. For this tutorial, we'll make Treecko a Fairy/Grass-Type Pokémon, Zigzagoon a Dragon-Type Pokémon, and make Pound a Fairy move.
 
 ```diff
     [SPECIES_TREECKO] =
