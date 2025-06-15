@@ -48,6 +48,6 @@ If everything goes right, the make process will throw no errors and you'll see s
 
 ![Overworld](https://i.imgur.com/BARZSFU.png)
 ![Intro text](https://i.imgur.com/oksqfLa.png)
-[https://i.imgur.com/yF4wme8.png](Battle intro)
+![Battle intro](https://i.imgur.com/yF4wme8.png)
 
 And voila! Up to four trainers seemingly created out of thin air!
