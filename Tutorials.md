@@ -458,6 +458,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Improving Switching AI #2](https://www.pokecommunity.com/showpost.php?p=10264391)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Fix AI's Switch In Battle](https://github.com/pret/pokeemerald/wiki/Fix-AI's-Switch-In-Battle)|⭐|<span title="Bugfix">🐛</span><span title="Battle">⚔</span>
 📄 [How to Create a New Regular Trainer Battle](https://github.com/pret/pokeemerald/wiki/How-to-create-a-new-regular-trainer-battle)|⭐⭐|<span title="Battle">⚔</span>
+📄 [Repurposing the Link Battle placeholders](https://github.com/pret/pokeemerald/wiki/Repurposing-the-Link-Battle-placeholders)|⭐⭐|<span title="Battle">⚔</span>
 📄 [How to add a new Pokémon species](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pok%C3%A9mon-species)|⭐⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Smogon Stats](https://www.pokecommunity.com/showpost.php?p=10511734)|⭐|<span title="Battle">⚔</span>
 📄 [Raise Catch Odds by Pressing B As Ball Shakes](https://github.com/pret/pokeemerald/wiki/Raise-Odds-of-Catching-a-Pokemon-by-Pressing-B-When-the-Ball-Shakes)|⭐⭐|<span title="Battle">⚔</span><span title="Script">📝</span>
