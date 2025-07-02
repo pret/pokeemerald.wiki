@@ -418,6 +418,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄[Expanding the Total Metatile Count to 4096](https://github.com/pret/pokeemerald/wiki/Expanding-The-Metatile-Count)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 📄[Removing the Animation Affines](https://github.com/pret/pokeemerald/wiki/Removing-the-Animation-Affines)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 📄[Title Screen Easy Fade Colors](https://github.com/Bivurnum/decomps-resources/wiki/Title-Screen-Easy-Fade-Colors)|⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
+📄[80x80 Sprites](https://github.com/pret/pokeemerald/wiki/80x80-Sprites)|⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 
 [⬆️ Back to the top](#list)
 
