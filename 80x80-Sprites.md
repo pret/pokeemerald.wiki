@@ -303,7 +303,7 @@ void HandleBigSpriteCommand(char *inputPath, char *outputPath, int argc UNUSED, 
 
 **How to Use:**
 
-In `struct CommandHandler handlers[]` in `int main` in tools/gbagfx/main.c, add `{ "4bpp", "4bpp", HandleGbaToPngCommand },` and `{ "8bpp", "8bpp", HandleBigSpriteCommand },` so that you can do `gbagfx pic.4bpp pic.4bpp` or `gbagfx pic.8bpp pic.8bpp` in command line to convert from a normal pic to the format used for a sprite stitch in the code.
+In `struct CommandHandler handlers[]` in `int main` in tools/gbagfx/main.c, add `{ "8bpp", "8bpp", HandleBigSpriteCommand },` so that you can do `gbagfx pic.8bpp pic.8bpp` in command line to convert from a normal pic to the format used for a sprite stitch in the code.
 
 In `WriteTileImage` in tools/gbagfx/gfx.c, replace case 4 with:
 ```c
@@ -317,6 +317,6 @@ In `WriteTileImage` in tools/gbagfx/gfx.c, replace case 4 with:
 		break;
 ```
 
-This will allow you to perform the 4bpp sprite reformatting function.
+This will allow you to perform `gbagfx pic.png pic.4bpp` (the 4bpp sprite reformatting function).
 
 Now, all you have to do is use it like CreateSprite on a SpriteTemplate (`SPRITE_SHAPE(64x64)` and `SPRITE_SIZE(64x64)`, still) and, if you've performed the gbagfx conversion, it should turn out properly.
