@@ -367,8 +367,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [All Trees Permanently Get Cut](https://github.com/pret/pokeemerald/wiki/All-Trees-Permanently-Get-Cut)|⭐| <span title="Overworld">🌎</span>
 📄 [Name Rater Allows Traded Pokemon to be Renamed](https://github.com/pret/pokeemerald/wiki/Name-Rater-Allows-Traded-Pokemon-to-be-Renamed)|⭐| <span title="Overworld">🌎</span>
 📄 [Nuzlocke Challenge](https://github.com/pret/pokeemerald/wiki/Add-Nuzlocke-Challenge)|⭐⭐⭐| <span title="Overworld">🌎</span> <span title="UI">📋</span> <span title="Battle">⚔</span><span title="Script">📝</span>
-📄 [Add Difficulty Mode](https://github.com/pret/pokeemerald/wiki/Add-Difficulty-Mode)|⭐| <span title="Overworld">🌎</span> <span title="UI">📋</span> <span title="Battle">⚔</span><span title="Script">📝</span>
-📄 [Change Trainer Parties Depending on Difficulty (Easy/Challenge mode)](https://github.com/pret/pokeemerald/wiki/Change-Enemy-Trainer-Parties-Depending-on-Difficulty)|⭐⭐| <span title="UI">📋</span> <span title="Battle">⚔</span>  
+📄 [Add Difficulty Mode](https://github.com/pret/pokeemerald/wiki/Add-Difficulty-Mode)|⭐| <span title="Overworld">🌎</span> <span title="UI">📋</span> <span title="Battle">⚔</span><span title="Script">📝</span><span title="RHH">🧬</span>
+📄 [Change Trainer Parties Depending on Difficulty (Easy/Challenge mode)](https://github.com/pret/pokeemerald/wiki/Change-Enemy-Trainer-Parties-Depending-on-Difficulty)|⭐⭐| <span title="UI">📋</span> <span title="Battle">⚔</span> <span title="RHH">🧬</span> 
 📄 [How to delete a map](https://github.com/pret/pokeemerald/wiki/How-to-delete-a-map)|⭐⭐| <span title="Overworld">🌎</span>
 📄 [Ability to Create Multiple Secret Bases](https://github.com/pret/pokeemerald/wiki/Make-Multiple-Secret-Bases)|⭐| <span title="Overworld">🌎</span>
 📙 [New Mapsec / Map PopUp](https://www.pokecommunity.com/showthread.php?t=433496)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
