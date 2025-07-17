@@ -427,7 +427,7 @@ Anything involving battles, such as stats, attacks, encounters, etc.
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
-📄 [Change Time-Based Evolution Times](https://github.com/pret/pokeemerald/wiki/Change-Time-Based-Evolution-Times)|⭐⭐⭐|<span title="Battle">⚔</span><span title="Code">💻</span>
+📄 [Change Time-Based Evolution Times](https://github.com/pret/pokeemerald/wiki/Change-Time-Based-Evolution-Times)|⭐|<span title="Battle">⚔</span><span title="Code">💻</span>
 📄 [Remove badge boosts](https://github.com/pret/pokeemerald/wiki/Remove-badge-boosts)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Set a Trainer's Pokémon's abilities](https://www.pokecommunity.com/showpost.php?p=10127338)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Make eggs hatch at level 1 instead of 5](https://www.pokecommunity.com/showpost.php?p=10154622)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
