@@ -9,5 +9,6 @@ What follows is a series of articles talking about how parts of the vanilla Poke
 - **[How Menus Work](https://github.com/pret/pokeemerald/wiki/How-Menus-Work-%E2%80%90-Index)** - A three-part deep dive into how the game's menus are coded.
 - **The Battle Engine**
   - **[Battle Controllers](https://github.com/pret/pokeemerald/wiki/Battle-Controllers)** - The system that the battle engine uses to receive input from players and NPC AIs.
+- **[Roamers](https://github.com/pret/pokeemerald/wiki/Roamers)** - A look at the movement algorithm for roaming Pokemon.
 - (TODO)
 
