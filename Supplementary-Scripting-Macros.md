@@ -51,18 +51,18 @@ This will emit:
 
 The scripting macro, with commented description:
 ```c
-	@ applymovement with OBJ_EVENT_ID_PLAYER as the localid and a built-in waitmovement 0.
+	@ applymovement with LOCALID_PLAYER as the localid and a built-in waitmovement 0.
 	@ If wait is not provided, then waitmovement 0 is emitted.
 	@ If you don't want that emitted (ex: the player and another NPC are moving
 	@ at the same time), then provide any argument for wait.
 	.macro applymoveplayer movements:req, wait, map
-	applymovement OBJ_EVENT_ID_PLAYER, \movements, \map
+	applymovement LOCALID_PLAYER, \movements, \map
 	.ifb \wait
 		waitmovement 0
 	.endif
 	.endm
 ```
-This is the aforementioned `applymove` specifically for the player. This prevents having to type `OBJ_EVENT_ID_PLAYER`. If `wait` is not supplied, `waitmovement 0` is emitted. *Unlike* `applymove`, if `wait` *is* supplied, no `waitmovement` command is emitted.
+This is the aforementioned `applymove` specifically for the player. This prevents having to type `LOCALID_PLAYER`. If `wait` is not supplied, `waitmovement 0` is emitted. *Unlike* `applymove`, if `wait` *is* supplied, no `waitmovement` command is emitted.
 
 Example usages:
 ```c
@@ -72,10 +72,10 @@ Example usages:
 ```
 This will emit:
 ```c
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	@ separated for clarity
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 ```
 
 ## stepinplace
@@ -138,29 +138,29 @@ The scripting macro, with commented description:
 	@ argument for wait.
 	.macro stepinplaceplayer direction:req, wait
 	.if \direction == DIR_NORTH
-		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+		applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 		.ifb \wait
 			waitmovement 0
 		.endif
 	.elseif \direction == DIR_SOUTH
-		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+		applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 		.ifb \wait
 			waitmovement 0
 		.endif
 	.elseif \direction == DIR_WEST
-		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+		applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 		.ifb \wait
 			waitmovement 0
 		.endif
 	.elseif \direction == DIR_EAST
-		applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+		applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 		.ifb \wait
 			waitmovement 0
 		.endif
 	.endif
 	.endm
 ```
-This is the aforementioned `stepinplace` specifically for the player. This prevents having to type `OBJ_EVENT_ID_PLAYER`.
+This is the aforementioned `stepinplace` specifically for the player. This prevents having to type `LOCALID_PLAYER`.
 
 Example usages:
 ```c
@@ -170,10 +170,10 @@ Example usages:
 ```
 This will emit:
 ```c
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	@ separated for clarity
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 ```
 
 ## faceoriginaldir
@@ -213,12 +213,12 @@ This will emit:
 
 The scripting macro, with commented description:
 ```c
-	@ alias of turnobject with OBJ_EVENT_ID_PLAYER as the localid argument
+	@ alias of turnobject with LOCALID_PLAYER as the localid argument
 	.macro turnplayer direction:req
-	turnobject OBJ_EVENT_ID_PLAYER, \direction
+	turnobject LOCALID_PLAYER, \direction
 	.endm
 ```
-This is a `turnobject` command specifically for the player. This prevents having to type `OBJ_EVENT_ID_PLAYER`.
+This is a `turnobject` command specifically for the player. This prevents having to type `LOCALID_PLAYER`.
 
 Example usage:
 ```c
@@ -226,7 +226,7 @@ Example usage:
 ```
 This will emit:
 ```c 
-	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	turnobject LOCALID_PLAYER, DIR_NORTH
 ```
 
 ## moncryscript
