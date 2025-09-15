@@ -66,7 +66,7 @@ This is the aforementioned `applymove` specifically for the player. This prevent
 
 Example usages:
 ```c
-	applymoveplayer Common_Movement_WalkInPlaceFasterRight
+        applymoveplayer Common_Movement_WalkInPlaceFasterRight
         @ separated for clarity
         applymoveplayer Common_Movement_WalkInPlaceFasterLeft, 1
 ```
