@@ -34,8 +34,8 @@ This is `applymovement` but with `waitmovement` built-in. `applymove` is also sh
 Example usages:
 ```c
 	applymove 4, Common_Movement_Delay48
-        @ separated for clarity
-        applymove 6, Common_Movement_Delay32, 10
+	@ separated for clarity
+	applymove 6, Common_Movement_Delay32, 10
 ```
 This will emit:
 ```c
@@ -66,9 +66,9 @@ This is the aforementioned `applymove` specifically for the player. This prevent
 
 Example usages:
 ```c
-        applymoveplayer Common_Movement_WalkInPlaceFasterRight
-        @ separated for clarity
-        applymoveplayer Common_Movement_WalkInPlaceFasterLeft, 1
+	applymoveplayer Common_Movement_WalkInPlaceFasterRight
+	@ separated for clarity
+	applymoveplayer Common_Movement_WalkInPlaceFasterLeft, 1
 ```
 This will emit:
 ```c
@@ -116,8 +116,8 @@ This turns the extremely common `walk_in_place_faster_*` movements into a single
 Example usages:
 ```c
 	stepinplace 1, DIR_SOUTH
-        @ separated for clarity
-        stepinplace 2, DIR_EAST, 2
+	@ separated for clarity
+	stepinplace 2, DIR_EAST, 2
 ```
 This will emit:
 ```c
@@ -165,8 +165,8 @@ This is the aforementioned `stepinplace` specifically for the player. This preve
 Example usages:
 ```c
 	stepinplaceplayer DIR_WEST
-        @ separated for clarity
-        stepinplaceplayer DIR_NORTH, 3
+	@ separated for clarity
+	stepinplaceplayer DIR_NORTH, 3
 ```
 This will emit:
 ```c
@@ -197,8 +197,8 @@ This turns the `Common_Movement_FaceOriginalDirection` movement into a single co
 Example usages:
 ```c
 	faceoriginaldir 1
-        @ separated for clarity
-        faceoriginaldir 3, 2
+	@ separated for clarity
+	faceoriginaldir 3, 2
 ```
 This will emit:
 ```c
@@ -279,7 +279,7 @@ Text_MonCryScript::
 Example usages:
 ```c
 	moncryscript SPECIES_MEOWTH, Text_SomeText
-        @ separated for clarity
+	@ separated for clarity
 	release
 	end
 ```
@@ -293,9 +293,9 @@ This will emit:
 	bufferstring 2, Text_SomeText
 	msgbox Text_MonCryScript
 	waitmoncry
-        @ separated for clarity: below is not part of the command
-        release
-        end
+	@ separated for clarity: below is not part of the command
+	release
+	end
 ```
 Assuming `Text_SomeText` is "Meow!" The in-game `msgbox` will display: "MEOWTH: Meow!"
 
@@ -354,27 +354,27 @@ Common_Movement_Heart::
 Example usages:
 ```c
 	emote 3
-        @ separated for clarity
+	@ separated for clarity
 	emote 1, EMOTE_HEART
-        @ separated for clarity
+	@ separated for clarity
 	emote 2, EMOTE_QUESTION
 ```
 This will emit:
 ```c
-        playse SE_PIN
-        applymovement 3, Common_Movement_ExclamationMark
+	playse SE_PIN
+	applymovement 3, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement 3, Common_Movement_Delay48
 	waitmovement 0
-        @ separated for clarity
-        playse SE_PIN
-        applymovement 1, Common_Movement_Heart
+	@ separated for clarity
+	playse SE_PIN
+	applymovement 1, Common_Movement_Heart
 	waitmovement 0
 	applymovement 1, Common_Movement_Delay48
 	waitmovement 0
-        @ separated for clarity
-        playse SE_PIN
-        applymovement 2, Common_Movement_QuestionMark
+	@ separated for clarity
+	playse SE_PIN
+	applymovement 2, Common_Movement_QuestionMark
 	waitmovement 0
 	applymovement 2, Common_Movement_Delay48
 	waitmovement 0
