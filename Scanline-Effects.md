@@ -46,8 +46,10 @@ There are two bare-minimum approaches for implementing a scanline effect, if you
   * Steps
     * Create two buffers for per-scanline data: a staging buffer and a live buffer.
     * During normal CPU execution, update your per-scanline data in the staging buffer.
-    * During v-blank, queue a repeating DMA transfer to copy data from the live buffer to the I/O registers at a rate of one unit per h-blank. This must be a high-priority transfer: DMA0 is your best option.
-    * Also during v-blank, copy the first scanline's data manually. Since you're queuing the repeating DMA transfer from v-blank, that transfer will miss the first h-blank for each frame.
+    * During v-blank...
+      * Switch which buffer is considered the staging buffer, and which buffer is considered the live buffer. This means that the data that was being staged is now live.
+      * Queue a repeating DMA transfer to copy data from the live buffer to the I/O registers at a rate of one unit per h-blank. This must be a high-priority transfer: DMA0 is your best option.
+      * Copy the first scanline's data manually. Since you're queuing the repeating DMA transfer from v-blank, that transfer will miss the first h-blank for each frame.
   * Benefits
     * You don't need an h-blank interrupt.
     * You can abstract the data transfers more easily. When the outside world wants a scanline effect, all it has to do is pre-compute that data, specify the destination I/O register, and then update that data per-frame. The outside world doesn't have to be involved in how precisely that data makes its way into the I/O registers per scanline.
@@ -64,7 +66,7 @@ There are two bare-minimum approaches for implementing a scanline effect, if you
   * Benefits
     * You can compute as much data per scanline as you want. You're only limited by how much RAM you have to store the data in, and how quickly you can copy that data into the I/O registers during h-blank.
   * Costs
-    * The DMA channel that you use for this approach can't be used for anything else while the scanline effect is active.
+    * The DMA channel that you use for this approach can't be used for anything else while the scanline effect is active. (You *might* be able to skip the need for DMA entirely if, instead of copying between buffers, you just switch which buffer is which, like the non-h-blank-interrupt approach does.)
     * Different effects will want to update different I/O registers &mdash; possibly multiple I/O registers, and in different ways. For optimal performance, each effect will need to define its own h-blank handler to perform the specific data copies that it wants.
 
 Below, we'll cover the scanline effect system &mdash; Game Freak's implementation of the first approach &mdash; in more detail, and describe how to control it.
