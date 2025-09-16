@@ -44,7 +44,7 @@ There are two bare-minimum approaches for implementing a scanline effect, if you
 
 * **Without an h-blank interrupt**
   * Steps
-    * Create two buffers for per-scanline data: a staging buffer and a live buffer.
+    * Create two buffers for per-scanline data: a *staging buffer*, where you'll build your data; and a *live buffer*, to hold data once it's ready.
     * During normal CPU execution, update your per-scanline data in the staging buffer.
     * During v-blank...
       * Switch which buffer is considered the staging buffer, and which buffer is considered the live buffer. This means that the data that was being staged is now live.
