@@ -656,5 +656,7 @@ If you'd like, this option can also be made as a toggle in the options menu with
  {
 ```
 
+## Option Menu using gSaveBlock2Ptr
+[`4a6d18f`](https://github.com/notepadguyOfficial/pokeemerald/commit/4a6d18f2a2e5d01831fc6def6cf3b6f34f4c637f)
 
 Again, a huge thank you to PokemonCrazy for the initial idea and most of the work.
