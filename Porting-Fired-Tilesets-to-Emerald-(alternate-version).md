@@ -2,6 +2,8 @@ by smithk200
 
 This is a guide I found helpful in porting over FR/LG tilesets to pokeemerald.
 
+Note: the current version of the tutorial will break Emerald tilesets. Unfortunately.
+
 First, follow the tutorial on enabling triple-layer metatiles. https://github.com/pret/pokeemerald/wiki/Triple-layer-metatiles
 
 # include/fieldmap.h
