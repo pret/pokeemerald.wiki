@@ -394,6 +394,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Battle music changes depending on the map the player is in](https://github.com/pret/pokeemerald/wiki/Map-Based-Trainer-Battle-Music)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Trainer Backsprite Editing](https://github.com/pret/pokeemerald/wiki/Trainer-Backsprite-Editing)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Editing Battle Backgrounds](https://www.pokecommunity.com/showthread.php?t=419571)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
+📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate version)](https://www.pokecommunity.com/threads/fully-editing-an-existing-battle-background.455366)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Adding a New Trainer Image](https://github.com/pret/pokeemerald/wiki/Adding-a-New-Trainer-Front-Picture)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Custom Battle Transition Mugshots](https://github.com/pret/pokeemerald/wiki/Custom-Battle-Mugshots)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [New Battle Transitions](https://www.pokecommunity.com/showpost.php?p=10085164&postcount=1)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
