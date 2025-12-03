@@ -1,6 +1,8 @@
 By devolov  
 
-**Goal:** Add in the ability to have the Nuzlocke challenge in the game in a way where a vanilla save file would still work.  
+**Goal:** Add in the ability to have the Nuzlocke challenge in the game in a way where a vanilla save file would still work. 
+
+NOTE: If you are doing this for expansion, please check out this page if the tutorial below does not work: [[https://github.com/NecroDingo/pokeemerald-expansion-dingo/wiki/Nuzlocke-Challenge-Implementation]]
  
 ![pokeemerald-0](https://user-images.githubusercontent.com/36523934/211448320-efa34b1d-554a-491e-8f07-0cd2a10dcf60.png)
 ![pokeemerald-1](https://user-images.githubusercontent.com/36523934/211448331-82a7bde1-80eb-4db8-ab12-93611380b1cb.png)  
