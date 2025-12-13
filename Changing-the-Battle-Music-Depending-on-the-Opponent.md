@@ -26,3 +26,7 @@ Here's the statement so you can copy-and-paste it (I always found it annoying to
                 return MUS_VS_GYM_LEADER;
             return MUS_VS_ELITE_FOUR;
 ```
+
+## Note for expansion users
+
+Expansion changed `gTrainerBattleOpponent_A` to `TRAINER_BATTLE_PARAM.opponentA`.
