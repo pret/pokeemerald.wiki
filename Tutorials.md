@@ -154,6 +154,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Spinda Second Frame Spot Addition](https://github.com/pret/pokeemerald/wiki/Spinda-Second-Frame-Spot-Addition)|⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Improving the Pace of Battles](https://www.pokecommunity.com/showpost.php?p=10266925)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Faster HP Drain](https://github.com/pret/pokeemerald/wiki/Faster-HP-Drain)|⭐| <span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
+📙 [Faster HP Drain for Pokemons whose HP are Under 48](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10786191)|⭐| <span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Hidden Power type in summary screen](https://www.pokecommunity.com/showpost.php?p=10269132)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Multi-Page Options Menu](https://github.com/pret/pokeemerald/wiki/Multipage-Options-Menu)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📄 [Options Plus ‐ Multipage Options Menu with Faster Text, HP‐EXP Bar Speeds and Metric](https://github.com/pret/pokeemerald/wiki/New-Options-Plus-%E2%80%90-Multipage-Options-Menu-with-Faster-Text,-HP%E2%80%90EXP-Bar-Speeds-and-Metric)|⭐|<span title="UI">📋</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
@@ -209,6 +210,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Show Species That You're Switching For in the Party Menu](https://github.com/pret/pokeemerald/wiki/Show-Species-That-You're-Switching-For-in-the-Party-Menu)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Show a throbber animation while the game is saving](https://github.com/pret/pokeemerald/wiki/Show-a-throbber-animation-while-the-game-is-saving)|⭐|<span title="UI">📋</span>
 📙 [Evolving a Pokémon from within the party screen](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-25#post-10780812)|⭐|<span title="UI">📋</span>
+📙 [Faster HP Recovery in the Party Menu](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10877132)|⭐|<span title="UI">📋</span>
 📄 [Craft Menu / Crafting System](https://github.com/redsquidz/pokeemerald/wiki/Craft-Menu)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝
 📄 [Make Move Relearner Teach Egg Moves With A Flag](https://github.com/pret/pokeemerald/wiki/Make-Move-Relearner-Teach-Egg-Moves-With-A-Flag)|⭐|<span title="UI">📋</span><span title="Script">📝
 
@@ -255,6 +257,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span>
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span>
 📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒⚔📝🎨</span>
+📙 [Make Cycling Music not get itself faded when stepping into another map](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10627205)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
@@ -479,6 +482,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Add Choice Specs Scarf hold item effects](https://github.com/pret/pokeemerald/wiki/Add-Choice-Specs-Scarf-hold-item-effects)|⭐|<span title="Battle">⚔🎒</span>
 📄 [Improve Partner Battle Code](https://github.com/pret/pokeemerald/wiki/Improve-Partner-Battle-Code/)|⭐|<span title="Battle">🐛⚔🎒</span>
 📄 [Item Limits In Battle](https://github.com/pret/pokeemerald/wiki/Item-Limits-In-Battle/)|⭐|<span title="Battle">⚔🎒</span>
+📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔🎒🎨</span>
 
 [⬆️ Back to the top](#list)
 
