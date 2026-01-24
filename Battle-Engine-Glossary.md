@@ -76,7 +76,7 @@ Each battle script is a sequence of battle script commands, which, generally, ar
 
 Some battle script commands are [latent][link-latent]: they may need to run over the course of multiple frames, so they'll only advance the instruction pointer when they're done. Since latent functions have to store their state elsewhere, these script commands will generally store their state in places like `gBattleStruct` and `gBattleScripting`.
 
-Some battle script commands send messages to a [battle controller][link-battle-controllers].
+Some battle script commands send messages to a [battle controller][link-battle-controller].
 
 ## Battle TV
 Some in-game TV programs will go on the air depending on the player's actions during a match. These programs all rely on three hooks:
