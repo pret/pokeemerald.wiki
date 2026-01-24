@@ -146,3 +146,115 @@ Add this at the end of the file.
 `const u8 gText_ItemLimitHasBeenReached[] = _("Four items have already been used\nin battle!{PAUSE_UNTIL_PRESS}");`
 
 And that's it!
+
+# For newer versions of pokeemerald-expansion
+
+pokeemerald-expansion changed a few things around so that the above tutorial no longer works with it. Luckily, this can still be done.
+
+# include/battle.h
+
+First, we're going to declare the `gitemLimit` constant. Simply add this line at the end of all the other `extern u8` declarations:
+
+`extern u8 gItemLimit;`
+
+# src/battle_main.c
+
+This is where most of the code edits are going to be.
+
+At the end of all the `EWRAM_DATA` declarations in the file, add this:
+
+`EWRAM_DATA u8 gItemLimit = 0;`
+
+This initializes the item limit.
+
+Next, go to `HandleEndTurn_BattleWon`.
+
+Just like before, after this line
+
+`gCurrentActionFuncId = 0;`
+
+add this line.
+
+`gItemLimit = 0;`
+
+Now go to `HandleEndTurn_BattleLost`.
+
+After this line
+
+`gCurrentActionFuncId = 0;`
+
+add this line.
+
+`gItemLimit = 0;`
+
+This resets the item limit to 0 after each battle, whether the player has won or lost.
+
+# src/party_menu.c
+
+Go to `Task_HandleChooseMonInput` (this is what I should have done in the above tutorial)
+
+After these lines
+```
+case A_BUTTON: // Selected mon
+            HandleChooseMonSelection(taskId, slotPtr);
+```
+
+add this.
+```
+    if (gItemLimit >= 4)
+                gItemLimit = 4;
+            else
+                gItemLimit++;
+```
+
+Note: if you want the limit to be higher or lower, feel free to change the "4" to whatever you like.
+(In reality this can still work without the 
+```
+if (gItemLimit >= 4)
+   gItemLimit = 4;
+else
+```
+but I want to avoid the issue of the player spamming this to crash the game on purpose.
+
+pokeemerald-expansion also wants me to change the location of where the little message is stored. If you want to include it, here's the code for that too.
+
+Go to `ItemUseCB_BattleScript`.
+
+After this if statement
+
+```
+    if (CannotUseItemsInBattle(gSpecialVar_ItemId, mon))
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+    }
+```
+
+add this.
+```
+        else if (gItemLimit >= 4) //can't use more than 4 items in battle
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_ItemLimitHasBeenReached, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+    }
+```
+
+Then we need to declare the string and give a message, just like before.
+
+# include/strings.h
+
+Declare this at the end of the file:
+
+`extern const u8 gText_ItemLimitHasBeenReached[];`
+
+# src/strings.c
+
+Add this at the end of the file.
+
+`const u8 gText_ItemLimitHasBeenReached[] = _("Four items have already been used\nin battle!{PAUSE_UNTIL_PRESS}");`
