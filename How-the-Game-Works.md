@@ -9,6 +9,7 @@ What follows is a series of articles talking about how parts of the vanilla Poke
 - **[How Menus Work](https://github.com/pret/pokeemerald/wiki/How-Menus-Work-%E2%80%90-Index)** - A three-part deep dive into how the game's menus are coded.
 - **The Battle Engine**
   - **[Battle Controllers](https://github.com/pret/pokeemerald/wiki/Battle-Controllers)** - The system that the battle engine uses to receive input from players and NPC AIs.
+  - **[Battle Engine Glossary](https://github.com/pret/pokeemerald/wiki/Battle-Engine-Glossary)** - A glossary for various concepts and terms related to the battle engine
 - **[Roamers](https://github.com/pret/pokeemerald/wiki/Roamers)** - A look at the movement algorithm for roaming Pokemon.
 - **[Scanline Effects](https://github.com/pret/pokeemerald/wiki/Scanline-Effects)** - A particular kind of visual effect that pushes the limits of what the GBA hardware can do.
 - (TODO)
