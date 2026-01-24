@@ -157,9 +157,12 @@ First, we're going to declare the `gitemLimit` constant. Simply add this line at
 
 `extern u8 gItemLimit;`
 
+# include/constants/flags.h
+
+Change one of the unused flags to `FLAG_USED_ITEM`.
+
 # src/battle_main.c
 
-This is where most of the code edits are going to be.
 
 At the end of all the `EWRAM_DATA` declarations in the file, add this:
 
@@ -191,20 +194,29 @@ This resets the item limit to 0 after each battle, whether the player has won or
 
 # src/party_menu.c
 
+At the top of the function, after all the "#include" statements, add this line:
+
+`#include "constants/flags.h"`
+
 Go to `Task_HandleChooseMonInput` (this is what I should have done in the above tutorial)
 
-After these lines
+In the `case A_BUTTON` switch statement, you'll see a line that says `HandleChooseMonSelection(taskId, slotPtr);`. Replace the line with the following:
 ```
-case A_BUTTON: // Selected mon
-            HandleChooseMonSelection(taskId, slotPtr);
-```
-
-add this.
-```
-    if (gItemLimit >= 4)
-                gItemLimit = 4;
+if (FlagGet(FLAG_USED_ITEM))
+            {
+                HandleChooseMonSelection(taskId, slotPtr);
+                if (gItemLimit >= 4)
+                {
+                    gItemLimit = 4;
+                }
+                else
+                    gItemLimit++;
+                FlagClear(FLAG_USED_ITEM);
+            }
             else
-                gItemLimit++;
+            {
+                HandleChooseMonSelection(taskId, slotPtr);
+            }
 ```
 
 Note: if you want the limit to be higher or lower, feel free to change the "4" to whatever you like.
@@ -215,6 +227,12 @@ if (gItemLimit >= 4)
 else
 ```
 but I want to avoid the issue of the player spamming this to crash the game on purpose.
+
+In the `case B_BUTTON` switch statement, add this line directly after `HandleChooseMonCancel(taskId, slotPtr);`:
+
+`FlagClear(FLAG_USED_ITEM);`
+
+I'm using a flag because it's what I like to use to track things in the game. This helps me pinpoint where exactly in the code item use is handled.
 
 pokeemerald-expansion also wants me to change the location of where the little message is stored. If you want to include it, here's the code for that too.
 
@@ -245,6 +263,11 @@ add this.
     }
 ```
 
+In the function `ChooseMonForInBattleItem`, add this line at the end of the function.
+
+`FlagSet(FLAG_USED_ITEM);`
+
+
 Then we need to declare the string and give a message, just like before.
 
 # include/strings.h
@@ -258,3 +281,9 @@ Declare this at the end of the file:
 Add this at the end of the file.
 
 `const u8 gText_ItemLimitHasBeenReached[] = _("Four items have already been used\nin battle!{PAUSE_UNTIL_PRESS}");`
+
+# data/scripts/new_game.inc
+
+Add this line somewhere in the `EventScript_ResetAllMapFlags` function:
+
+`clearflag FLAG_USED_ITEM`
