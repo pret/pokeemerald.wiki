@@ -303,3 +303,7 @@ Don't forget to declare it somewhere in **[src/overworld.c](https://github.com/p
 ```
 If I explained this correctly and didn't miss anything out, you should be able to compile the changes using `make` and the game will now use the region field for the current map the player is on.
 With this, you can do things like add battle music that changes depending on the region the player is in. I will update this tutorial at some point with how you can do this.
+
+# For pokeemerald-expansion users
+This repository contains additional information as to how to load in a region map depending on the region the player is in.
+https://github.com/Starkiller4011/pokeemerald-expansion/tree/multi-region-support
