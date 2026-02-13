@@ -166,7 +166,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Add a New Wallpaper to the Pokemon Storage Box](https://www.pokecommunity.com/showpost.php?p=10528227)|⭐⭐⭐|<span title="UI">📋</span><span title="GFX">🎨</span>
 📄 [Add Physical Special Split](https://github.com/pret/pokeemerald/wiki/add-physical-special-split)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Physical Special Split Icons In Battle](https://github.com/Jaizu/pokeemerald-public/commit/7eafd6e150ddfc91b2ea2cb52a18b5141a61d46e)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
-📄 [Physical Special Split Icons In Summary](https://github.com/Ashingda/pokeemerald-public/wiki)|⭐⭐⭐|<span title="UI">📋</span>
+📄 [Physical Special Split Icons In Summary](https://github.com/Ashingda/pokeemerald-public/wiki/Physical-Special-Split-Icons-In-Summary)|⭐⭐⭐|<span title="UI">📋</span>
 📙 [Physical Special Split Icons In Battle (RHH Expansion only)](https://www.pokecommunity.com/showpost.php?p=10527471)|⭐⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Adding a Pokémon Type & Disabling the Mystery Type](https://github.com/pret/pokeemerald/wiki/Adding-a-Pok%C3%A9mon-Type-&-Disabling-the-Mystery-Type)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Adding the Fairy Type](https://www.pokecommunity.com/showpost.php?p=10325868)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
@@ -484,6 +484,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Improve Partner Battle Code](https://github.com/pret/pokeemerald/wiki/Improve-Partner-Battle-Code/)|⭐|<span title="Battle">🐛⚔🎒</span>
 📄 [Item Limits In Battle](https://github.com/pret/pokeemerald/wiki/Item-Limits-In-Battle/)|⭐|<span title="Battle">⚔🎒</span>
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔🎒🎨</span>
+📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
 
 [⬆️ Back to the top](#list)
 
