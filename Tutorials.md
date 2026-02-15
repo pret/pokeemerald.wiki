@@ -183,7 +183,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Push B in wild battle moves to Run](https://github.com/pret/pokeemerald/wiki/Push-B-in-wild-battle-moves-to-Run)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Mid-battle Evolutions](https://www.pokecommunity.com/showpost.php?p=10464666)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Move Relearner as an option in the Pokémon Party Screen](https://www.pokecommunity.com/showpost.php?p=10470602)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
-📄 [Move Relearner as an option in the Pokémon Party Screen Ver.2](Move Relearner as an option in the Pokémon Party Screen Ver.2)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
+📄 [Move Relearner as an option in the Pokémon Party Screen Ver.2](https://github.com/Ashingda/pokeemerald-public/wiki/Move-Relearner-as-an-option-in-the-Pok%C3%A9mon-Party-Screen-Ver.2)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Allow Move Relearner to Teach Moves that Pre Evolutions Know](https://github.com/pret/pokeemerald/wiki/Allow-Move-Relearner-to-Teach-Moves-that-Pre-Evolutions-Know)|⭐|<span title="UI">📋</span>
 📙 [Show Type Effectiveness In Battle](https://www.pokecommunity.com/showpost.php?p=10167016&postcount=83)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📄 [Show Type Effectiveness In Battle Using Pre Existing Function and Toggle in Option Menu](https://github.com/pret/pokeemerald/wiki/Show-Type-Effectiveness-In-Battle-Using-Pre-Existing--Function-and-Disable-in-Option-Menu)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
