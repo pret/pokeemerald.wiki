@@ -486,6 +486,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Item Limits In Battle](https://github.com/pret/pokeemerald/wiki/Item-Limits-In-Battle/)|⭐|<span title="Battle">⚔🎒</span>
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔🎒🎨</span>
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
+📄 [Add a 4th Starter that is a random Pokemon](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
 
 [⬆️ Back to the top](#list)
 
