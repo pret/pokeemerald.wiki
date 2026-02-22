@@ -17,7 +17,7 @@ For tutorials, smaller modifications, and other useful features, please see the 
 - [Improved RNG](#Improved-RNG)
 - [Unbound Quest Menu](#Unbound-Quest-Menu)
 - [Experience Per Catch](#Experience-Per-Catch)
-- [Multiple Abilities](#Multiple-Abilities)
+- [Multiple Abilities and Held Items](#Multiple-Abilities-and-Held-Items)
 - [QOL Field Moves](#QoL-Field-Moves)
 - [Fishing Minigame (Stardew Valley style)](#fishing-minigame)
 
