@@ -171,12 +171,15 @@ It's worth pointing out that this implementation is slightly different than the 
 
 Credits: DizzyEggg, ROM Hacking Hideout, Lunos
 
-## [Multiple Abilities](https://github.com/bassforte123/pokeemerald-complete/tree/Trait-System)
+## [Multiple Abilities and Held Items](https://github.com/bassforte123/pokeemerald-complete/tree/Trait-and-Items)
 Maintainers: Bassforte
 
-This feature branch for Expansion allows multiple abilities to be assigned to each pokemon.  Includes a spreadsheet for organization and to auto generate the related custom code lines.
+This feature branch for Expansion which includes two features.  First it allows pokemon to have more than one ability at a time and includes a spreadsheet for organization and to auto generate the related custom code lines.  It also includes a feature for more than one held item to be given to a pokemon.
 
-![](https://github.com/user-attachments/assets/b8a08ca3-6b1e-4093-87b0-c1fffe214050)
+Releases include branches for individual features in case only one is desired.
+
+![](https://github.com/user-attachments/assets/eb38a05c-d586-4659-b045-420c603e9ec1)
+![](https://github.com/user-attachments/assets/6c43a30a-728d-4973-8665-8d725fc44448)
 
 Credits: Bassforte, ROM Hacking Hideout
 
