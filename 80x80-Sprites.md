@@ -67,18 +67,16 @@ u8 CreateBigSpriteAt(u8 index, const struct SpriteTemplate *template, s16 x, s16
 
     spriteA->x = x;
     spriteA->y = y;
-    gSprites[0].x = x;
-    gSprites[0].y = y;
-    gSprites[1].x = x;
-    gSprites[1].y = y + 64;
-    gSprites[2].x = x + 32;
-    gSprites[2].y = y + 64;
-    gSprites[3].x = x + 64;
-    gSprites[3].y = y;
-    gSprites[4].x = x + 64;
-    gSprites[4].y = y + 32;
-    gSprites[5].x = x + 64;
-    gSprites[5].y = y + 64;
+    spriteB->x = x;
+    spriteB->y = y + 64;
+    spriteC->x = x + 32;
+    spriteC->y = y + 64;
+    spriteD->x = x + 64;
+    spriteD->y = y;
+    spriteE->x = x + 64;
+    spriteE->y = y + 32;
+    spriteF->x = x + 64;
+    spriteF->y = y + 64;
 
     spriteA->oam.shape = 0; //square
     spriteA->oam.size = SPRITE_SIZE(64x64); //64x64
