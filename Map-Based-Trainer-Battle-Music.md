@@ -6,8 +6,8 @@ First, we need to define the region map sections constants at the top of the fil
  
 ```diff
 ...
-#include “constants/trainers.h”
-+ #include ”constants/region_map_sections.h“
+#include "constants/trainers.h"
++ #include "constants/region_map_sections.h"
 ```
  
 Next, go to `GetBattleBGM` which should look like this:
