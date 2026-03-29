@@ -41,7 +41,7 @@ poryaaaa can be downloaded from its [Releases page on GitHub](https://github.com
 Before we get into inserting/editing music with the help of `poryaaaa`, we need to learn about the capabilities of the m4a audio engine. Having a decent grasp on how it works and its limitations are important for making your own music.
 
 ### How GBA m4a Engine Works
-The m4a engine is the standard GBA sound engine used by a larg number of GBA games.  It's implemented in pokeemerald across several files, including `src/m4a.c`, `src/m4a_1.s`, `src/m4a_tables.c`.
+The m4a engine is the standard GBA sound engine used by a large number of GBA games.  It's implemented in pokeemerald across several files, including `src/m4a.c`, `src/m4a_1.s`, `src/m4a_tables.c`.
 
 Songs are represented as sequences of m4a bytecode commands, *not* MIDI. However, those commands are fairly equivalent to MIDI concepts:
 - Note on/off
@@ -119,7 +119,7 @@ Sometimes, voices can have sub-voicegroups, like drumsets: `sound/voicegroups/dr
 
 For keysplit sub-voicegroups (like trumpet or piano): `sound/voicegroups/keysplits/<name>.inc`
 
-All voice groupss are included via `sound/voice_groups.inc`. So if you add your own voice group, you need to make sure it's included there.
+All voice groups are included via `sound/voice_groups.inc`. So if you add your own voice group, you need to make sure it's included there.
 
 Note, pokefirered and pokeruby currently use a different layout, which is one giant voicegroups file: `sound/voice_groups.inc`
 
@@ -216,7 +216,7 @@ And that's it!  If you press Play from the start of the song, you should hear th
 We just went through an example where we imported an existing MIDI file.  However, the same exact steps apply if you're creating a song from scratch (ignoring the part where we imported an existing MIDI file)!
 
 ### Assigning Instruments with Program Change
-"PC / Program Change" midi events are how you specify which voice the current track is playing. To view/modify the Program Change events in Reaper, double click on the track.  Then, open the "Event List" view.  The "PC"-type events are the ones that select the voice.  Here it's using voice 48 for verdanturf's song.  If you open [`sound/voicegroups/verdanturf.inc`](https://github.com/pret/pokeemerald/blob/61674ecd4b7d9bb0395fd7ec988d27af555788f9/sound/voicegroups/verdanturf.inc#L50), you can see that the 48th voice is `voice_keysplit voicegroup_strings_keysplit, keysplit_strings`.  So, for example, you can modify that line to a different instrument, then press the "Reload" button in poryaaaa's GUI to load that modification.
+"PC / Program Change" midi events are how you specify which voice the current track is playing. To view/modify the Program Change events in Reaper, double click on the track.  Then, open the "Event List" view.  The "PC"-type events are the ones that select the voice.  Here it's using voice 48 for Verdanturf's song.  If you open [`sound/voicegroups/verdanturf.inc`](https://github.com/pret/pokeemerald/blob/61674ecd4b7d9bb0395fd7ec988d27af555788f9/sound/voicegroups/verdanturf.inc#L50), you can see that the 48th voice is `voice_keysplit voicegroup_strings_keysplit, keysplit_strings`.  So, for example, you can modify that line to a different instrument, then press the "Reload" button in poryaaaa's GUI to load that modification.
 - <img src="https://github.com/user-attachments/assets/1c37a6fc-cb23-465b-b4e1-e21c163fd4ed" />
 
 Typically, the PC event will be one of the very first MIDI events in a track. It's normal to switch to different voices with a PC event at different parts of the song, so you can get creative. Though, it's most common to just use that same voice for the whole duration of the song. (i.e. A track would just always play "trumpet" or "piano".)
