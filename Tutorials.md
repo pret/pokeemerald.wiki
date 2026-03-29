@@ -56,6 +56,7 @@ This is intended to be a more sustainable version of the indexes that [Avara](ht
 - Gfx: 🎨: Look, feel, or display of the game. Has no bearing aside from visual.
 - Battle: ⚔: Anything involving battles, such as stats, attacks, encounters, etc.
 - Code: 💻: GBA hardware or background functionality, such as RNG seeds or palette loading.
+- Music: 🎹: Anything involving music
 - RHH: 🧬: This feature is included in [RHH's pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion/).
 
 A feature may have more than one way to implement it, in which case there will be an alternate tutorial called out under it.
@@ -81,6 +82,7 @@ Tutorials may use diff syntax to show edits:
 * [Overworld](#overworld) - Anything involving the overworld.
 * [Graphics](#graphics) - Look, feel, or display of the game. Has no bearing aside from visuals.
 * [Battling](#battling) - Anything involving battles, such as stats, attacks, encounters, etc.
+* [Music](#music) - Anything involving music.
 * [Code](#code) - GBA hardware or background functionality, such as RNG seeds or palette loading.
 
 ### Bugs
@@ -405,7 +407,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Custom Battle Transition Mugshots](https://github.com/pret/pokeemerald/wiki/Custom-Battle-Mugshots)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [New Battle Transitions](https://www.pokecommunity.com/showpost.php?p=10085164&postcount=1)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [De-linking Palette Sharing Between Player Back & Front Sprites](https://www.pokecommunity.com/showpost.php?p=9961636&postcount=2)|⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
-📄 [Implementing ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 📙 [Make the Edit of the "Copyright Text" and "THE END" screen in ending credits directly done by tilemap tools](https://www.pokecommunity.com/showpost.php?p=10553303&postcount=415)|⭐|<span title="GFX">🎨</span>
 📙 [Changing Birch's Intro Pokémon](https://www.pokecommunity.com/showpost.php?p=9967857&postcount=6)|⭐|<span title="GFX">🎨</span>
 📙 [Change the title screen music](https://www.pokecommunity.com/showpost.php?p=10173627)|⭐|<span title="GFX">🎨</span>
@@ -488,6 +489,16 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔🎒🎨</span>
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
 📄 [Add a 4th Starter that is a random Pokemon](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
+
+[⬆️ Back to the top](#list)
+
+### Music
+Anything involving music. Song insertion, audio engine modifications, etc.
+
+Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
+--|:-:|:-:
+📄 [Music Guide (m4a engine & poryaaaa)](https://github.com/pret/pokeemerald/wiki/Music-Guide-(m4a-engine-&-poryaaaa))|⭐⭐|<span title="Music">🎹</span>
+📄 [Implementing ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer)|⭐⭐|<span title="Music">🎹</span><span title="Code">💻</span>
 
 [⬆️ Back to the top](#list)
 
