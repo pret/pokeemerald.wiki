@@ -261,7 +261,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span>
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span>
 📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒⚔📝🎨</span>
-📙 [Make Cycling Music not get itself faded when stepping into another map](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10627205)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
@@ -285,7 +284,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Move camera to a coordinates and return camera to the player specials](https://www.pokecommunity.com/showpost.php?p=10211150)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
 📄 [Trigger Map Scripts By Flag](https://github.com/pret/pokeemerald/wiki/Trigger-Map-Scripts-By-Flag)|⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="RHH">🧬</span>
 📙 [Change Object Event Movement Type in Real Time](https://www.pokecommunity.com/showpost.php?p=10163613&postcount=81)|⭐⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>
-📙 [Custom Battle Music Via Scripting (Emerald / Firered)](https://www.pokecommunity.com/showpost.php?p=10341282)|⭐|<span title="Script">📝</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Earn battle points from trainer battles (with a variable)](https://www.pokecommunity.com/showpost.php?p=10422051)|⭐|<span title="Script">📝</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Have Berry Trees No Longer Disappear](https://www.pokecommunity.com/showpost.php?p=10142996&postcount=63)|⭐|<span title="Script">📝</span><span title="GFX">🎨</span>
 📄 [Implementing the “textcolor” script command from FRLG and give object events their own text colour](https://github.com/pret/pokeemerald/wiki/Implementing-the-%E2%80%9Ctextcolor%E2%80%9D-script-command-from-FRLG-and-give-object-events-their-own-text-colour)|⭐⭐|<span title="Script">📝</span><span title="GFX">🎨</span>
@@ -399,7 +397,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Trainer Class-Based Poké Balls](https://github.com/pret/pokeemerald/wiki/Trainer-Class-Based-Pok%C3%A9-Balls)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Enable the Opponent Trainers to throw Pokeball instead of dropping it directly to the battlefield.](https://www.pokecommunity.com/showpost.php?p=10546712&postcount=410)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Adding a New Trainer Class](https://github.com/pret/pokeemerald/wiki/Adding-a-New-Trainer-Class)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
-📄 [Battle music changes depending on the map the player is in](https://github.com/pret/pokeemerald/wiki/Map-Based-Trainer-Battle-Music)|⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📄 [Trainer Backsprite Editing](https://github.com/pret/pokeemerald/wiki/Trainer-Backsprite-Editing)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [Editing Battle Backgrounds](https://www.pokecommunity.com/showthread.php?t=419571)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate version)](https://www.pokecommunity.com/threads/fully-editing-an-existing-battle-background.455366)|⭐⭐|<span title="GFX">🎨</span><span title="Battle">⚔</span>
@@ -420,8 +417,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make the Person in the Intro Match the Save File](https://github.com/pret/pokeemerald/wiki/Make-the-Person-in-the-Intro-Match-the-the-Save-File)|⭐|<span title="GFX">🎨</span>
 📄 [Get Rid of Battery Run Dry Error Message](https://github.com/pret/pokeemerald/wiki/Get-Rid-of-Battery-Run-Dry-Error-Message)|⭐|<span title="GFX">🎨</span>
 📄 [Fixing the aspect ratio of the Pokémon logo on the title screen](https://github.com/pret/pokeemerald/wiki/Fixing-the-aspect-ratio-of-the-Pok%C3%A9mon-logo-on-the-title-screen)|⭐|<span title="GFX">🎨</span>
-📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="GFX">🎨</span>
-📄 [Changing the Battle Music Depending on the Opponent](https://github.com/pret/pokeemerald/wiki/Changing-the-Battle-Music-Depending-on-the-Opponent)|⭐|<span title="GFX">🎨</span>
 📄[Adding the Map Preview Screens from FRLG](https://github.com/Bivurnum/decomps-resources/wiki/FRLG-Map-Previews)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 📄[Expanding the Total Metatile Count to 4096](https://github.com/pret/pokeemerald/wiki/Expanding-The-Metatile-Count)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span><span title="Overworld">🌎</span>
 📄[Removing the Animation Affines](https://github.com/pret/pokeemerald/wiki/Removing-the-Animation-Affines)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
@@ -498,7 +493,12 @@ Anything involving music. Song insertion, audio engine modifications, etc.
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
 📄 [Music Guide (m4a engine & poryaaaa)](https://github.com/pret/pokeemerald/wiki/Music-Guide-(m4a-engine-&-poryaaaa))|⭐⭐|<span title="Music">🎹</span>
+📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="GFX">🎨</span>
 📄 [Implementing ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer)|⭐⭐|<span title="Music">🎹</span><span title="Code">💻</span>
+📙 [Make Cycling Music not get itself faded when stepping into another map](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10627205)|⭐|<span title="Items">🎒🎹</span><span title="Overworld">🌎</span>
+📙 [Custom Battle Music Via Scripting (Emerald / Firered)](https://www.pokecommunity.com/showpost.php?p=10341282)|⭐|<span title="Script">📝</span><span title="GFX">🎹</span><span title="Battle">⚔</span>
+📄 [Battle music changes depending on the map the player is in](https://github.com/pret/pokeemerald/wiki/Map-Based-Trainer-Battle-Music)|⭐|<span title="GFX">🎹</span><span title="Battle">⚔</span>
+📄 [Changing the Battle Music Depending on the Opponent](https://github.com/pret/pokeemerald/wiki/Changing-the-Battle-Music-Depending-on-the-Opponent)|⭐|<span title="GFX">🎹</span>
 
 [⬆️ Back to the top](#list)
 
