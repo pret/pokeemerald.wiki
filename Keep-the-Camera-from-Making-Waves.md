@@ -1,3 +1,5 @@
+**NOTE: As of April 11th 2024, this fix is now in [pokeemerald](https://github.com/pret/pokeemerald/pull/1987) by default when compiling under `BUGFIX`.
+
 ### The Bug
 A common bug that appears in binary rom hacks is where the free-moving camera (created with the `SpawnCameraObject` special script call) causes ripples in the water or rustling in the grass. The vanilla game gets around this bug in the engine by making sure to only use the free-moving camera in places where no ground effects spawn, such as the roiling waters of the ocean while the legendaries fight in Sootopolis (note how the camera doesn't actually shift back the same way after the clear waters return after the fighting).
 
