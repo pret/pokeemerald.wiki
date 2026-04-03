@@ -1,3 +1,5 @@
+**NOTE: Since April 24th 2024, this fix has been added to pokeemerald when compiling with `BUGFIX` enabled.
+
 ### Fix Surfing Dismount Ground Effects Bug
 
 In vanilla emerald, the ground effects are not updated at the end of the surf dismount code. So if you dismount into tall grass, for example, you will appear over the grass. This is subtle but easily fixable so why not do so for consistency!
