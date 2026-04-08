@@ -37,7 +37,9 @@ If you are not using git, it is imperative that you start doing so as soon as po
 When using git, it is reccomended that your commits are small with descriptive commit messages. When sharing a commit, very few people will be willing to scroll through 100 files of changes to figure out what may have broken in your project. Being able to link to a single commit where something may have broken or something is being changed will better enable people to help.
 
 # What's Your Specific Problem?
-What is your **exact** problem? Be specific as possible. Being specific will get you the answer you want - being vague requires people to guess how they should help, which will make people not want to help you.
+What is your **exact** problem? What's your **exact** end goal? 
+
+Be specific as possible. Being specific will get you the answer you want - being vague requires people to guess how they should help, which will make people not want to help you.
 
 ## Example
 
@@ -54,7 +56,10 @@ But most users asking this actually want:
 which is solved in a totally different way.
 
 ## Avoid XY Problem
-Is it important that you should describe your PROBLEM here, **NOT** your attempted solution. This helps you avoid the [XY Problem](https://xyproblem.info/), which is extremely common in these communities.
+Is it important that you should describe your PROBLEM or GOAL here, **NOT** your attempted solution. This helps you avoid the [XY Problem](https://xyproblem.info/), which is extremely common in these communities.
+
+Focusing on the problem or goal means that somebody can offer simplier or more reliable approaches than your current method.
+
 
 ### XY Problem Example
 > - User wants to do X.
@@ -90,5 +95,11 @@ Sometimes, users will give you advice or ask questions that you do not understan
 
 Saying "I'm not good at this" or "I don't know how to code" isn't helpful or useful information. This is a game development community, game developers are programmers, and if you want to complete a programming project, you will need to understand programming concepts.
 
-## Follow the Given Advice
-When a user takes the time to try to help you or give advice, you should at least try what was advised. When people offer to help and are ignored, other users notice, and will be less willing to help you in the future. Nobody likes having their time wasted!
+## Follow the Given Advice And Be Polite
+When a user takes the time to try to help you or give advice, you should at least try what was advised. When people offer to help and are ignored, other users notice, and will be less willing to help you in the future. 
+
+Remember that anybody helping you is volunteering their time - be respectful, patient, and receptive. Nobody likes having their time wasted!
+
+## Conclusion
+
+This community exists and has made such great progress because people enjoy collaborating, building, and solving hard problems. People are happy to help you, but make sure you're doing everything to help them help you!
