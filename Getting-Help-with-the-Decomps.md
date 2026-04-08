@@ -1,6 +1,6 @@
 If you are reading this, this doc is a work in progress.
 
-This guide was written specifically for users looking to get help with using the Pokemon decompilation projects, but this tutorial can be generally applied to asking for help anywhere on the Internet. Your question does not need answer ALL of these questions, but generally the more information you provide, the faster and greater chances your problem will be solved. All of the advice in the document lead back to the core principle:
+This guide was written specifically for users looking to get help with using the Pokemon decompilation projects, but this tutorial can be generally applied to asking for help anywhere on the Internet. Your question does not need to answer ALL of these questions, but generally the more information you provide, the faster and more likely your problem is to be solved. All of the advice in the document leads back to the core principle:
 
 > Make it as easy and painless as possible for people to help you.
 
@@ -31,7 +31,7 @@ And if they can, they are more likely to read the rest of your question.
 # Are You Using Version Control?
 It is assumed that users are using git with their repos. Git is how changes are tracked and saved within a project. It is extremely difficult to help users that are not using git, as much of the advice involves rolling back to a previous commit, or using git's tools to track down where a problem is occuring.
 
-If you are not using git, it is imperative that you starting doing so as soon as possible.
+If you are not using git, it is imperative that you start doing so as soon as possible. If you're new to git, [Team Aqua's Asset Repo](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/) has a [guide to the basics](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/The-Basics-of-GitHub).
 
 ## Keep Commits Small
 When using git, it is reccomended that your commits are small with descriptive commit messages. When sharing a commit, very few people will be willing to scroll through 100 files of changes to figure out what may have broken in your project. Being able to link to a single commit where something may have broken or something is being changed will better enable people to help.
@@ -47,7 +47,7 @@ A valid answer to this question is:
 
 > `FlagClear(FLAG);`
 
-But most users asking this actually want
+But most users asking this actually want:
 
 > How do I clear a flag in a script? I want an object to appear on the map again.
 
