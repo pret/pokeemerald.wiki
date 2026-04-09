@@ -1,5 +1,3 @@
-If you are reading this, this doc is a work in progress.
-
 This guide was written specifically for users looking to get help with using the Pokemon decompilation projects, but this tutorial can be generally applied to asking for help anywhere on the Internet. Your question does not need to answer ALL of these questions, but generally the more information you provide, the faster and more likely your problem is to be solved. All of the advice in the document leads back to the core principle:
 
 > Make it as easy and painless as possible for people to help you.
