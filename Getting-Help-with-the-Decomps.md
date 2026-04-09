@@ -5,13 +5,14 @@ This guide was written specifically for users looking to get help with using the
 If somebody has linked you to this page, you probably did not ask a good question. That person is trying to help you, but needs more information in order to do so.
 
 # Are You Posting In The Right Place?
-Each server has a specific channel designated for people to ask for help. The following tables show the best places in the community for help.
+Each server has a specific channel designated for people to ask for help. The following tables show the best places in the community for help. As long as the question is relevant to that channel, you _can_ ask for help in multiple places. Not everybody is in every server!
 
 | Server | Channel | Notes
 | --- | --- | --- |
 | [RH Hideout](https://discord.gg/6CzjAG6GZk) | [#expansion-get-help](https://discord.com/channels/419213663107416084/1077168246555430962) | Only for questions about [`pokeemerald-expansion`](https://github.com/rh-hideout/pokeemerald-expansion) |
 | [RH Hideout](https://discord.gg/6CzjAG6GZk) | [#decomps](https://discord.com/channels/419213663107416084/419214240277200898) | |
 | [pret](https://discord.gg/d5dubZ3) | [#pokeemerald](https://discord.com/channels/442462691542695948/442465020291317760) | |
+| [pret](https://discord.gg/d5dubZ3) | [#pokefirered](https://discord.com/channels/442462691542695948/487425035997282324) | |
 | [Team Aqua's Hideout](https://discord.gg/team-aqua-s-hideout-976252009114140682) | [#romhacking-help](https://discord.com/channels/976252009114140682/976252039380209694) | |
 
 # Don't Ask to Ask!
@@ -27,12 +28,12 @@ To prevent this, write a short (and bold) summary, and place it somewhere visibl
 And if they can, they are more likely to read the rest of your question.
 
 # Are You Using Version Control?
-It is assumed that users are using git with their repos. Git is how changes are tracked and saved within a project. It is extremely difficult to help users that are not using git, as much of the advice involves rolling back to a previous commit, or using git's tools to track down where a problem is occuring.
+It is assumed that users are using git with their repository. Git is how changes are tracked and saved within a project. It is extremely difficult to help users that are not using git, as much of the advice involves rolling back to a previous commit, or using git's tools to track down where a problem is occurring.
 
 If you are not using git, it is imperative that you start doing so as soon as possible. If you're new to git, [Team Aqua's Asset Repo](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/) has a [guide to the basics](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/The-Basics-of-GitHub).
 
 ## Keep Commits Small
-When using git, it is reccomended that your commits are small with descriptive commit messages. When sharing a commit, very few people will be willing to scroll through 100 files of changes to figure out what may have broken in your project. Being able to link to a single commit where something may have broken or something is being changed will better enable people to help.
+When using git, it is recommended that your commits are small with descriptive commit messages. When sharing a commit, very few people will be willing to scroll through 100 files of changes to figure out what may have broken in your project. Being able to link to a single commit where something may have broken or something is being changed will better enable people to help.
 
 # What's Your Specific Problem?
 What is your **exact** problem? What's your **exact** end goal? 
@@ -56,7 +57,7 @@ which is solved in a totally different way.
 ## Avoid XY Problem
 Is it important that you should describe your PROBLEM or GOAL here, **NOT** your attempted solution. This helps you avoid the [XY Problem](https://xyproblem.info/), which is extremely common in these communities.
 
-Focusing on the problem or goal means that somebody can offer simplier or more reliable approaches than your current method.
+Focusing on the problem or goal means that somebody can offer simpler or more reliable approaches than your current method.
 
 
 ### XY Problem Example
@@ -71,7 +72,7 @@ Focusing on the problem or goal means that somebody can offer simplier or more r
 To best help others help you, provide a video or images of the problem and/or the desired end state. mGBA can take screenshots or record videos, which can be uploaded to services like catbox, imgur, or YouTube.
 
 # What Did You Already Try?
-People will be more willing to help you if you have shown some initative in trying to solve the problem. It will also help others to figure out what else should be tried to solve the problem.
+People will be more willing to help you if you have shown some initiative in trying to solve the problem. It will also help others to figure out what else should be tried to solve the problem.
 
 Describe what changes you've already made to solve your problem with as much detail as possible. It is important to show those changes as well, via a commit or a diff. Commit links can be shared via GitHub. Files can be shared via services like Github Gists or catbox. Diffs can be shared via DiffChecker or pastebin.
 
@@ -81,10 +82,10 @@ Sometimes, a problem cannot be solved unless another users looks at the problem 
 ## How Does Somebody Reproduce Your Problem?
 People are not going to want to hunt around your game just to see the problem happening - if people are helping you, it is important to make it as easy as possible for people to help you. 
 
-If somebody does clone your repo, what is the shortest number of exact steps required to encounter your problem? If you cannot consistently reproduce the problem following these steps, keep working to get those steps, or make it clear that the problem cannot be consistently reproduced.
+If somebody does clone your repository, what is the shortest number of exact steps required to encounter your problem? If you cannot consistently reproduce the problem following these steps, keep working to get those steps, or make it clear that the problem cannot be consistently reproduced.
 
 # Is This A Good Time?
-Asking a question in the middle of an exising discussion can result in your question getting lost in the conversation. This is the nature of online chatrooms! If your question hasn't gotten enough traction in the last 48 hours, you should ask it again!
+Asking a question in the middle of an existing discussion can result in your question getting lost in the conversation. This is the nature of online chat rooms! If your question hasn't gotten enough traction in the last 48 hours, you should ask it again!
 
 # NOTES
 
