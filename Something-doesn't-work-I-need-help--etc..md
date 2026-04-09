@@ -1,3 +1,13 @@
+# NOTE: This wiki page has been deprecated.
+
+The content of this article has been merged into https://github.com/pret/pokeemerald/wiki/Getting-Help-with-the-Decomps
+
+I have not deleted or renamed this page because Github's wikis will not redirect if an existing page is deleted or renamed.
+
+If its a been a few years since this edit, you're probably safe to delete.
+
+---
+
 If you've already tried investigating and researching the issue on your own and keep running into walls, feel free to reach out to the decomp community! 
 
 DON'T OPEN A GITHUB ISSUE!!! Instead, ask on the pret Discord.
