@@ -56,3 +56,21 @@ This tool allows you to set movesets for all Pokémon. You can choose from data 
 ![idk](https://user-images.githubusercontent.com/35422415/224565024-2ddf019f-370a-443c-8a85-367b1fafb2cc.png)
 
 This is a laughably-simple web-based tool that allows you to experiment with text wrapping and sentence lengths in your browser, without having to rebuild your ROM every time. Even if you're using Poryscript, this might save you some time rewriting your sentences to stop them wrapping onto too many lines.
+
+# Porypal
+
+**Type:** Palette / Sprite Editor  
+**Usefulness:** Makes importing and handling graphics easier  
+**Maintainer:** [Loxed](https://github.com/Loxed)  
+**Download/Clone:** [Github Repository](https://github.com/Loxed/porypal)  
+
+![features](https://github.com/Loxed/porypal/blob/e730e77fdc7ab85d8dd9a34c0cd9e1aa6e188920/docs/porypal.png)
+
+The GBA can only display 16 colors per sprite. This is a hardware limitation, not 16 colors total, but 16 per palette, and every sprite has to use exactly one.
+
+This means you can't just export a PNG from your art program and drop it into the game. Your sprite needs two things first:
+
+    A palette: a `.pal` file listing the 16 colors your sprite is allowed to use
+    A converted sprite: every pixel remapped to the nearest color in that palette
+
+Porypal brings a suite of tools to fix this problem along with extra features to handle special types of sprites (shiny pokemon, item variants (e.g. potion, super potion)), making injecting and managing custom graphics in game much easier.
