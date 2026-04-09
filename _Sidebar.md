@@ -4,3 +4,4 @@
 - [Useful Modding Tools](Useful-Modding-Tools)
 - [Feature Branches](Feature-Branches)
 - [Tips and Tricks](Random-Info,-Tips,-and-Tricks)
+- [Getting Help](Getting-Help-with-the-Decomps)
