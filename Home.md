@@ -4,6 +4,7 @@ Welcome to the pokeemerald wiki!
 - **[Why should I use this over binary hacking?](Why-should-I-use-this-over-binary-hacking)**
 - **["x" isn't working as it should!](https://github.com/pret/pokeemerald/wiki/Something-doesn't-work-I-need-help--etc.)**
 - **[Why you should (almost) always be using 32-bit variables in your code.](https://github.com/pret/pokeemerald/wiki/Why-You-Should-(Almost)-Always-Be-Using-32%E2%80%90Bit-Variables-in-Your-Code)**
+- [**How Do I Get Help?**](https://github.com/pret/pokeemerald/wiki/Getting-Help-with-the-Decomps)
 
 ## Pages
 - **[How the Game Works](How-the-Game-Works):** A series of articles explaining some of the ins-and-outs of the Generation 3 game engine.
