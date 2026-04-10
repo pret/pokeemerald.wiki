@@ -99,6 +99,9 @@ When a user takes the time to try to help you or give advice, you should at leas
 
 Remember that anybody helping you is volunteering their time - be respectful, patient, and receptive. Nobody likes having their time wasted!
 
+## A note on LLMs
+A significant part of troubleshooting is getting you to a known, and it can become incredibly difficult to help you if you've followed instructions from an LLM or used generated code you don't understand. While it is true that some people successfully use LLMs for enhancing their workflows, there is a world of difference between delegating mundane tasks to one and using one to do things you don't understand. No one wants to deal with messy generated code so keep this in mind when asking for help.
+
 ## Conclusion
 
 This community exists and has made such great progress because people enjoy collaborating, building, and solving hard problems. People are happy to help you, but make sure you're doing everything to help them help you!
