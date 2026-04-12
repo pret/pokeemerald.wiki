@@ -52,19 +52,12 @@ EWRAM_DATA u32 gRfuAPIBuffer[RFU_API_BUFF_SIZE_RAM / 4] = {};
 EWRAM_DATA struct RfuManager gRfu = {};
 ```
 
-Next, we need to go to [librfu_rfu](https://github.com/pret/pokeemerald/blob/master/src/librfu_rfu.c) to make a small code change to allow the Wireless Adapter to function with these structs in EWRAM. Scrolling down to [line 134](https://github.com/pret/pokeemerald/blob/master/src/librfu_rfu.c#L134) will reveal there is actually a check to see if the structs are in EWRAM, and if the check returns true, it will send an error and not allow the usage of the Wireless Adapter. I have confirmed that this works on console, so I am not sure what the purpose of this check is, but all we need to do is comment out or delete the two lines:
+Next, we need to go to [librfu_rfu](https://github.com/pret/pokeemerald/blob/master/src/librfu_rfu.c) to make a small code change to allow the Wireless Adapter to function with these structs in EWRAM. Scrolling down to [line 141](https://github.com/pret/pokeemerald/blob/master/src/librfu_rfu.c#L141) will reveal there is actually a check to see if the structs are in EWRAM, and if the check returns true, it will send an error and not allow the usage of the Wireless Adapter. I have confirmed that this works on console, so I am not sure what the purpose of this check is, but all we need to do is comment out or delete the two lines:
 ```diff
+-// is in EWRAM?
 -if (((uintptr_t)APIBuffer & 0xF000000) == 0x2000000 && copyInterruptToRam)
 -    return ERR_RFU_API_BUFF_ADR;
 ```
-Next, go to [sym_common.txt](https://github.com/pret/pokeemerald/blob/master/sym_common.txt) and delete the line that says `.include "link_rfu_2.o"` on line 37:
-```diff
-    .include "AgbRfu_LinkManager.o"
--   .include "link_rfu_2.o"
-    .include "rtc.o"
-```
-Finally, delete the file [common_syms/link_rfu_2.txt](https://github.com/pret/pokeemerald/blob/master/common_syms/link_rfu_2.txt).
-
 Now we are done--the ROM can finally be built and should work with the new mixer. But there are more things we can do.
 
 ### Making _More_ Room in RAM (Optional)
@@ -74,6 +67,12 @@ The Pokemon games use 5 DirectSound channels, but m4a always allocates space for
 
 In [constants/m4a_constants.inc](https://github.com/pret/pokeemerald/blob/master/constants/m4a_constants.inc), change `MAX_DIRECTSOUND_CHANNELS` from 12 to 5.
 Next, in [include/gba/m4a_internal.h](https://github.com/pret/pokeemerald/blob/master/include/gba/m4a_internal.h), change the same `MAX_DIRECTSOUND_CHANNELS ` define from 12 to 5 again. Now we have reclaimed all of the memory we can, and the mixer can go to higher rates without overflowing memory.
+
+### Increasing the Engine Rate
+If your game's instrument samples have a higher quality rate, you will benefit from increasing your engine rate. This is controlled by [line 79 in `src/m4a.c`](https://github.com/pret/pokeemerald/blob/962442a51e25cb8d5c1c11460d42e0b3325059b4/src/m4a.c#L79). The different options can be found in [`include/gba/m4a_internal.h`](https://github.com/pret/pokeemerald/blob/962442a51e25cb8d5c1c11460d42e0b3325059b4/include/gba/m4a_internal.h#L18).
+
+Your engine rate should be as close as possible to your highest sample rate. For ezample, if your melodic instruments are around 16000hz and the drumns are 22050hz, you should pick the 21024hz rate. Ideally, all of your instruments are exported from your audio editor of choice at uniform rate, or downsample everything to a uniform rate.
+
 
 ### Changing the PCM Buffer Size (for Accurate Reverb)
 Note that this section only applies if you have both increased the engine rate in m4a.c and have not disabled reverb. By default, the size of the PCM DMA buffer is enough to hold 7 frames of audio, which is how many frames the reverb algorithm expects to be there. If you increase the engine rate without increasing the PCM buffer size, the game will not crash or anything, but you will notice that the reverb sounds shorter, and depending on how high you set the engine rate, almost nonexistent. The fix for this is increasing the PCM buffer size to be able to hold 7 frames of audio in our new engine rate. You will notice that by default the buffer size is 1584; this value comes from the frame size (see the list in the [Replacing the Mixer Code](https://github.com/Kurausukun/pokeemerald/wiki#replacing-the-mixer-code) section) multiplied by 7, with 0x10 added for safety (this is unnecessary and we will not be doing it for our new sizes). Thus we can calculate the PCM buffer size that we need for every possible engine frequency:
