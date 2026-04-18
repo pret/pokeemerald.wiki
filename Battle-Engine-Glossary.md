@@ -1,17 +1,18 @@
 <!--
    Shortlink code definitions, for convenience and consistency. Prefer using these 
-   for links between sections. Links must be valid URLs, e.g. spaces -> %20
+   for links between sections. Links must be valid URLs, e.g. spaces -> dashes
 -->
 [link-action]: #Action
-[link-attack-canceller]: #Attack%20canceller
+[link-attack-canceller]: #Attack-canceller
 [link-battle-controller]: https://github.com/pret/pokeemerald/wiki/Battle-Controllers
 [link-battler]: #Battler
 [link-latent]: https://github.com/pret/pokeemerald/wiki/Latent-Functions
-[link-move-effect]: #Move%20effect
+[link-move-effect]: #Move-effect
 [link-position]: #Position
-[link-script]: #Battle%20script
+[link-scoped-to-a-single-action]: #scoped-to-a-single-action
+[link-script]: #Battle-script
 [link-turn]: #Turn
-[link-multi-target-moves]: #multi-target%20moves
+[link-multi-target-moves]: #multi-target-moves
 
 There are a wide variety of concepts and details involved in working with the battle engine. This page is intended to serve as a glossary for miscellaneous information. It's split into two parts: "glossary" for defining terms, and "details" for explaining more specific or niche concepts.
 
@@ -101,7 +102,7 @@ Battlers have a large amount of state, scattered across several globals. The mor
 | `gBattlerPositions[n]` | Tracks the battler's [position][link-position] on the battlefield. During singleplayer battles, the position will always be the same value as the battler's index number, but during multiplayer battles, the two will differ, since battlefield sides are defined relative to the local player. |
 | `gDisableStructs[n]` | States per battler, scoped to the battler's presence on the field. (Its contents are similar to those of `gWishFutureKnock`, but `gWishFutureKnock` is used for state that persists even if the battler faints or switches out.) |
 | `gProtectStructs[n]` | States per battler, scoped to a single [turn][link-turn]. |
-| `gSpecialStatuses[n]` | States per battler, scoped to a single [action][link-action]. See [here](#scoped%20to%20a%20single%20action) for details. |
+| `gSpecialStatuses[n]` | States per battler, scoped to a single [action][link-action]. See [here][link-scoped-to-a-single-action] for details. |
 
 ## Hitmarker
 
