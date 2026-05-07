@@ -314,7 +314,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 --|:-:|:-:
 📙 [Day/Night encounters](https://www.pokecommunity.com/showpost.php?p=10450677)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Overworld Expansion](https://www.pokecommunity.com/showpost.php?p=10221532&postcount=176)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
-📄 [Dynamic overworld palette system](https://github.com/pret/pokeemerald/wiki/Dynamic-overworld-palette-system)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
+📄 [Dynamic overworld palette system (updated May 2026)](https://github.com/pret/pokeemerald/wiki/Dynamic-overworld-palette-system)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Stair Warps](https://github.com/pret/pokeemerald/wiki/Stair-Warps)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Custom Border Dimensions](https://github.com/pret/pokeemerald/wiki/Custom-Border-Dimensions)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📙 [Fog Blending](https://www.pokecommunity.com/showpost.php?p=10222192&postcount=177)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
