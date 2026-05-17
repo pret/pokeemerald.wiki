@@ -306,6 +306,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Ability Switcher via special](https://github.com/pret/pokeemerald/wiki/Ability-Switcher-via-special)|⭐|<span title="Script">📝</span>
 📄 [Generate random nicknames on each Pokemon naming screen (FireRed)](https://github.com/CharlesAverill/pokefirered/wiki/Generate-random-nicknames-on-each-Pokemon-naming-screen)|⭐|<span title="Script">📝</span>
 📄 [Reclaim Unused Flags](https://github.com/pret/pokeemerald/wiki/Reclaim-Unused-Flags)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Rearrange And Organise Flags](https://github.com/pret/pokeemerald/wiki/Rearrange-And-Organise-Flags)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
