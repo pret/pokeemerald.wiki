@@ -23,6 +23,10 @@ Copy and paste the below code and replace everything in `include/constants/flags
 #include "constants/opponents.h"
 #include "constants/rematches.h"
 
+// WARNING: doing the changes in this guide WILL COMPLETELY BREAK save files as flags that were not activated will become activated. Use at your own risk.
+// It may also cause issues when pulling branches that define new flags and they would have to manually be corrected. Again, use at your own risk.
+
+
 
 // Temporary Flags
 // These temporary flags are are cleared every time a map is loaded. They are used
@@ -1106,13 +1110,13 @@ Copy and paste the below code and replace everything in `include/constants/flags
 #define FLAG_MYSTERY_GIFT_14                     0x3E5
 #define FLAG_MYSTERY_GIFT_15                     0x3E6
 
+/*
 // Mystery Gift Flags (Unknown)
 //#define FLAG_MYSTERY_GIFT_DONE               
 // I would suggest leaving this one alone, but the following can be removed
 // src/event_data.c
-// in section `void ClearMysteryGiftFlags(void)`
+// in section void ClearMysteryGiftFlags(void)
 delete lines 115 to 129
-```
     FlagClear(FLAG_MYSTERY_GIFT_1);
     FlagClear(FLAG_MYSTERY_GIFT_2);
     FlagClear(FLAG_MYSTERY_GIFT_3);
@@ -1128,21 +1132,22 @@ delete lines 115 to 129
     FlagClear(FLAG_MYSTERY_GIFT_13);
     FlagClear(FLAG_MYSTERY_GIFT_14);
     FlagClear(FLAG_MYSTERY_GIFT_15);
-```
+
 so the section should look like:
-```
+
 void ClearMysteryGiftFlags(void)
 {
     FlagClear(FLAG_MYSTERY_GIFT_DONE);
 }
-```
+*/
 
 
 
 #define FLAG_NEVER_SET_0x0DC                     0x3E7 // This flag is read, but never written to
+/*
 // src/match_call.c
 // in section "static bool32 MapAllowsMatchCall(void)"
-/*
+
     if (gMapHeader.regionMapSectionId == MAPSEC_SOOTOPOLIS_CITY
      && FlagGet(FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA) == TRUE
      && FlagGet(FLAG_NEVER_SET_0x0DC) == FALSE)
@@ -1152,7 +1157,6 @@ Change this to:
 if (gMapHeader.regionMapSectionId == MAPSEC_SOOTOPOLIS_CITY
      && FlagGet(FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA) == TRUE)
         return FALSE;
-
 */
 
 
@@ -1302,7 +1306,7 @@ data/maps/CaveOfOrigin_UnusedRubySapphireMap3/scripts.inc
 #define FLAG_UNUSED_0x40E                        0x40E // Unused Flag
 #define FLAG_UNUSED_0x40F                        0x40F // Unused Flag
 
-// note: once the above changes are made, TRAINER_FLAGS_START can be moved up to 0x3E0 and the new unused flags moved down to start at 0x740
+//note: once the above changes are made, TRAINER_FLAGS_START can be moved up to 0x3E0 and the new unused flags moved down to start at 0x740
 
 // Trainer Flags
 // Trainer flags currently occupy 0x410 - 0x76F, the last 9 of which are unused
@@ -1885,6 +1889,7 @@ data/maps/CaveOfOrigin_UnusedRubySapphireMap3/scripts.inc
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 
 #endif // GUARD_CONSTANTS_FLAGS_H
+
 
 ```
 ***
