@@ -85,6 +85,8 @@ Tutorials may use diff syntax to show edits:
 * [Music](#music) - Anything involving music.
 * [Code](#code) - GBA hardware or background functionality, such as RNG seeds or palette loading.
 
+For more tutorials, have a look at [Team Aqua's Hideout](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Tutorials).
+
 ### Bugs
 Fixes a bug in Pokémon Emerald.
 
