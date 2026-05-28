@@ -2,6 +2,8 @@ The following branches maintained by contributors can be a good starting point f
 
 For tutorials, smaller modifications, and other useful features, please see the [Tutorials / Mods Wiki Page](https://github.com/pret/pokeemerald/wiki/Tutorials). Good luck and happy hacking!
 
+For more Feature Branches, see [Team Aqua's Hideout](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches).
+
 
 ## Table of Contents
 - [How to apply a feature branch](#how-to-apply-a-feature-branch)
