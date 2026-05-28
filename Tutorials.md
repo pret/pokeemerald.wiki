@@ -30,7 +30,7 @@
 
 Here is an example row you can copy-paste and delete any icons that do not apply:
 
-[Example Table Row](https://url.com)|⭐⭐⭐|<span title="Bugfix">🐛</span><span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span>🎨<span title="Battle">⚔</span><span title="Code">💻</span><span title="RHH">🧬</span>
+[Example Table Row](https://url.com)|⭐⭐⭐|<span title="Bugfix">🐛</span><span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="Code">💻</span><span title="RHH">🧬</span>
 
 -->
 
@@ -309,6 +309,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Generate random nicknames on each Pokemon naming screen (FireRed)](https://github.com/CharlesAverill/pokefirered/wiki/Generate-random-nicknames-on-each-Pokemon-naming-screen)|⭐|<span title="Script">📝</span>
 📄 [Reclaim Unused Flags](https://github.com/pret/pokeemerald/wiki/Reclaim-Unused-Flags)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Rearrange And Organise Flags](https://github.com/pret/pokeemerald/wiki/Rearrange-And-Organise-Flags)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📙 [Ruins of Alph Sliding Puzzles [+ pokefirered]](https://www.pokecommunity.com/threads/ruins-of-alph-sliding-puzzles-pokefirered.463032/)|⭐⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
