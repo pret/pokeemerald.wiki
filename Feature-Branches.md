@@ -111,7 +111,7 @@ Free up some saveblock space by removing superfluous saveblock data.
 
 For more info see this [Pokecommunity post](https://www.pokecommunity.com/showthread.php?p=10168472#post10168472).
 
-To free up some more saveblock space, see [this tutorial](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-two-lines-of-code).
+To free up some more saveblock space, see [this tutorial](https://github.com/pret/pokeemerald/wiki/Extra-save-space-with-three-lines-of-code).
 
 ## [dexnav](https://github.com/ghoulslash/pokeemerald/tree/dexnav)
 Maintainers: ghoulslash
