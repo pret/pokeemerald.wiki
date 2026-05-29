@@ -312,7 +312,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Rearrange And Organise Flags](https://github.com/pret/pokeemerald/wiki/Rearrange-And-Organise-Flags)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📙 [Ruins of Alph Sliding Puzzles [+ pokefirered]](https://www.pokecommunity.com/threads/ruins-of-alph-sliding-puzzles-pokefirered.463032/)|⭐⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Branched Alolan Evolution](https://github.com/pret/pokeemerald/wiki/Branched-Alolan-Evolution)|⭐⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
-📄 [NPCs Give Pokemon Box RS Gift Eggs (with special moves)](https://github.com/pret/pokeemerald/wiki/NPCs-Give-Pokemon-Box-RS-Gift-Eggs)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [NPCs Give Pokemon Box RS Gift Eggs (with special moves)](https://github.com/pret/pokeemerald/wiki/NPCs-Give-Pokemon-Box-RS-Gift-Eggs)|⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Daily Random Egg](https://github.com/pret/pokeemerald/wiki/Daily-Random-Egg)|⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
