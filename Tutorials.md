@@ -316,6 +316,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Branched Alolan Evolution](https://github.com/pret/pokeemerald/wiki/Branched-Alolan-Evolution)|⭐⭐|<span title="Items">🎒</span><span title="Script">📝</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [NPCs Give Pokemon Box RS Gift Eggs (with special moves)](https://github.com/pret/pokeemerald/wiki/NPCs-Give-Pokemon-Box-RS-Gift-Eggs)|⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Daily Random Egg](https://github.com/pret/pokeemerald/wiki/Daily-Random-Egg)|⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Add A Pokemon Seller In Mauville Game Corner](https://github.com/pret/pokeemerald/wiki/Add-A-Pokemon-Seller-In-Mauville-Game-Corner)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
