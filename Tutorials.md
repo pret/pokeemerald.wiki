@@ -537,21 +537,21 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 
 ### More
 Tutorials hosted elsewhere
-<!-- 📄 []()|⭐|⭐ -->
+<!-- 📄 []()|✅|✅ -->
 
 Repo (in alphabetical order)|<span>Tutorials</span>|<span>Branches</span>|<span>Notes</span>
 --|:-:|:-:|:-:
-📄 [AsparagusEduardo](https://github.com/AsparagusEduardo/pokeemerald)|⭐| - |
-📄 [Bivurnum branches](https://github.com/Bivurnum/pokeemerald) / [wiki](https://github.com/Bivurnum/decomps-resources/wiki)|⭐|⭐|
-📄 [Bivurnum wiki](https://github.com/Bivurnum/decomps-resources/wiki)|⭐|⭐|
-📄 [ghoulslash](https://github.com/ghoulslash/pokeemerald/wiki)|⭐|⭐|
-📄 [LOuroboros](https://github.com/LOuroboros/pokeemerald)| - |⭐| mostly covers `expansion`
-📄 [Merpp](https://github.com/aarant/pokeemerald)| - |⭐| Pokemon followers; lighting
-📄 [PokeSanFran](https://github.com/PokemonSanFran/pokeemerald/wiki)|⭐|⭐|
-📄 [RH-Hideout `expansion`](https://github.com/rh-hideout/pokeemerald-expansion/wiki)|⭐| - | mostly covers `expansion`
-📄 [surskitty](https://github.com/surskitty/pokeemerald)|⭐|⭐|
-📄 [Team Aqua's Hideout Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/) / [wiki](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki)|⭐|⭐| numerous assets such as sprites, sounds and tilesets 
-📄 [TheXaman](https://github.com/TheXaman/pokeemerald/)| - |⭐| tx_debug_system; tx_randomizer_and_challenges
+📄 [AsparagusEduardo](https://github.com/AsparagusEduardo/pokeemerald)|✅| - |
+📄 [Bivurnum branches](https://github.com/Bivurnum/pokeemerald) / [wiki](https://github.com/Bivurnum/decomps-resources/wiki)|✅|✅|
+📄 [Bivurnum wiki](https://github.com/Bivurnum/decomps-resources/wiki)|✅|✅|
+📄 [ghoulslash](https://github.com/ghoulslash/pokeemerald/wiki)|✅|✅|
+📄 [LOuroboros](https://github.com/LOuroboros/pokeemerald)| - |✅| mostly covers `expansion`
+📄 [Merpp](https://github.com/aarant/pokeemerald)| - |✅| Pokemon followers; lighting
+📄 [PokeSanFran](https://github.com/PokemonSanFran/pokeemerald/wiki)|✅|✅|
+📄 [RH-Hideout `emerald-expansion`](https://github.com/rh-hideout/pokeemerald-expansion/wiki)|✅| - | mostly covers `expansion`
+📄 [surskitty](https://github.com/surskitty/pokeemerald)|✅|✅|
+📄 [Team Aqua's Hideout Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/) / [wiki](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki)|✅|✅| numerous assets such as sprites, sounds and tilesets 
+📄 [TheXaman](https://github.com/TheXaman/pokeemerald/)| - |✅| tx_debug_system; tx_randomizer_and_challenges
 
 
 Decomp Hacks
