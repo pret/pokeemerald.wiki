@@ -80,3 +80,22 @@ Naturally, the `end` is not required in this instance either, since you know tha
 
 And that's it!
 
+Note: Nintendo's Switch revision to FRLG removed this feature by simply stubbing out InitUnionRoom
+
+ void InitUnionRoom(void)
+ {
+-    struct WirelessLink_URoom * data;
+-
+     sUnionRoomPlayerName[0] = EOS;
+-    CreateTask(Task_InitUnionRoom, 0);
+-    sWirelessLinkMain.uRoom = sWirelessLinkMain.uRoom; // Needed to match.
+-    sWirelessLinkMain.uRoom = data = AllocZeroed(sizeof(struct WirelessLink_URoom));
+-    sURoom = sWirelessLinkMain.uRoom;
+-    data->state = 0;
+-    data->textState = 0;
+-    data->unknown = 0;
+-    data->unreadPlayerId = 0;
+-    sUnionRoomPlayerName[0] = EOS;
+ }
+
+Note that you can also remove the writing to sUnionRoomPlayerName[0] = EOS, since it is never written to or read anyway.
