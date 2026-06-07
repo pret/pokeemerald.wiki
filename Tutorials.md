@@ -222,7 +222,11 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Faster HP Recovery in the Party Menu](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10877132)|⭐|<span title="UI">📋</span>
 📄 [Craft Menu / Crafting System](https://github.com/redsquidz/pokeemerald/wiki/Craft-Menu)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Script">📝
 📄 [Make Move Relearner Teach Egg Moves With A Flag](https://github.com/pret/pokeemerald/wiki/Make-Move-Relearner-Teach-Egg-Moves-With-A-Flag)|⭐|<span title="UI">📋</span><span title="Script">📝
-
+📄 [UI and Menu Resources (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/UI-and-menu-resources)|⭐⭐|<span title="UI">📋</span>
+📄 [Generating Title Screen Text Graphic (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Generating-Title-Screen-Text-Graphic)|⭐⭐|<span title="UI">📋</span>
+📄 [Support 2x2 Cities on the Region Map (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Support-2x2-Cities-on-the-Region-Map)|⭐⭐|<span title="UI">📋</span>
+📄 [How to Change the Title Screen for pokeemerald (and expansion) (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/How-to-Change-the-Title-Screen-for-pokeemerald-(and-expansion))|⭐⭐|<span title="UI">📋</span>
+📄 [Skip large gaps in the Pokédex (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Skip-large-gaps-in-Pok%C3%A9dex)|⭐⭐|<span title="UI">📋</span>
 [⬆️ Back to the top](#list)
 
 ### Item
@@ -266,6 +270,9 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Feed any number of pokéblocks](https://www.pokecommunity.com/showpost.php?p=10364627)|⭐|<span title="Items">🎒</span>
 📄 [Change initial PC items](https://github.com/pret/pokeemerald/wiki/Change-initial-PC-items)|⭐|<span title="Items">🎒</span>
 📄 [Add Thief Ball](https://github.com/pret/pokeemerald/wiki/Add-Thief-Ball)|⭐⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="Script">📝</span><span title="GFX">🎨</span>
+📄 [Create Written Mail In PC Mailbox (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Create-Written-Mail-In-PC-Mailbox)|⭐⭐|<span title="Items">🎒</span>
+📄 [Speed Up Held Item Animation (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Speed-Up-Held-Item-Animation)|⭐⭐|<span title="Items">🎒</span>
+📄 [Making Hidden Items Respawn Everyday (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Making-Hidden-Items-Respawn-Everyday)|⭐⭐|<span title="Items">🎒</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
@@ -320,6 +327,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [New Evolution Methods & Block Evolution](https://github.com/pret/pokeemerald/wiki/New-Evolution-Methods)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [TeamAqua's Useful Script Commands, Specials, and Macros](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Useful-Script-Commands,-Specials,-and-Macros)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [A Crash Course on Cutscenes (FAQ)](https://github.com/tustin2121/pokeemerald/wiki/A-Crash-Course-on-Cutscenes-(FAQ))|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Time based Nurse Joy greetings (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Time-based-Nurse-Joy-greetings)|⭐⭐|<span title="Script">📝</span>
+📄 [Continue Script After Warp (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Continue-Script-After-Warp)|⭐⭐|<span title="Script">📝</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
@@ -400,6 +409,12 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Make Mirage Island Check PC Pokémon](https://github.com/pret/pokeemerald/wiki/Make-Mirage-Island-Check-PC-Pok%C3%A9mon)|⭐| <span title="Overworld">🌎</span>
 📙 [Tileset Animation Tutorial](https://www.pokecommunity.com/threads/tile-inserting-animating-tutorial.422362/)|⭐| <span title="Overworld">🌎🎨</span>
 📄 [Day Night System](https://github.com/Ashingda/pokeemerald-public/wiki/Day-Night-System/)|⭐⭐| <span title="Overworld">🌎🎨⚔</span>
+📄 [Dynamic Warp (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Dynamic-Warp)|⭐⭐|<span title="Overworld">🌎</span>
+📄 [Put random birds on the roofs of your towns! (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Put-random-birds-on-the-roofs-of-your-towns!>)|⭐⭐|<span title="Overworld">🌎</span>
+📄 [Always hook a fish, and they cant get away (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Fish-are-always-hooked,-and-cant-get-away>)|⭐⭐|<span title="Overworld">🌎</span>
+📄 [Easily Toggle Different Wild Encounter Tables (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Easily-Toggle-Different-Wild-Encounter-Tables)|⭐⭐|<span title="Overworld">🌎</span>
+📄 [Wander In Grass and Surfable Water Movement Types (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Create-Wander-in-Grass-and-Surfable-Water-Movement-Types)|⭐⭐|<span title="Overworld">🌎</span>
+📄 [Overworld Speedup (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Overworld-Speedup)|⭐⭐|<span title="Overworld">🌎</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
@@ -436,7 +451,10 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄[Removing the Animation Affines](https://github.com/pret/pokeemerald/wiki/Removing-the-Animation-Affines)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 📄[Title Screen Easy Fade Colors](https://github.com/Bivurnum/decomps-resources/wiki/Title-Screen-Easy-Fade-Colors)|⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 📄[80x80 Sprites](https://github.com/pret/pokeemerald/wiki/80x80-Sprites)|⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
-
+📄 [Adding FRLG Style Doors (16x16) (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Adding-FRLG-Style-Doors)|⭐⭐|<span title="GFX">🎨</span>
+📄 [Micro Tileset Insertion Summary (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Micro-Tileset-Insertion-Summary>)|⭐⭐|<span title="GFX">🎨</span>
+📄 [Porytiles Automation with Aseprite and Shell Script (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Porytiles-automation-with-Aseprite-CLI-and-Shell-script)|⭐⭐|<span title="GFX">🎨</span>
+📄 [Adding "POKé" as a Stylized Text Option (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Adding-%22POK%C3%A9%22-as-a-Stylized-Text-Option)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Battling
@@ -499,7 +517,9 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔</span><span title="Items">🎒🎨</span><span title="RHH">🧬</span>
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
 📄 [Add a 4th Starter that is a random Pokemon](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
-
+📙 [Adding A Status Effect (TeamAqua's Asset Repo)](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit#heading=h.q559j3b0ywtd)|⭐⭐|<span title="Battle">⚔</span>
+📄 [Make Pokémon animate after a KO (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Make-Pok%C3%A9mon-animate-after-a-KO)|⭐⭐|<span title="Battle">⚔</span>
+📄 [Buffing & Adding Abilities (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Buffing-&-Adding-abilities>)|⭐⭐|<span title="Battle">⚔</span>
 [⬆️ Back to the top](#list)
 
 ### Music
@@ -514,7 +534,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Custom Battle Music Via Scripting (Emerald / Firered)](https://www.pokecommunity.com/showpost.php?p=10341282)|⭐|<span title="Script">📝</span><span title="GFX">🎹</span><span title="Music">⚔</span>
 📄 [Battle music changes depending on the map the player is in](https://github.com/pret/pokeemerald/wiki/Map-Based-Trainer-Battle-Music)|⭐|<span title="GFX">🎹</span><span title="Music">⚔</span>
 📄 [Changing the Battle Music Depending on the Opponent](https://github.com/pret/pokeemerald/wiki/Changing-the-Battle-Music-Depending-on-the-Opponent)|⭐|<span title="Music">🎹</span>
-
+📄 [Battle BGM changes upon last switch in (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Battle-BGM-changes-upon-last-switch-in)|⭐⭐|<span title="Music">🎹</span>
 [⬆️ Back to the top](#list)
 
 ### Code
@@ -555,7 +575,7 @@ Repo (in alphabetical order)|<span>Tutorials</span>|<span>Branches</span>|<span>
 📄 [surskitty](https://github.com/surskitty/pokeemerald)|✅|✅|
 📄 [Team Aqua's Hideout Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/) / [wiki](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki)|✅|✅| numerous assets such as sprites, sounds and tilesets 
 📄 [TheXaman](https://github.com/TheXaman/pokeemerald/)| - |✅| tx_debug_system; tx_randomizer_and_challenges
-
+[⬆️ Back to the top](#list)
 
 Decomp Hacks
 > This is not an exhaustive list, but just a selection of projects  
@@ -567,5 +587,6 @@ Decomp Hacks
 * [Modern Emerald](https://github.com/resetes12/pokeemerald) by resetes12 | modern features; evolutions added; randomizer; nuzlocke
 * [PokeClassic](https://github.com/danenders/pokeclassic) by danenders | Yellow remake; last updated Aug 2023
 * [PokeGlazed](https://github.com/TrainerX493/pokeglazed) by TrainerX493 | beginnings of a Glazed port; last updated April 2025
-* [R.O.W.E.](https://github.com/BelialClover/PokemonROWE) by BelialClover | open-world Emerald; last updated Jan 2022
+* [R.O.W.E.](https://github.com/BelialClover/PokemonROWE) by BelialClover | open-world Emerald; last updated Jan 2022   
 
+[⬆️ Back to the top](#list)
