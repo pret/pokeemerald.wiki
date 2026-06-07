@@ -81,7 +81,7 @@ Naturally, the `end` is not required in this instance either, since you know tha
 And that's it!
 
 Note: Nintendo's Switch revision to FRLG removed this feature by simply stubbing out InitUnionRoom
-```C
+```diff
  void InitUnionRoom(void)
  {
 -    struct WirelessLink_URoom * data;
