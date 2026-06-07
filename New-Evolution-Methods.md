@@ -1,5 +1,8 @@
 ## New Evolution Methods
 
+[updates](#edits):
+* 7th June - EVO_LEVEL_RAIN
+
 > -- part of this guide comes from [The Law's PokeCommunity post](https://www.pokecommunity.com/threads/custom-evolution-methods.417505/)  
 > -- for scripted evolution, see [Anon822's PokeCommunity post](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-21#post-10552961)  
 > (example: Eevee evolves into Leafeon when you interact with a Moss Stone object in Petalburg Woods)  
@@ -552,3 +555,43 @@ example evolutions using the new methods
     [SPECIES_RATTATA]    = {{EVO_ALOLA_LEVEL_NIGHT, 20, SPECIES_RATICATE_ALOLAN}},
 
     [SPECIES_PIKACHU]    = {{EVO_ALOLA_STONE, ITEM_THUNDER_STONE, SPECIES_RAICHU}},
+
+    [SPECIES_TORCHIC]    = {{EVO_LEVEL_RAIN, 7, SPECIES_COMBUSKEN}},
+
+
+***
+
+### Edits
+
+* 7th June - EVO_LEVEL_RAIN
+
+in `include/constants/pokemon.h`  
+add
+```
+#define EVO_LEVEL_RAIN           38 // level up in the rain (eg sligoo into goodra)
+```
+
+in `src/pokemon.c`  
+add
+```
+#include "field_weather.h"
+#include "constants/weather.h"
+```
+
+in section `u16 GetEvolutionTargetSpecies`  
+add to EVO_NORMAL section:
+```
+            case EVO_LEVEL_RAIN:
+                j = GetCurrentWeather();
+                if ((j == WEATHER_RAIN || j == WEATHER_RAIN_THUNDERSTORM || j == WEATHER_DOWNPOUR) && gEvolutionTable[species][i].param <= level)
+                    targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                break;
+```
+
+in `src/data/pokemon/evolution.c` add the evolution
+```
+example:
+    [SPECIES_TORCHIC]    = {{EVO_LEVEL_RAIN, 7, SPECIES_COMBUSKEN}},
+```
+
+
