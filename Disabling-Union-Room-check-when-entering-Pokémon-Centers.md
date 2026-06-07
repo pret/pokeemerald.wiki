@@ -80,7 +80,7 @@ Naturally, the `end` is not required in this instance either, since you know tha
 
 And that's it!
 
-# Method 4: Nintendo's Method: Stub out InitUnionRoom.
+# Method 4: Nintendo's Method: Stub out InitUnionRoom
 
 Nintendo's Switch revision to FRLG removed this feature by simply stubbing out InitUnionRoom
 ```diff
