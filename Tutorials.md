@@ -318,6 +318,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Daily Random Egg](https://github.com/pret/pokeemerald/wiki/Daily-Random-Egg)|⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Add A Pokemon Seller In Mauville Game Corner](https://github.com/pret/pokeemerald/wiki/Add-A-Pokemon-Seller-In-Mauville-Game-Corner)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [New Evolution Methods & Block Evolution](https://github.com/pret/pokeemerald/wiki/New-Evolution-Methods)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [TeamAqua's Useful Script Commands, Specials, and Macros](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Useful-Script-Commands,-Specials,-and-Macros)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [A Crash Course on Cutscenes (FAQ)](https://github.com/tustin2121/pokeemerald/wiki/A-Crash-Course-on-Cutscenes-(FAQ))|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
