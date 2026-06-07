@@ -564,6 +564,8 @@ example evolutions using the new methods
 ### Edits
 
 * 7th June - EVO_LEVEL_RAIN
+<img width="240" height="160" alt="evo_rain" src="https://github.com/user-attachments/assets/25649ae4-f092-4a25-a36b-2a62a2cb3a61" />
+
 
 in `include/constants/pokemon.h`  
 add
