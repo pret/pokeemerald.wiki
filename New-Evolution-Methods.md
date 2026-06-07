@@ -108,6 +108,8 @@ in evolution method section, add after `#define EVO_BEAUTY`
 #define EVO_ALOLA_LEVEL_NIGHT    35 // reach specified level, is night, hold ITEM_STRANGE_SOUVENIR
 #define EVO_ALOLA_STONE          36 // use evo stone, hold ITEM_STRANGE_SOUVENIR
 #define EVO_LEVEL_LOCATION       37 // Pokémon levels up in a specific location
+#define EVO_LEVEL_RAIN           38 // reach specified level in the rain
+
 
 // end of new evo methods
 
@@ -429,6 +431,11 @@ replace everything with:
                         targetSpecies = gEvolutionTable[species][i].targetSpecies;
                 }
                 break;
+            case EVO_LEVEL_RAIN:
+                j = GetCurrentWeather();
+                if ((j == WEATHER_RAIN || j == WEATHER_RAIN_THUNDERSTORM || j == WEATHER_DOWNPOUR) && gEvolutionTable[species][i].param <= level)
+                    targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                break;
             }
         }
         break;
@@ -558,19 +565,16 @@ example evolutions using the new methods
 
     [SPECIES_TORCHIC]    = {{EVO_LEVEL_RAIN, 7, SPECIES_COMBUSKEN}},
 
-
 ***
 
 ### Edits
 
 * 7th June - EVO_LEVEL_RAIN
-<img width="240" height="160" alt="evo_rain" src="https://github.com/user-attachments/assets/25649ae4-f092-4a25-a36b-2a62a2cb3a61" />
-
 
 in `include/constants/pokemon.h`  
 add
 ```
-#define EVO_LEVEL_RAIN           38 // level up in the rain (eg sligoo into goodra)
+#define EVO_LEVEL_RAIN           38 // reach specified level in the rain
 ```
 
 in `src/pokemon.c`  
@@ -595,5 +599,3 @@ in `src/data/pokemon/evolution.c` add the evolution
 example:
     [SPECIES_TORCHIC]    = {{EVO_LEVEL_RAIN, 7, SPECIES_COMBUSKEN}},
 ```
-
-
