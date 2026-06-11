@@ -569,7 +569,7 @@ Repo (in alphabetical order)|<span>Tutorials</span>|<span>Branches</span>|<span>
 📄 [Bivurnum branches](https://github.com/Bivurnum/pokeemerald) / [wiki](https://github.com/Bivurnum/decomps-resources/wiki)|✅|✅|
 📄 [Bivurnum wiki](https://github.com/Bivurnum/decomps-resources/wiki)|✅|✅|
 📄 [ghoulslash](https://github.com/ghoulslash/pokeemerald/wiki)|✅|✅|
-📄 [LOuroboros](https://github.com/LOuroboros/pokeemerald)| - |✅| mostly covers `expansion`
+📄 [Lunos (LOuroboros)](https://github.com/LOuroboros/pokeemerald)| - |✅| mostly covers `expansion`
 📄 [Merpp](https://github.com/aarant/pokeemerald)| - |✅| Pokemon followers; lighting
 📄 [PokeSanFran](https://github.com/PokemonSanFran/pokeemerald/wiki)|✅|✅|
 📄 [RH-Hideout `emerald-expansion`](https://github.com/rh-hideout/pokeemerald-expansion/wiki)|✅| - | mostly covers `expansion`
