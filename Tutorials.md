@@ -458,6 +458,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Micro Tileset Insertion Summary (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Micro-Tileset-Insertion-Summary>)|⭐⭐|<span title="GFX">🎨</span>
 📄 [Porytiles Automation with Aseprite and Shell Script (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Porytiles-automation-with-Aseprite-CLI-and-Shell-script)|⭐⭐|<span title="GFX">🎨</span>
 📄 [Adding "POKé" as a Stylized Text Option (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Adding-%22POK%C3%A9%22-as-a-Stylized-Text-Option)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
+📄 [Surfing Pokemon Overworld Sprites by Slawter666](https://www.pokecommunity.com/threads/unique-surfing-overworlds.415063/)&nbsp;&nbsp;/&nbsp;&nbsp;[Branch](https://github.com/Slawter666/pokeemerald/tree/surfable)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
+📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(surskitty's emerald-expansion version)](https://github.com/rh-hideout/pokeemerald-expansion/compare/master...surskitty:pokeemerald:surfable)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
 [⬆️ Back to the top](#list)
 
 ### Battling
@@ -492,7 +494,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Competitive IVs for eggs](https://www.pokecommunity.com/showpost.php?p=10449489)|⭐|<span title="Battle">⚔</span>
 📙 [REMOVING LEVEL FROM COMBAT STATISTICS EMERALD](https://www.pokecommunity.com/showpost.php?p=10521173)|⭐|<span title="Battle">⚔</span>
 📄 [Create Shiny Pokemon with a Flag](https://github.com/pret/pokeemerald/wiki/Shiny-Creation-With-a-Flag)|⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
-📄 [Change Starter Pokémon](https://github.com/pret/pokeemerald/wiki/Change-Starter-Pok%C3%A9mon)|⭐|<span title="Battle">⚔</span>
 📙 [Adding EVs to Trainers](https://www.pokecommunity.com/showpost.php?p=10135792&postcount=57)|⭐⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Improved Editing Trainer Parties](https://www.pokecommunity.com/showpost.php?p=10260418&postcount=200)|⭐⭐|<span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Improving Switching AI #2](https://www.pokecommunity.com/showpost.php?p=10264391)|⭐⭐|<span title="Battle">⚔</span>
@@ -519,7 +520,9 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Item Limits In Battle](https://github.com/pret/pokeemerald/wiki/Item-Limits-In-Battle/)|⭐|<span title="Battle">⚔🎒</span>
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔</span><span title="Items">🎒🎨</span><span title="RHH">🧬</span>
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
+📄 [Change Starter Pokémon](https://github.com/pret/pokeemerald/wiki/Change-Starter-Pok%C3%A9mon)|⭐|<span title="Battle">⚔</span>
 📄 [Add a 4th Starter that is a random Pokemon](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
+📙 [Make Every Pokemon A Starter](https://www.pokecommunity.com/threads/making-every-pokemon-a-starter.433814/)|⭐⭐⭐|<span title="Battle">⚔</span>
 📙 [Adding A Status Effect (TeamAqua's Asset Repo)](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit#heading=h.q559j3b0ywtd)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Make Pokémon animate after a KO (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Make-Pok%C3%A9mon-animate-after-a-KO)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Buffing & Adding Abilities (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Buffing-&-Adding-abilities>)|⭐⭐|<span title="Battle">⚔</span>
