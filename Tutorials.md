@@ -331,6 +331,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Time based Nurse Joy greetings (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Time-based-Nurse-Joy-greetings)|⭐⭐|<span title="Script">📝</span>
 📄 [Continue Script After Warp (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Continue-Script-After-Warp)|⭐⭐|<span title="Script">📝</span>
 📄 [Game Corner Expansion](https://github.com/heyopc/pokeemerald-gamecorner-expansion)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
+📙 [Allow Releasing An Egg](https://www.pokecommunity.com/threads/pokeemerald-allow-release-egg.536952/)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
