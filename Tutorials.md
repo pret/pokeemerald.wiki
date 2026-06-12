@@ -418,6 +418,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Easily Toggle Different Wild Encounter Tables (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Easily-Toggle-Different-Wild-Encounter-Tables)|⭐⭐|<span title="Overworld">🌎</span>
 📄 [Wander In Grass and Surfable Water Movement Types (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Create-Wander-in-Grass-and-Surfable-Water-Movement-Types)|⭐⭐|<span title="Overworld">🌎</span>
 📄 [Overworld Speedup (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Overworld-Speedup)|⭐⭐|<span title="Overworld">🌎</span>
+📙 [Soar in the sky on Latias/Latios using Eon Flute (ORAS)](https://www.pokecommunity.com/threads/eon-flute-soaring.422107/)&nbsp;&nbsp;/&nbsp;&nbsp;[Compare](https://github.com/pret/pokeemerald/compare/master...Artrios:pokeemerald:soar)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
 [⬆️ Back to the top](#list)
 
 ### Graphics
