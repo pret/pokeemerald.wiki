@@ -589,7 +589,6 @@ Decomp Hacks
 > Inspect the code to see how others have written code and implemented changes
 
 
-* [Crossroads](https://github.com/eonlynx/pokecrossroads) by eonlynx | Kanto, Hoenn and Johto in one game!
 * [CrystalDust](https://github.com/Sierraffinity/CrystalDust) by Sierraaffinity | Crystal remake; last updated Dec 2022
 * [Heart'n'Soul](https://github.com/PokemonHnS-Development/pokemonHnS) by HnS-Development | demake of Gev IV HeartGold & SoulSilver
 * [Modern Emerald](https://github.com/resetes12/pokeemerald) by resetes12 | modern features; evolutions added; randomizer; nuzlocke
