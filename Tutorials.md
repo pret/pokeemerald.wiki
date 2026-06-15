@@ -274,6 +274,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Create Written Mail In PC Mailbox (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Create-Written-Mail-In-PC-Mailbox)|⭐⭐|<span title="Items">🎒</span>
 📄 [Speed Up Held Item Animation (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Speed-Up-Held-Item-Animation)|⭐⭐|<span title="Items">🎒</span>
 📄 [Making Hidden Items Respawn Everyday (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Making-Hidden-Items-Respawn-Everyday)|⭐⭐|<span title="Items">🎒</span>
+📄 [How To Add New Items](https://github.com/pret/pokeemerald/wiki/How-To-Add-New-Items)|⭐⭐|<span title="Items">🎒</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
