@@ -18,8 +18,16 @@ Your image should be saved as a .png with a bit depth of 4, allowing for a maxim
 The overworld graphics, or object event graphics, are located in **graphics/object_events/pics** so it is recommended to save your image there.
 
 ## 2. Adding your image
+[important note: in 2026, pret's pokeemerald has changed the way objects and sprites are handled. Adding a new image will vary depending if you are using an older version that still uses `INCBIN` and the file `spreadsheet_rules.mk`]  
 Within **src/data/object_events/object_event_graphics.h** add a label for your image:
 
+**FOR VERSIONS WHICH USE `INCGFX`:** This now has the file extension (png) as part of the entry and now includes the sizes here rather than in an external file. –mwidth and –mheight represent the size of one frame of your spritesheet, in tiles rather than pixels (1 tile is 8x8 pixels).
+```
+const u32 gObjectEventPic_Example[] = INCGFX_U32("graphics/object_events/pics/people/example.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Example[] = INCGFX_U16("graphics/object_events/palettes/example.pal", ".gbapal");
+```
+
+**FOR OLD VERSIONS USING `INCBIN`:**
 ```c
 const u32 gObjectEventPic_Example[] = INCBIN_U32("graphics/object_events/pics/people/example.4bpp");
 ```
@@ -27,7 +35,8 @@ If you want your new overworld to use a new palette, then add that too. The pale
 ```c
 const u16 gObjectEventPalette_Example[] = INCBIN_U16("graphics/object_events/pics/people/example.gbapal");
 ```
-Next, you need to specify the build rules for the sprite sheet within **spritesheet_rules.mk**.
+
+Then you need to specify the build rules for the sprite sheet within **spritesheet_rules.mk**. **(Only required for older versions; not needed if you used INCGFX)**
 
 –mwidth and –mheight represent the size of one frame of your spritesheet, in tiles rather than pixels (1 tile is 8x8 pixels).
 Each frame of the example above is 32x32 pixels so the build rule becomes:
