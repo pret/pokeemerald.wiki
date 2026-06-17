@@ -227,6 +227,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Support 2x2 Cities on the Region Map (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Support-2x2-Cities-on-the-Region-Map)|⭐⭐|<span title="UI">📋</span>
 📄 [How to Change the Title Screen for pokeemerald (and expansion) (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/How-to-Change-the-Title-Screen-for-pokeemerald-(and-expansion))|⭐⭐|<span title="UI">📋</span>
 📄 [Skip large gaps in the Pokédex (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Skip-large-gaps-in-Pok%C3%A9dex)|⭐⭐|<span title="UI">📋</span>
+📄 [Quest Menu (ghoulslash)](https://www.pokecommunity.com/showthread.php?t=434462)|⭐⭐|<span title="UI">📋</span>
+📄 [Unbound Quest Menu](https://github.com/PokemonSanFran/pokeemerald/wiki/Unbound-Quest-Menu)|⭐⭐|<span title="UI">📋</span>
 [⬆️ Back to the top](#list)
 
 ### Item
@@ -241,12 +243,13 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Faster Berry Interactions](https://www.pokecommunity.com/showpost.php?p=10164065&postcount=82)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Surfboard](https://www.pokecommunity.com/showpost.php?p=10201173&postcount=140)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10407444)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
+📙 [HM Items](https://www.pokecommunity.com/showpost.php?p=10386496)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
+📄 [QOL Field Moves / HMs as items](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves)|⭐⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Modifying the Pickup Ability's Item Table](https://www.pokecommunity.com/showpost.php?p=9987541&postcount=11)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Display Item Desciptions on First Obtain](https://www.pokecommunity.com/showpost.php?p=10126502&postcount=46)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span><span title="RHH">🧬</span>
 📙 [Register Items with L/R](https://www.pokecommunity.com/showpost.php?p=10134388&postcount=56)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Checking Ash Collected in Soot Sack](https://www.pokecommunity.com/showpost.php?p=10222284&postcount=178)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Remove the Need to Water Berries on Rainy Routes](https://www.pokecommunity.com/showpost.php?p=10349397&postcount=258)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
-📙 [HM Items](https://www.pokecommunity.com/showpost.php?p=10386496)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📙 [Headbutt in the overworld](https://www.pokecommunity.com/showpost.php?p=10401331)|⭐|<span title="Items">🎒</span><span title="Overworld">🌎</span>
 📄 [FRLG/DP+ White Out Money Calculation](https://github.com/pret/pokeemerald/wiki/Better-White-Out-Money-Calculation)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Update Sitrus Berry's effect to Gen 4 standard](https://github.com/pret/pokeemerald/wiki/Update-Sitrus-Berry's-effect-to-Gen-4-standard)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
@@ -275,6 +278,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Speed Up Held Item Animation (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Speed-Up-Held-Item-Animation)|⭐⭐|<span title="Items">🎒</span>
 📄 [Making Hidden Items Respawn Everyday (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Making-Hidden-Items-Respawn-Everyday)|⭐⭐|<span title="Items">🎒</span>
 📄 [How To Add New Items](https://github.com/pret/pokeemerald/wiki/How-To-Add-New-Items)|⭐⭐|<span title="Items">🎒</span>
+📄 [Pokevial: healing Pokemon with a new item](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial)|⭐⭐|<span title="Items">🎒</span>
+📄 [Hexorb: give status conditions to Pokemon](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)|⭐⭐|<span title="Items">🎒</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
@@ -528,6 +533,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Adding A Status Effect (TeamAqua's Asset Repo)](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit#heading=h.q559j3b0ywtd)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Make Pokémon animate after a KO (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Make-Pok%C3%A9mon-animate-after-a-KO)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Buffing & Adding Abilities (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Buffing-&-Adding-abilities>)|⭐⭐|<span title="Battle">⚔</span>
+📄 [Battle Arcade from Platinum backport](https://github.com/PokemonSanFran/pokeemerald/wiki/Battle-Arcade)|⭐⭐|<span title="Battle">⚔</span>
+📄 [Restricted Sparring from Sword/Shield backport](https://github.com/PokemonSanFran/pokeemerald/wiki/Restricted-Sparring)|⭐⭐|<span title="Battle">⚔</span>
 [⬆️ Back to the top](#list)
 
 ### Music
