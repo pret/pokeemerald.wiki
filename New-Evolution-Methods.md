@@ -618,8 +618,8 @@ example evolutions using the new methods
 
     [SPECIES_TORCHIC]    = {{EVO_LEVEL_RAIN, 7, SPECIES_COMBUSKEN}},
 
-    [SPECIES_EEVEE]      = {{EVO_LEVEL_NATURE_AMPED, 6, SPECIES_WIGGLYTUFF},
-                            {EVO_LEVEL_NATURE_LOW_KEY, 6, SPECIES_CLEFABLE}},
+    [SPECIES_TOXEL]      = {{EVO_LEVEL_NATURE_AMPED, 30, SPECIES_TOXTRICITY_AMPED},
+                            {EVO_LEVEL_NATURE_LOW_KEY, 30, SPECIES_TOXTRICITY_LOW_KEY}},
 
 ***
 
@@ -665,16 +665,16 @@ Toxel evolves into "Low Key Form" if its Nature is Lonely, Bold, Relaxed, Timid,
 -- Eevee is used for this example for fun. NATURE_AMPED evolves into Wigglytuff, NATURE_LOW_KEY evolves into Clefable  
 <img width="240" height="160" alt="1emon" src="https://github.com/user-attachments/assets/15583352-4ea1-4326-ace8-e82de72da852" />
 <img width="240" height="160" alt="1evo" src="https://github.com/user-attachments/assets/963b2c45-1229-417e-8608-15d81349016f" />
-
+_
 <img width="240" height="160" alt="2emon" src="https://github.com/user-attachments/assets/c38e1b74-d3d8-4649-a701-1cd8a0f975cb" />
 <img width="240" height="160" alt="2evo" src="https://github.com/user-attachments/assets/e419c56d-9c9a-426a-b1c7-892e84820332" />
-
+_
 <img width="240" height="160" alt="3emon" src="https://github.com/user-attachments/assets/e9c6d026-0df3-429a-bc89-6f865ab8aff3" />
 <img width="240" height="160" alt="3evo" src="https://github.com/user-attachments/assets/13b7aa4c-47c1-412c-b598-a6a62d1c6906" />
-
+_
 <img width="240" height="160" alt="4emon" src="https://github.com/user-attachments/assets/9260f790-d096-4982-ac27-96872c0719b4" />
 <img width="240" height="160" alt="4evo" src="https://github.com/user-attachments/assets/127b22de-d167-4364-a569-5aae682d6c85" />
-
+_
 <img width="240" height="160" alt="5emon" src="https://github.com/user-attachments/assets/4fe08804-688d-40b5-8a1e-c0df0533ff64" />
 <img width="240" height="160" alt="5evo" src="https://github.com/user-attachments/assets/d6c06d49-bec4-4eea-a1d8-8150ebe4efa7" />
 
