@@ -183,7 +183,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Remove Low Health Beeps](https://www.pokecommunity.com/showpost.php?p=10246778&postcount=194)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [Tweaking the count of health beeps](https://github.com/pret/pokeemerald/wiki/Tweaking-the-count-of-health-beeps)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📄 [Show IVs/EVs in Summary Screen](https://github.com/pret/pokeemerald/wiki/Show-IVs-EVs-in-Summary-Screen)|⭐⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
-📙 [Modifying Starter Pokémon](https://www.pokecommunity.com/showpost.php?p=9962255&postcount=3)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Make the game read the dynamic type of Hidden Power in battles](https://www.pokecommunity.com/showpost.php?p=10269149)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Have the game display Hidden Power's true base power (for pre - Gen VI power calculations)](https://www.pokecommunity.com/showpost.php?p=10269828)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
 📙 [Shortcut to run quickly from wild battles](https://www.pokecommunity.com/showpost.php?p=10460247)|⭐|<span title="UI">📋</span><span title="Battle">⚔</span>
@@ -528,6 +527,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔</span><span title="Items">🎒🎨</span><span title="RHH">🧬</span>
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
 📄 [Change Starter Pokémon](https://github.com/pret/pokeemerald/wiki/Change-Starter-Pok%C3%A9mon)|⭐|<span title="Battle">⚔</span>
+📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Avara's PokeCommunity version](https://www.pokecommunity.com/showpost.php?p=9962255&postcount=3)|⭐|<span title="Battle">⚔</span>
 📄 [Add a 4th Starter that is a random Pokemon](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
 📙 [Make Every Pokemon A Starter](https://www.pokecommunity.com/threads/making-every-pokemon-a-starter.433814/)|⭐⭐⭐|<span title="Battle">⚔</span>
 📙 [Adding A Status Effect (TeamAqua's Asset Repo)](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit#heading=h.q559j3b0ywtd)|⭐⭐|<span title="Battle">⚔</span>
