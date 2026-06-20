@@ -522,7 +522,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding Custom Status Conditions](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit?usp=sharing)|⭐|<span title="Battle">⚔</span>
 📙 [Wild Pokémon Drop Held Item on Fainting](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10833382)|⭐|<span title="Battle">⚔</span><span title="Items">🎒</span>
 📄 [Add Choice Specs Scarf hold item effects](https://github.com/pret/pokeemerald/wiki/Add-Choice-Specs-Scarf-hold-item-effects)|⭐|<span title="Battle">⚔</span><span title="Items">🎒</span>
-📄 [Improve Partner Battle Code](https://github.com/pret/pokeemerald/wiki/Improve-Partner-Battle-Code/)|⭐|<span title="Battle">🐛⚔🎒</span>
 📄 [Item Limits In Battle](https://github.com/pret/pokeemerald/wiki/Item-Limits-In-Battle/)|⭐|<span title="Battle">⚔🎒</span>
 📙 [Held Item Animation in HGSS Style](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10569137)|⭐|<span title="Battle">⚔</span><span title="Items">🎒🎨</span><span title="RHH">🧬</span>
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
@@ -535,6 +534,9 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Buffing & Adding Abilities (TeamAqua's Asset Repo)](<https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Buffing-&-Adding-abilities>)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Battle Arcade from Platinum backport](https://github.com/PokemonSanFran/pokeemerald/wiki/Battle-Arcade)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Restricted Sparring from Sword/Shield backport](https://github.com/PokemonSanFran/pokeemerald/wiki/Restricted-Sparring)|⭐⭐|<span title="Battle">⚔</span>
+📄 [Improve Partner Battle Code](https://github.com/pret/pokeemerald/wiki/Improve-Partner-Battle-Code/)|⭐|<span title="Battle">🐛⚔🎒</span>
+📄 [Add New Partner Battle (like Steven in Mossdeep)](https://github.com/pret/pokeemerald/wiki/Add-New-Partner-Battle)|⭐⭐⭐|<span title="Battle">⚔</span>
+
 [⬆️ Back to the top](#list)
 
 ### Music
