@@ -337,6 +337,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Continue Script After Warp (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Continue-Script-After-Warp)|⭐⭐|<span title="Script">📝</span>
 📄 [Game Corner Expansion](https://github.com/heyopc/pokeemerald-gamecorner-expansion)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
 📙 [Allow Releasing An Egg](https://www.pokecommunity.com/threads/pokeemerald-allow-release-egg.536952/)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
+📄 [Reclaim Unused Vars](https://github.com/pret/pokeemerald/wiki/Reclaim-Unused-Vars)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Rearrange And Organise Vars](https://github.com/pret/pokeemerald/wiki/Rearrange-And-Organise-Vars)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
