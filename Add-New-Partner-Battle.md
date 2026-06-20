@@ -6,6 +6,8 @@ This example adds Leaf as the partner against the placeholder Brendan and May bu
 
 Check the [compare here](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:partner_battle) or the [branch here](https://github.com/tenaya15/tenaya15emerald/tree/partner_battle)
 
+> It's also suggested to add the changes made in [Improve Partner Battle Code](https://github.com/pret/pokeemerald/wiki/Improve-Partner-Battle-Code/)
+
 
 __________
 
@@ -569,7 +571,7 @@ __________
 -- depending how you want the battles to be, change the details in both 
     [TRAINER_BRENDAN_PLACEHOLDER] and [TRAINER_MAY_PLACEHOLDER] to however you want the battles.
 
-see "how to repurpose placeholder battles" for more info.
+see [Repurposing the Link Battle placeholders](https://github.com/pret/pokeemerald/wiki/Repurposing-the-Link-Battle-placeholders) for more info.
 
 __________
 
