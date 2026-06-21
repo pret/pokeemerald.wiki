@@ -11,8 +11,8 @@ git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald
 git pull tenaya15 master
 ```
 __________
-> -- part of this guide comes from [The Law's PokeCommunity post](https://www.pokecommunity.com/threads/custom-evolution-methods.417505/)  
-> -- some code is from `pokeemerald-expansion`  
+> -- part of the methods in this guide comes from [The Law's PokeCommunity post](https://www.pokecommunity.com/threads/custom-evolution-methods.417505/)  
+> -- most of this code is from other opensource hacks, namely: `pokeemerald-expansion`, `Modern Emerald`, `pokemonHNS`, `pokemonROWE`, `scrambled-emerald`  
 > -- for scripted evolution, see [Anon822's PokeCommunity post](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-21#post-10552961)  
 > (example: Eevee evolves into Leafeon when you interact with a Moss Stone object in Petalburg Woods)  
 > -- for AsparagusEduardo's Branched Alolan Evolution, see [here]( https://github.com/pret/pokeemerald/wiki/Branched-Alolan-Evolution) or [exact commit here](https://github.com/AsparagusEduardo/pokeemerald/commit/21bc0d281f1a7139bd4cf8722bf9932adebf07e7)
