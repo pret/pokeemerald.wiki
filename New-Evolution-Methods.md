@@ -5,7 +5,14 @@
 * 17th June - EVO_LEVEL_NATURE_AMPED & EVO_LEVEL_NATURE_LOW_KEY
 * 21st June - EVO_BY_ITEM_COUNT
 
+> All of the methods in this guide are in [this branch](https://github.com/tenaya15/tenaya15emerald/tree/new_evo_methods) | ([compare here](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:new_evo_methods))
+```
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald
+git pull tenaya15 master
+```
+__________
 > -- part of this guide comes from [The Law's PokeCommunity post](https://www.pokecommunity.com/threads/custom-evolution-methods.417505/)  
+> -- some code is from `pokeemerald-expansion`  
 > -- for scripted evolution, see [Anon822's PokeCommunity post](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-21#post-10552961)  
 > (example: Eevee evolves into Leafeon when you interact with a Moss Stone object in Petalburg Woods)  
 > -- for AsparagusEduardo's Branched Alolan Evolution, see [here]( https://github.com/pret/pokeemerald/wiki/Branched-Alolan-Evolution) or [exact commit here](https://github.com/AsparagusEduardo/pokeemerald/commit/21bc0d281f1a7139bd4cf8722bf9932adebf07e7)
@@ -20,7 +27,6 @@ Bulbasaur evolving when holding a Potion|Bulbasaur not evolving when not holding
 ![](https://github.com/user-attachments/assets/a753fa50-be3a-49d6-959f-977bef23c205)|![](https://github.com/user-attachments/assets/0bb81ee0-98a9-444a-9d89-f5137495a392)|![](https://github.com/user-attachments/assets/0350a93c-b54e-4c39-b786-7e9af894516e)
 
 
-
 ## New Evolution Methods
 
 * Evolving when it knows a specific move (like Lickitung into Lickililly) or move type (Eevee into Sylveon)
@@ -32,6 +38,8 @@ Bulbasaur evolving when holding a Potion|Bulbasaur not evolving when not holding
 * Use an evo stone on a specific gender
 * Pokemon evolve into their Alolan form by leveling up or using an evo stone while holding the Strange Souvenir item
 * Location-based evolution (like Magneton evolving into Magnezone at Mt Coronet)
+* Nature-based evolution (Toxel into Amped Form or Low Key Toxtricity)
+* Evolve by item count (Gimmighoul into Gholdengo)
 
 Times of the day for specific evolutions to take place can be adjusted using the #defines in `src/pokemon.c`
 
