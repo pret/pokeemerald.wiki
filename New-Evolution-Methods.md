@@ -3,6 +3,7 @@
 [updates](#edits):
 * 7th June - EVO_LEVEL_RAIN
 * 17th June - EVO_LEVEL_NATURE_AMPED & EVO_LEVEL_NATURE_LOW_KEY
+* 21st June - EVO_BY_ITEM_COUNT
 
 > -- part of this guide comes from [The Law's PokeCommunity post](https://www.pokecommunity.com/threads/custom-evolution-methods.417505/)  
 > -- for scripted evolution, see [Anon822's PokeCommunity post](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/page-21#post-10552961)  
@@ -31,8 +32,6 @@ Bulbasaur evolving when holding a Potion|Bulbasaur not evolving when not holding
 * Use an evo stone on a specific gender
 * Pokemon evolve into their Alolan form by leveling up or using an evo stone while holding the Strange Souvenir item
 * Location-based evolution (like Magneton evolving into Magnezone at Mt Coronet)
-* Weather-based evolution (Sligoo into Goodra)
-* Nature-based (Toxel into Toxtricity "Amped" and "Low Key" forms)
 
 Times of the day for specific evolutions to take place can be adjusted using the #defines in `src/pokemon.c`
 
@@ -114,6 +113,8 @@ in evolution method section, add after `#define EVO_BEAUTY`
 #define EVO_LEVEL_RAIN           38 // reach specified level in the rain
 #define EVO_LEVEL_NATURE_AMPED   39 // reach specific level with nature
 #define EVO_LEVEL_NATURE_LOW_KEY 40 // reach specific level with nature
+#define EVO_BY_ITEM_COUNT        41 // level up and have number of specific items in bag, items then removed, DEFINE_ITEM_COUNT_FOR_EVO must be defined in src/pokemon.c
+
 
 // end of new evo methods
 
@@ -138,7 +139,7 @@ add to the end of the #include section at the top of the file:
 
 
 add to the #define section at the top after `#define FRIENDSHIP_EVO_THRESHOLD 220`
-> note: the evo methods `EVO_LEVEL_HOLD_ITEM` and `EVO_STONE_HOLD_ITEM` must have a define for each item you want as a condition, without it, or it won't compile properly. (Potion and Super Potion used here as an example)
+> note: the evo methods `EVO_LEVEL_HOLD_ITEM`, `EVO_STONE_HOLD_ITEM` and `EVO_BY_ITEM_COUNT` must have a define for each item or amount you want as a condition, without these it won't compile properly. (Potion and Super Potion used here as an example)
 
 ```
 //custom evo times
@@ -159,9 +160,10 @@ add to the #define section at the top after `#define FRIENDSHIP_EVO_THRESHOLD 22
 // uncomment to use the above times as new evolution times, else default times will be used
 //#define CUSTOM_EVO_TIMES
 
-// required for `EVO_LEVEL_HOLD_ITEM` and `EVO_STONE_HOLD_ITEM`
+// required for `EVO_LEVEL_HOLD_ITEM` / `EVO_STONE_HOLD_ITEM` / `EVO_BY_ITEM_COUNT`
 #define DEFINE_LEVEL_HOLD_ITEM      ITEM_POTION
 #define DEFINE_STONE_HOLD_ITEM      ITEM_SUPER_POTION
+#define DEFINE_ITEM_COUNT_FOR_EVO   999
 ```
 
 in section `u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mode, u16 evolutionItem)`
@@ -489,6 +491,13 @@ replace everything with:
                     }
                 }
                 break;
+            case EVO_BY_ITEM_COUNT:
+                if (CheckBagHasItem(gEvolutionTable[species][i].param, DEFINE_ITEM_COUNT_FOR_EVO))
+                {
+                    targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                    RemoveBagItem(gEvolutionTable[species][i].param, DEFINE_ITEM_COUNT_FOR_EVO);
+                }
+                break;
             }
         }
         break;
@@ -621,11 +630,13 @@ example evolutions using the new methods
     [SPECIES_TOXEL]      = {{EVO_LEVEL_NATURE_AMPED, 30, SPECIES_TOXTRICITY_AMPED},
                             {EVO_LEVEL_NATURE_LOW_KEY, 30, SPECIES_TOXTRICITY_LOW_KEY}},
 
+    [SPECIES_GIMMIGHOUL] = {{EVO_BY_ITEM_COUNT, ITEM_GIMMIGHOUL_COIN, SPECIES_GHOLDENGO}},
+
 ***
 
 ### Edits
 
-* **7th June - EVO_LEVEL_RAIN**
+* 7th June - EVO_LEVEL_RAIN
 
 in `include/constants/pokemon.h`  
 add
@@ -655,8 +666,8 @@ in `src/data/pokemon/evolution.c` add the evolution
 example:
     [SPECIES_TORCHIC]    = {{EVO_LEVEL_RAIN, 7, SPECIES_COMBUSKEN}},
 ```
-___
-* **17th June - EVO_LEVEL_NATURE_AMPED & EVO_LEVEL_NATURE_LOW_KEY**  
+
+* 17th June - EVO_LEVEL_NATURE_AMPED & EVO_LEVEL_NATURE_LOW_KEY  
 A pokemon can evolve into different evos based on their nature (like Toxel into Toxtricity)
 
 Toxel evolves into "Amped Form" if its Nature is Hardy, Brave, Adamant, Naughty, Docile, Impish, Lax, Hasty, Jolly, Naive, Rash, Sassy, or Quirky.  
@@ -665,16 +676,14 @@ Toxel evolves into "Low Key Form" if its Nature is Lonely, Bold, Relaxed, Timid,
 -- Eevee is used for this example for fun. NATURE_AMPED evolves into Wigglytuff, NATURE_LOW_KEY evolves into Clefable  
 <img width="240" height="160" alt="1emon" src="https://github.com/user-attachments/assets/15583352-4ea1-4326-ace8-e82de72da852" />
 <img width="240" height="160" alt="1evo" src="https://github.com/user-attachments/assets/963b2c45-1229-417e-8608-15d81349016f" />
-_
 <img width="240" height="160" alt="2emon" src="https://github.com/user-attachments/assets/c38e1b74-d3d8-4649-a701-1cd8a0f975cb" />
 <img width="240" height="160" alt="2evo" src="https://github.com/user-attachments/assets/e419c56d-9c9a-426a-b1c7-892e84820332" />
-_
+
 <img width="240" height="160" alt="3emon" src="https://github.com/user-attachments/assets/e9c6d026-0df3-429a-bc89-6f865ab8aff3" />
 <img width="240" height="160" alt="3evo" src="https://github.com/user-attachments/assets/13b7aa4c-47c1-412c-b598-a6a62d1c6906" />
-_
 <img width="240" height="160" alt="4emon" src="https://github.com/user-attachments/assets/9260f790-d096-4982-ac27-96872c0719b4" />
 <img width="240" height="160" alt="4evo" src="https://github.com/user-attachments/assets/127b22de-d167-4364-a569-5aae682d6c85" />
-_
+
 <img width="240" height="160" alt="5emon" src="https://github.com/user-attachments/assets/4fe08804-688d-40b5-8a1e-c0df0533ff64" />
 <img width="240" height="160" alt="5evo" src="https://github.com/user-attachments/assets/d6c06d49-bec4-4eea-a1d8-8150ebe4efa7" />
 
@@ -748,3 +757,37 @@ example:
                             {EVO_LEVEL_NATURE_LOW_KEY, 30, SPECIES_TOXTRICITY_LOW_KEY}},
 ```
 
+
+* 21st June 2026: Evolve by item count
+
+in `include/constants/pokemon.h`  
+add
+```
+#define EVO_BY_ITEM_COUNT        41 // level up and have number of specific items in bag, items then removed, DEFINE_ITEM_COUNT_FOR_EVO must be defined in src/pokemon.c
+```
+
+in `src/pokemon.c`  
+add near the start of the file, with your custom evolution times (if used)  
+(this is how many items you need to have for the mon to evolve)
+```
+#define DEFINE_ITEM_COUNT_FOR_EVO   999
+
+```
+
+in section `u16 GetEvolutionTargetSpecies`  
+add to EVO_NORMAL section:
+```
+            case EVO_BY_ITEM_COUNT:
+                if (CheckBagHasItem(gEvolutionTable[species][i].param, DEFINE_ITEM_COUNT_FOR_EVO))
+                {
+                    targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                    RemoveBagItem(gEvolutionTable[species][i].param, DEFINE_ITEM_COUNT_FOR_EVO);
+                }
+                break;
+```
+
+in `src/data/pokemon/evolution.c` add the evolution
+```
+example:
+    [SPECIES_GIMMIGHOUL] = {{EVO_BY_ITEM_COUNT, ITEM_GIMMIGHOUL_COIN, SPECIES_GHOLDENGO}},
+```
