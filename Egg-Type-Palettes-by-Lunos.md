@@ -21,7 +21,11 @@ git remote add lunos https://github.com/LOuroboros/pokeemerald.git
 git pull lunos egg_type_pal
 ```
 
-Then manually make the changes below.
+Then manually make the changes below or pull from my branch:
+```
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 egg_palettes
+```
 
 __________
 
