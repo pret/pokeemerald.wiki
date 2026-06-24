@@ -468,6 +468,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Adding "POKé" as a Stylized Text Option (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Adding-%22POK%C3%A9%22-as-a-Stylized-Text-Option)|⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Surfing Pokemon Overworld Sprites by Slawter666](https://www.pokecommunity.com/threads/unique-surfing-overworlds.415063/)&nbsp;&nbsp;/&nbsp;&nbsp;[Branch](https://github.com/Slawter666/pokeemerald/tree/surfable)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
 📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(surskitty's emerald-expansion version)](https://github.com/rh-hideout/pokeemerald-expansion/compare/master...surskitty:pokeemerald:surfable)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="GFX">🎨</span>
+📄 [Egg Type Palettes by Lunos](https://github.com/pret/pokeemerald/wiki/Egg-Type-Palettes-by-Lunos)|⭐⭐⭐|<span title="GFX">🎨</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Battling
