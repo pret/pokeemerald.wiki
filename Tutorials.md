@@ -347,7 +347,7 @@ Anything involving the overworld.
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
 📙 [Day/Night encounters](https://www.pokecommunity.com/showpost.php?p=10450677)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
-📙 [Overworld Expansion](https://www.pokecommunity.com/showpost.php?p=10221532&postcount=176)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
+📄 [Overworld Expansion: Add More Than 255 Overworld Objects (updated June 2026)](https://github.com/pret/pokeemerald/wiki/Overworld-Expansion)|⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Dynamic overworld palette system (updated May 2026)](https://github.com/pret/pokeemerald/wiki/Dynamic-overworld-palette-system)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Stair Warps](https://github.com/pret/pokeemerald/wiki/Stair-Warps)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span><span title="Code">💻</span>
 📄 [Custom Border Dimensions](https://github.com/pret/pokeemerald/wiki/Custom-Border-Dimensions)|⭐⭐|<span title="Overworld">🌎</span><span title="GFX">🎨</span>
