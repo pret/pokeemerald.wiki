@@ -1,11 +1,14 @@
+https://github.com/pret/pokeemerald/wiki/Infinity-Rare-Candy-Item
 
-## METHOD 1:
+## METHOD 1: Infinity Candy
 
 a new item called "Infinity Candy" [from pokeemerald++ by mynameisProjects](https://github.com/mynameisProjects/pokeemeraldplusplus)
 
 <img width="240" height="160" alt="infinity_candy" src="https://github.com/user-attachments/assets/4eba30a2-0277-4566-92aa-8e2605e309b3" />
 
 [compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:infinity_candy) here / [branch](https://github.com/tenaya15/tenaya15emerald/tree/infinity_candy) here
+
+> --note: this code has been modified slightly from what appears in `pokeemerald++`
 
 __________
 
@@ -150,5 +153,107 @@ void ItemUseCB_InfinityCandy(u8 taskId, TaskFunc task)
 
 ```
 __________
+
+## METHOD 2: RareCandy Box
+
+a key item "Rarecandy Box" that gives you 999x Rare Candies in your bag 
+[from Modern Emerald by resetes12](https://github.com/resetes12/pokeemerald)
+
+<img width="240" height="160" alt="rarecandy_box" src="https://github.com/user-attachments/assets/25c2de95-9426-4bd5-90b2-72adc4176e28" />
+
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:rarecandy_box) here / [branch](https://github.com/tenaya15/tenaya15emerald/tree/rarecandy_box) here
+
+__________
+
+### include/item_use.h
+
+add to end of file, before `enum ItemTMHMOrEvolutionStone`
+```
+void ItemUseOutOfBattle_InfiniteRareCandies(u8 taskId);
+```
+__________
+
+### include/constants/items.h
+
+replace an unused item (`ITEM_065 101` used for this guide) with
+```
+#define ITEM_INFINITE_RARE_CANDIES 101
+```
+__________
+
+### include/strings.h
+
+add to end of file, before `#endif // GUARD_STRINGS_H`
+```
+extern const u8 gText_infiniteCandies[];
+```
+
+__________
+
+### src/item_use.c
+
+add to end of file, before `#undef tUsingRegisteredKeyItem`
+```
+void ItemUseOutOfBattle_InfiniteRareCandies(u8 taskId)
+{
+    PlaySE(MUS_OBTAIN_ITEM);
+    AddBagItem(ITEM_RARE_CANDY, 999);
+    if (gTasks[taskId].tUsingRegisteredKeyItem) // to account for pressing select in the overworld
+    {
+        DisplayItemMessageOnField(taskId, gText_infiniteCandies, Task_CloseCantUseKeyItemMessage);
+    }
+    else
+    {
+        DisplayItemMessage(taskId, 1, gText_infiniteCandies, CloseItemMessage);
+        UpdatePocketItemList(ITEMS_POCKET);
+    }
+}
+```
+__________
+
+### src/strings.c
+
+add to end of file
+```
+const u8 gText_infiniteCandies[] = _("You obtained 999 Rare\nCandies!{PAUSE_UNTIL_PRESS}");
+```
+
+__________
+
+### src/data/item_icon_table.h
+
+replace the same item chosen above with
+```
+    [ITEM_INFINITE_RARE_CANDIES] = {gItemIcon_RareCandy, gItemIconPalette_RareCandy},
+```
+__________
+
+### src/data/items.h
+
+replace the same item chosen above with
+```
+    [ITEM_INFINITE_RARE_CANDIES] =
+    {
+        .name = _("RARECANDY BOX"),
+        .itemId = ITEM_INFINITE_RARE_CANDIES,
+        .price = 0,
+        .description = sInfiniteRareCandy,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_InfiniteRareCandies,
+    },
+```
+__________
+
+### src/data/text/item_descriptions.h
+
+add to end of file
+```
+static const u8 sInfiniteRareCandy[] = _(
+    "Gives 999 Rare\n"
+    "Candies for your\n"
+    "personal uses.");
+```
 
 
