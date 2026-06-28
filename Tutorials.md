@@ -277,7 +277,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Speed Up Held Item Animation (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Speed-Up-Held-Item-Animation)|⭐⭐|<span title="Items">🎒</span>
 📄 [Making Hidden Items Respawn Everyday (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Making-Hidden-Items-Respawn-Everyday)|⭐⭐|<span title="Items">🎒</span>
 📄 [How To Add New Items](https://github.com/pret/pokeemerald/wiki/How-To-Add-New-Items)|⭐⭐|<span title="Items">🎒</span>
-📄 [Pokevial: healing Pokemon with a new item](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial)|⭐⭐|<span title="Items">🎒</span>
+📄 [Pokevial: healing Pokemon with a new item (PSF)](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial)|⭐⭐|<span title="Items">🎒</span>
+📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternative Method by devolov](https://github.com/pret/pokeemerald/wiki/Add-A-PokeVial-Item)|⭐⭐|<span title="Items">🎒</span>
 📄 [Hexorb: give status conditions to Pokemon](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)|⭐⭐|<span title="Items">🎒</span>
 [⬆️ Back to the top](#list)
 
