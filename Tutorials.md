@@ -578,6 +578,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Debugging using printf](https://github.com/pret/pokeemerald/wiki/Debugging-using-printf)|⭐|<span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Debugging using gdb (Windows, WSL2, Visual Studio Code, mGBA)](https://github.com/pret/pokeemerald/wiki/Debugging-using-gdb-(Windows,-WSL2,-Visual-Studio-Code-mGBA))|⭐⭐⭐|<span title="Code">💻</span>
 📄 [Remove the backup save file](https://github.com/pret/pokeemerald/wiki/Remove-the-backup-save-file)|⭐|<span title="Code">💻</span>
+📄 [Saveblock Size: check the space used in save file](https://github.com/pret/pokeemerald/wiki/Saveblock-Size)|⭐|<span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 
