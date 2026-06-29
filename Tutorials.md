@@ -228,6 +228,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Skip large gaps in the Pokédex (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Skip-large-gaps-in-Pok%C3%A9dex)|⭐⭐|<span title="UI">📋</span>
 📄 [Quest Menu (ghoulslash)](https://www.pokecommunity.com/showthread.php?t=434462)|⭐⭐|<span title="UI">📋</span>
 📄 [Unbound Quest Menu](https://github.com/PokemonSanFran/pokeemerald/wiki/Unbound-Quest-Menu)|⭐⭐|<span title="UI">📋</span>
+📄 [Force Save (rather than ask to save)](https://github.com/pret/pokeemerald/wiki/Force-Save)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Item
