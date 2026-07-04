@@ -1,6 +1,9 @@
 The text printer in Emerald is very versatile and has a lot of control codes. But it seems Game Freak skipped implementing one of the control codes in the release of the game, since it was likely never used. There's a control code that pokeemerald calls the `FONT` control code, allowing you to change fonts (and thus font size) mid-text. But there's another control code right after that called the `RESET_FONT` control code that does nothing. Here's how to implement it:
 
-Go to [gflib/text.c](https://github.com/pret/pokeemerald/blob/master/gflib/text.c), find the function `RenderText` and add the following:
+In older versions of pokeemerald, go to `gflib/text.c`,  
+Or in updated versions, the file is now located at `src/text.c`  
+
+find the function `RenderText` (at line 934) and add the following:
 ```diff
             case EXT_CTRL_CODE_FONT:
                 subStruct->fontId = *textPrinter->printerTemplate.currentChar;
@@ -11,7 +14,7 @@ Go to [gflib/text.c](https://github.com/pret/pokeemerald/blob/master/gflib/text.
                 return RENDER_REPEAT;
 ```
 
-Further down the same file, find the function `GetStringWidth` and add the following as well:
+Further down the same file, find the function `GetStringWidth` (at line 1329) and add the following as well:
 ```diff
             case EXT_CTRL_CODE_ENG:
                 isJapanese = 0;
