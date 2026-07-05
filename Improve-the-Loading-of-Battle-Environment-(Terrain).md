@@ -10,7 +10,7 @@ These can also be pulled from:
 [compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:improve_battle_environment) here / [branch](https://github.com/tenaya15/tenaya15emerald/tree/improve_battle_environment) here
 __________
 
-// include/constants.battle.h
+### include/constants.battle.h
 
 
 add to the `// Battle environment defines for gBattleEnvironment.` section after the last entry
@@ -33,7 +33,7 @@ add to the `// Battle environment defines for gBattleEnvironment.` section after
 
 __________
 
-// src/battle_bg.c
+### src/battle_bg.c
 
 These need to be in the same order as the above list.
 
