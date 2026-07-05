@@ -262,8 +262,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Disable Catching Pokemon](https://github.com/pret/pokeemerald/wiki/Disable-Catching-Pokemon)|⭐|<span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
 📙 [More Trainer Items](https://www.pokecommunity.com/showpost.php?p=10131863&postcount=54)|⭐⭐|<span title="Items">🎒</span><span title="Battle">⚔</span>
 📄 [Shuckle makes Berry Juice](https://github.com/pret/pokeemerald/wiki/Shuckle-makes-Berry-Juice)|⭐|<span title="Items">🎒</span>
-📙 [Increase bag item capacity](https://www.pokecommunity.com/showpost.php?p=10523495)|⭐|<span title="Items">🎒</span>
-📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternative Method: LOuroboros `999items` branch](https://github.com/LOuroboros/pokeemerald/tree/999items) / [compare](https://github.com/DizzyEggg/pokeemerald/compare/master...LOuroboros:pokeemerald:999items) |⭐|<span title="Items">🎒</span>
+📄 [Increase bag item capacity to 999 items in a stack](https://github.com/pret/pokeemerald/wiki/Increase-item-bag-capacity)|⭐|<span title="Items">🎒</span>
 📄 [Make the Bag Able to Hold 120 Items Instead of 30](https://github.com/pret/pokeemerald/wiki/Make-the-Bag-Able-to-Hold-120-Items-Instead-of-30)|⭐|<span title="Items">🎒</span><span title="RHH">🧬</span>
 📄 [Item Automatically Goes to PC if Bag is Full](https://github.com/pret/pokeemerald/wiki/Item-Automatically-Goes-to-PC-if-Bag-is-Full)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span>  
 📄 [Changing the Money Limit](https://github.com/pret/pokeemerald/wiki/Increase-money-limit)|⭐|<span title="Items">🎒</span><span title="RHH">🧬</span>
