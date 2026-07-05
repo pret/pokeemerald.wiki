@@ -10,6 +10,8 @@ This code increases the bag item capacity from 99 up to 999 items
 
 > `include/shop.h` is now at `src/shop.c` and is slightly different code to the original
 
+the below code is also on a branch:  
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:999_item_stack) here / [branch](https://github.com/tenaya15/tenaya15emerald/tree/999_item_stack) here
 __________
 
 ### include/constants/items.h
