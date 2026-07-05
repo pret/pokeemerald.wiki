@@ -5,6 +5,9 @@ Updated July 2026 to be compatible with latest pokeemerald code
 > `BATTLE_TERRAIN_*` is now called `BATTLE_ENVIRONMENT_*`  
 > `gBattleTerrain` is now called `gBattleEnvironment`  
 
+These can also be pulled from:
+
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:improve_battle_environment) here / [branch](https://github.com/tenaya15/tenaya15emerald/tree/improve_battle_environment) here
 __________
 
 // include/constants.battle.h
