@@ -279,7 +279,8 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [How To Add New Items](https://github.com/pret/pokeemerald/wiki/How-To-Add-New-Items)|⭐⭐|<span title="Items">🎒</span>
 📄 [Pokevial: healing Pokemon with a new item (PSF)](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial)|⭐⭐|<span title="Items">🎒</span>
 📄 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternative Method by devolov](https://github.com/pret/pokeemerald/wiki/Add-A-PokeVial-Item)|⭐⭐|<span title="Items">🎒</span>
-📄 [Hexorb: give status conditions to Pokemon](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)|⭐⭐|<span title="Items">🎒</span>
+📙 [Hexorb (for pokeemerald)](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10993830)|⭐⭐|<span title="Items">🎒</span>
+📄 [Hexorb (for expansion only)](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)|⭐⭐|<span title="Items">🎒</span>
 📄 [Infinite Rare Candy Item](https://github.com/pret/pokeemerald/wiki/Infinity-Rare-Candy-Item)|⭐⭐|<span title="Items">🎒</span>
 [⬆️ Back to the top](#list)
 
