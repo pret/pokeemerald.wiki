@@ -158,4 +158,47 @@ void DoWhiteOut(void)
 }
 ```
 
+---
+
+## Addendum:  Preventing money loss in Battle Frontier facilities
+
+The above implementation introduces a side effect: losing to wild Pokémon in the Battle Pyramid (which have `BATTLE_TYPE_FRONTIER` but not `BATTLE_TYPE_TRAINER`) will now deduct money, unlike vanilla where the loss was effectively ¥0 (vanilla halved money via `DoWhiteOut`, but that line was removed above).
+
+To fix this, add a frontier guard in `data/battle_scripts_1.s`:
+
+```diff
+ BattleScript_LocalBattleLostPrintWhiteOut::
++	jumpifbattletype BATTLE_TYPE_FRONTIER, BattleScript_LocalBattleLostFrontierWhiteOut
+ 	jumpifbattletype BATTLE_TYPE_TRAINER, BattleScript_LocalBattleLostEnd
+ 	printstring STRINGID_PLAYERWHITEOUT
+ 	waitmessage B_WAIT_TIME_LONG
+ 	getmoneyreward
+ 	printstring STRINGID_PLAYERWHITEOUT2
+ 	waitmessage B_WAIT_TIME_LONG
+ 	end2
++BattleScript_LocalBattleLostFrontierWhiteOut::
++	printstring STRINGID_PLAYERWHITEOUT
++	waitmessage B_WAIT_TIME_LONG
++	printstring STRINGID_PLAYERWHITEOUT_NOMONEY
++	waitmessage B_WAIT_TIME_LONG
++	end2
+```
+
+Then add the string in `include/constants/battle_string_ids.h`:
+```c
+#define STRINGID_PLAYERWHITEOUT_NOMONEY     XXX // use next available id
+```
+
+And in `src/battle_message.c`:
+```c
+static const u8 sText_PlayerWhiteoutNoMoney[] = _("… … … …\p{B_PLAYER_NAME} whited out!{PAUSE_UNTIL_PRESS}");
+```
+
+Don't forget to add the table entry and increment `BATTLESTRINGS_COUNT`.
+
+This shows the vanilla-matching "out of usable Pokémon" + "whited out" messages without calling `getmoneyreward`, preserving the intended frontier behavior where no money penalty applies.
+
+---
+
+
 And just like that, we're done. Go build a ROM and let a Magikarp faint your party or something.
