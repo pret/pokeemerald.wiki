@@ -90,7 +90,8 @@ Tutorials may use diff syntax to show edits:
 For tutorials hosted elsewhere, have a look in [this section](#more).
 
 ### Bugs
-Fixes a bug in Pokémon Emerald.
+Fixes a bug in Pokémon Emerald.  
+> Guides in this section have been tested and/or updated to work with latest `pret pokeemerald` code (as of July 2026)
 
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
