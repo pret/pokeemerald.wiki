@@ -108,7 +108,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Improve the Loading of Battle Environment (Terrain)](https://github.com/pret/pokeemerald/wiki/Improve-the-Loading-of-Battle-Environment-(Terrain))|⭐⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Battle">⚔</span>
 📄 [Improving the WaitForVBlank function](https://github.com/pret/pokeemerald/wiki/Improving-the-WaitForVBlank-function)|⭐|<span title="Bugfix">🐛</span> <span title="GFX">🎨</span> <span title="Code">💻</span><span title="RHH">🧬</span>
 📄 [Remove Expensive and Redundant `BuildColorMaps` Function](https://github.com/pret/pokeemerald/wiki/Optimization-%E2%80%90-Remove-Expensive-and-Redundant-%60BuildColorMaps()%60-Function)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="Code">💻</span><span title="RHH">🧬</span>
-📙 [Don't reset pushable boulders when moving around the map](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10815220)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
+📄 [Don't reset pushable boulders when moving around the map](https://github.com/pret/pokeemerald/wiki/Don't-reset-Pushable-Boulders-when-moving-around-the-map)|⭐|<span title="Bugfix">🐛</span> <span title="Overworld">🌎</span> <span title="GFX">🎨</span>
 [⬆️ Back to the top](#list)
 
 ### UI
