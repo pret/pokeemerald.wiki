@@ -196,7 +196,7 @@ This resets the item limit to 0 after each battle, whether the player has won or
 
 At the top of the function, after all the "#include" statements, add this line:
 
-`#include "constants/flags.h"`
+`#include "constants/event_data.h"`
 
 Go to `Task_HandleChooseMonInput` (this is what I should have done in the above tutorial)
 
