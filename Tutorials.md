@@ -339,7 +339,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [A Crash Course on Cutscenes (FAQ)](https://github.com/tustin2121/pokeemerald/wiki/A-Crash-Course-on-Cutscenes-(FAQ))|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Time based Nurse Joy greetings (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Time-based-Nurse-Joy-greetings)|⭐⭐|<span title="Script">📝</span>
 📄 [Continue Script After Warp (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Continue-Script-After-Warp)|⭐⭐|<span title="Script">📝</span>
-📄 [Game Corner Expansion](https://github.com/heyopc/pokeemerald-gamecorner-expansion)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
+📄 [Game Corner Expansion](https://github.com/pret/pokeemerald/wiki/Expanded-Game-Corner)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
 📙 [Allow Releasing An Egg](https://www.pokecommunity.com/threads/pokeemerald-allow-release-egg.536952/)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
 📄 [Reclaim Unused Vars](https://github.com/pret/pokeemerald/wiki/Reclaim-Unused-Vars)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Rearrange And Organise Vars](https://github.com/pret/pokeemerald/wiki/Rearrange-And-Organise-Vars)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
