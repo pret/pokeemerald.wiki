@@ -57,6 +57,15 @@ This tool allows you to set movesets for all Pokémon. You can choose from data 
 
 This is a laughably-simple web-based tool that allows you to experiment with text wrapping and sentence lengths in your browser, without having to rebuild your ROM every time. Even if you're using Poryscript, this might save you some time rewriting your sentences to stop them wrapping onto too many lines.
 
+## Dynamic Pokémon Emerald Textbox Simulator
+
+**Type:** Web-based tool  
+**Usefulness:** Extra useful if not using Poryscript and if you have a textbox with a different width from vanilla  
+**Maintainer:** RubyRaven6  
+**Open in a new tab:** [Github.io](https://rubyraven6.github.io/pokeemerald-textbox-simulator-customizable/)  
+
+A fork of the above, meant to give the user 4 options to simulate different textbox widths that may be using in their project.
+
 # Porypal
 
 **Type:** Palette / Sprite Editor  
