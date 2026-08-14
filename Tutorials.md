@@ -343,6 +343,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Allow Releasing An Egg](https://www.pokecommunity.com/threads/pokeemerald-allow-release-egg.536952/)|⭐⭐|<span title="Script">📝</span><span title="Overworld">🌎</span><span title="Code">💻</span>
 📄 [Reclaim Unused Vars](https://github.com/pret/pokeemerald/wiki/Reclaim-Unused-Vars)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Rearrange And Organise Vars](https://github.com/pret/pokeemerald/wiki/Rearrange-And-Organise-Vars)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Rewards For Beating Elite Four With And Owning Specific Pokemon (AKA Living Dex) by scolandrea](https://github.com/pret/pokeemerald/wiki/Rewards-For-Beating-Elite-Four-With-And-Owning-Specific-Pokemon-by-scolandrea)|⭐⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
