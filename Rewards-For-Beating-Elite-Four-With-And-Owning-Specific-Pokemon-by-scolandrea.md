@@ -2,6 +2,10 @@ original source: ["Tita reward by scolandrea"](https://github.com/scolandrea/pok
 
 **scolandrea** wrote some great code that rewards beating the Elite Four with a specific team, as well as owning specific pokemon in your party or PC (AKA living dex)
 
+<img width="240" height="160" alt="3of6" src="https://github.com/user-attachments/assets/a764e4ce-de51-4267-8622-116fce0187e3" />
+
+
+
 > full credit for this goes to **scolandrea**, I only modified some of the code to:  
 > make it easier to duplicate and add more challenges  
 > fix issue where the game drops to 1fps after the Hall Of Fame registers the party  
