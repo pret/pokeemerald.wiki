@@ -33,7 +33,7 @@ For our uses, we only need to use `func` and `data`; the rest is bookkeeping for
 
 The `func` pointer points to the function callback we passed to `CreateTask`. That function must be of the signature `void Task_FunctionName(u8 taskId)`. In the pokeemerald repo, every function that is used as a task callback is named `Task_XXX`, so it should be easy for you to see which are task callbacks. When this function is called, it is passed the `taskId`, which will be the same thing that `CreateTask` returned. So we don't have to store our own task ID. We can store other tasks' IDs, however, as I'll discuss later.
 
-The `data` array is an array of 16 u16, in which we can put any data we want. This data is for our own uses. Around the pokeemerald codebase, you'll often see these data fields referenced like so:
+The `data` array is an array of 16 `s16`, in which we can put any data we want. This data is for our own uses. Around the pokeemerald codebase, you'll often see these data fields referenced like so:
 
 ```c
 #define tTimer   data[0]
@@ -95,7 +95,7 @@ This will set the task to inactive and it will no longer run on subsequent frame
 Some other functions you may find useful built into the task system are:
 
 ### `void SetTaskFuncWithFollowupFunc(u8 taskId, TaskFunc func, TaskFunc followupFunc)`
-This function will take your task and assign `func` to the `func` field of the task, and store the `followupFunc` in the last two slots of your data array. And this means a task can call the follow function without needing to know about who called it. 
+This function will take your task and assign `func` to the `func` field of the task, and store the `followupFunc` in the last two slots of your `data` array. And this means a task can call the follow function without needing to know about who called it. 
 
 ### `void SwitchTaskToFollowupFunc(u8 taskId)`
 This function call will assign the previously stored followupFunc and assign it to the task function. These two functions seem to be used most often in link functionality.
