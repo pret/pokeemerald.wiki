@@ -230,6 +230,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Quest Menu (ghoulslash)](https://www.pokecommunity.com/showthread.php?t=434462)|⭐⭐|<span title="UI">📋</span>
 📄 [Unbound Quest Menu](https://github.com/PokemonSanFran/pokeemerald/wiki/Unbound-Quest-Menu)|⭐⭐|<span title="UI">📋</span>
 📄 [Force Save (rather than ask to save)](https://github.com/pret/pokeemerald/wiki/Force-Save)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
+📄 [Have Only One Starter Pokemon In Birch's Bag](https://github.com/pret/pokeemerald/wiki/Have-Only-One-Starter-Pokemon-In-Birch's-Bag)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Item
