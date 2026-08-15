@@ -10,6 +10,16 @@ This code removes two of the pokeballs in Birch's bag and prevents the hand curs
 
 __________
 
+### How To Add To Your Decomp
+
+pull from the branch or add manually using the code below
+```
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 only_one_starter_pokemon
+```
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:only_one_starter_pokemon)
+__________
+
 ### src/starter_choose.c
 
 in section `static const u16 sStarterMon[STARTER_MON_COUNT] =`  
