@@ -157,9 +157,11 @@ First, we're going to declare the `gitemLimit` constant. Simply add this line at
 
 `extern u8 gItemLimit;`
 
-# include/constants/flags.h
+# include/party_menu.h
 
-Change one of the unused flags to `FLAG_USED_ITEM`.
+Next, we're going to declare the `gUsedItemInBattle`. It used to be a flag, but doing this as a bool8 will save on flag space. Simply add this line at the end of `extern const struct SpriteTemplate gSpriteTemplate_StatusIcons;`
+
+`extern bool8 gUsedItemInBattle; `
 
 # src/battle_main.c
 
@@ -193,16 +195,16 @@ add this line.
 This resets the item limit to 0 after each battle, whether the player has won or lost.
 
 # src/party_menu.c
+ 
+At the end of all the EWRAM declarations, include this line:
 
-At the top of the function, after all the "#include" statements, add this line:
-
-`#include "constants/event_data.h"`
+`EWRAM_DATA bool8 gUsedItemInBattle = FALSE;`
 
 Go to `Task_HandleChooseMonInput` (this is what I should have done in the above tutorial)
 
 In the `case A_BUTTON` switch statement, you'll see a line that says `HandleChooseMonSelection(taskId, slotPtr);`. Replace the line with the following:
 ```
-if (FlagGet(FLAG_USED_ITEM))
+if (gUsedItemInBattle == TRUE)
             {
                 HandleChooseMonSelection(taskId, slotPtr);
                 if (gItemLimit >= 4)
@@ -211,7 +213,7 @@ if (FlagGet(FLAG_USED_ITEM))
                 }
                 else
                     gItemLimit++;
-                FlagClear(FLAG_USED_ITEM);
+                gUsedItemInBattle = FALSE;
             }
             else
             {
@@ -230,9 +232,8 @@ but I want to avoid the issue of the player spamming this to crash the game on p
 
 In the `case B_BUTTON` switch statement, add this line directly after `HandleChooseMonCancel(taskId, slotPtr);`:
 
-`FlagClear(FLAG_USED_ITEM);`
+`gUsedItemInBattle = FALSE;`
 
-I'm using a flag because it's what I like to use to track things in the game. This helps me pinpoint where exactly in the code item use is handled.
 
 pokeemerald-expansion also wants me to change the location of where the little message is stored. If you want to include it, here's the code for that too.
 
@@ -265,7 +266,7 @@ add this.
 
 In the function `ChooseMonForInBattleItem`, add this line at the end of the function.
 
-`FlagSet(FLAG_USED_ITEM);`
+`gUsedItemInBattle = TRUE;`
 
 
 Then we need to declare the string and give a message, just like before.
@@ -281,9 +282,3 @@ Declare this at the end of the file:
 Add this at the end of the file.
 
 `const u8 gText_ItemLimitHasBeenReached[] = _("Four items have already been used\nin battle!{PAUSE_UNTIL_PRESS}");`
-
-# data/scripts/new_game.inc
-
-Add this line somewhere in the `EventScript_ResetAllMapFlags` function:
-
-`clearflag FLAG_USED_ITEM`
