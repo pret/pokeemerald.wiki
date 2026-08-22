@@ -22,6 +22,7 @@ For more Feature Branches, see [Team Aqua's Hideout](https://github.com/TeamAqua
 - [Multiple Abilities and Held Items](#Multiple-Abilities-and-Held-Items)
 - [QOL Field Moves](#QoL-Field-Moves)
 - [Fishing Minigame (Stardew Valley style)](#fishing-minigame)
+- [Improved Audio Mixer](#improved-audio-mixer)
 
 ## How to apply a feature branch
 
@@ -205,3 +206,8 @@ This branch adds a custom minigame in the style of Stardew Valley's fishing game
 Documentation and merge instructions can be found [here](https://github.com/Bivurnum/decomps-resources/wiki/Fishing-Minigame-(Stardew-Valley-style)).
 
 ![](https://github.com/Bivurnum/decomps-resources/blob/main/assets/gifs/fishing_minigame/fishing_game_ow_example.gif)
+
+## [Improved Audio Mixer](https://github.com/Kurausukun/pokeemerald/tree/newmix)
+Maintainers: Kurausukun
+
+This is a branch incorporating ipatix's improved audio mixer, featuring improved audio quality and performance. Also check out the corresponding [tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer) for information on how you can customize the mixer. This branch is essentially what you would get if you followed the tutorial from start to finish, implementing even the things that aren't strictly necessary.
