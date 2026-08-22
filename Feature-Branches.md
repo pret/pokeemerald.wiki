@@ -211,3 +211,5 @@ Documentation and merge instructions can be found [here](https://github.com/Bivu
 Maintainers: Kurausukun
 
 This is a branch incorporating ipatix's improved audio mixer, featuring improved audio quality and performance. Also check out the corresponding [tutorial](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer) for information on how you can customize the mixer. This branch is essentially what you would get if you followed the tutorial from start to finish, implementing even the things that aren't strictly necessary.
+
+One thing to be wary of is that in order to save memory, this branch limits the maximum number of directsound voices to 5. This is the default that Pokemon already uses, so if you haven't increased it, there will be no issues. However, if you are using more voices, you will have to edit the constants and buffer sizes. Detailed information on how to do this can be found in the previously mentioned tutorial.
