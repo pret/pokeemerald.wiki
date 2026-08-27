@@ -126,7 +126,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Shop Items by Badge Count](https://github.com/pret/pokeemerald/wiki/Shop-Items-By-Badge-Count)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span></span><span title="RHH">🧬</span>
 📄 [Prompt for reusing Repels](https://github.com/pret/pokeemerald/wiki/Prompt-for-reusing-Repels)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span></span><span title="RHH">🧬</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=9986048&postcount=9)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Overworld">🌎</span></span><span title="RHH">🧬</span>
-📙 [Make Poké Balls usable outside of battles](https://www.pokecommunity.com/showthread.php?p=10539730#post10539730)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
+📄 [Make Poké Balls usable outside of battles](https://github.com/pret/pokeemerald/wiki/Make-Pokeballs-Usable-Out-Of-Battle)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [Change bag sound with the ones from FR](https://www.pokecommunity.com/showpost.php?p=10205757)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [TM Case ported from FR and custom one!](https://www.pokecommunity.com/showpost.php?p=10378278)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📄 [Repeated Medicine Use](https://github.com/pret/pokeemerald/wiki/Repeated-Field-Medicine-Use)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
