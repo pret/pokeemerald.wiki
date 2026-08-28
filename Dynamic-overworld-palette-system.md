@@ -1874,6 +1874,7 @@ in section: `static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x
 -       sprite->oam.paletteNum = paletteSlot;
 +       sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate.paletteTag);
         sprite->coordOffsetEnabled = TRUE;
+```
 ____________________
 
 in section: `void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u16 graphicsId)`
