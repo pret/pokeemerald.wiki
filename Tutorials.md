@@ -130,7 +130,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Change bag sound with the ones from FR](https://www.pokecommunity.com/showpost.php?p=10205757)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📙 [TM Case ported from FR and custom one!](https://www.pokecommunity.com/showpost.php?p=10378278)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="GFX">🎨</span>
 📄 [Repeated Medicine Use](https://github.com/pret/pokeemerald/wiki/Repeated-Field-Medicine-Use)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span><span title="RHH">🧬</span>
-📙 [Nature Mints](https://www.pokecommunity.com/showpost.php?p=10245635&postcount=191)|⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span></span><span title="RHH">🧬</span>
+📄 [Nature Mints & Colored Stats](https://github.com/pret/pokeemerald/wiki/Nature-Mints-&-Colored-Stats)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span><span title="Battle">⚔</span></span><span title="RHH">🧬</span>
 📄 [Remove the extra save confirmation](https://github.com/pret/pokeemerald/wiki/Remove-the-extra-save-confirmation)|⭐|<span title="UI">📋</span><span title="Items">🎒</span></span><span title="RHH">🧬</span>
 📙 [Shops with Single Items to Buy](https://www.pokecommunity.com/showpost.php?p=10133566&postcount=55)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
 📄 [Per Shop\Mart Item Prices](https://github.com/pret/pokeemerald/wiki/Per-Shop%5CMart-Item-Prices)|⭐⭐|<span title="UI">📋</span><span title="Items">🎒</span>
