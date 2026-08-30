@@ -100,4 +100,4 @@ Nintendo's Switch revision to FRLG removed this feature by simply stubbing out I
 -    sUnionRoomPlayerName[0] = EOS;
  }
 ```
-Note that you have to leave sUnionRoomPlayerName[0] = EOS, otherwise the game will crash when talking to Nurse Joy.
+Note that you have to leave sUnionRoomPlayerName[0] = EOS, otherwise the game will crash when talking to the nurse.
