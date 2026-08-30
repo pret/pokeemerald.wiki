@@ -80,9 +80,9 @@ Naturally, the `end` is not required in this instance either, since you know tha
 
 And that's it!
 
-# Method 4: Nintendo's Method: Stub out InitUnionRoom
+# Method 4: Nintendo's Method: Stub out `InitUnionRoom()`
 
-Nintendo's Switch revision to FRLG removed this feature by simply stubbing out InitUnionRoom
+Nintendo's Switch revision to FRLG removed this feature by simply stubbing out `InitUnionRoom()`:
 ```diff
  void InitUnionRoom(void)
  {
@@ -100,4 +100,4 @@ Nintendo's Switch revision to FRLG removed this feature by simply stubbing out I
 -    sUnionRoomPlayerName[0] = EOS;
  }
 ```
-Note that you have to leave sUnionRoomPlayerName[0] = EOS, otherwise the game will crash when talking to the nurse.
+Note that you have to leave `sUnionRoomPlayerName[0] = EOS`, otherwise the game will crash when talking to the nurse.
