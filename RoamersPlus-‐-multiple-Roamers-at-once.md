@@ -53,13 +53,13 @@ pull from branches
 Unbound / Terrestrial / Battling Roamers / Stalkers / Respawning / Scaling / Persistant Locations  
 [compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus)
 ```
-git add remote Sneed69 https://github.com/Sneed69/pokeemerald.git
+git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git
 git pull Sneed69 RoamersPlus
 ```
 
 The above, but without Persistant Locations
 [compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus-No-Persistent-Locations)
 ```
-git add remote Sneed69 https://github.com/Sneed69/pokeemerald.git
+git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git
 git pull Sneed69 RoamersPlus-No-Persistent-Locations
 ```
