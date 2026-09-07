@@ -48,7 +48,7 @@ __________
 
 ### How To Use:
 
-pull from branches
+pull from these branches (and make the manual changes listed below):
 
 Unbound / Terrestrial / Battling Roamers / Stalkers / Respawning / Scaling / Persistant Locations  
 [compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus)
@@ -57,9 +57,49 @@ git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git
 git pull Sneed69 RoamersPlus
 ```
 
-The above, but without Persistant Locations
+The above, but without Persistant Locations  
 [compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus-No-Persistent-Locations)
 ```
 git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git
 git pull Sneed69 RoamersPlus-No-Persistent-Locations
+```
+
+which ever branch you use, you will need to manually edit a few conflicts in 5 files.
+__________
+
+## MANUAL CHANGES:
+
+`pokeemerald` has rename a few things since DarkDown posted his branch,  
+after pulling or adding manually, make the following changes:
+
+
+### src/pokedex_area_screen.c
+
+in funtion `static void FindMapsWithMon(u16 species)`  
+search and replace:  
+        for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(UNDEFINED); i++)  
+change to:
+```
+        for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+```
+__________
+
+### src/roamer.c
+
+in function `void RoamerMoveToOtherLocationSet(u8 index)`  
+search for:  
+            ROAMER(index)->locationMapGroup = MAP_GROUP(NONE);  
+            ROAMER(index)->locationMapNum = MAP_NUM(NONE);  
+change to
+```  
+            ROAMER(index)->locationMapGroup = MAP_GROUP(0x7F);  
+            ROAMER(index)->locationMapNum = MAP_NUM(0x7F);  
+```
+__  
+in function `void RoamerMove(u8 index)`  
+search for:  
+                        || mapNum == MAP_NUM(UNDEFINED));  
+change to:
+```
+                        || mapNum == MAP_NUM(MAP_UNDEFINED));
 ```
