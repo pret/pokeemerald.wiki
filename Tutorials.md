@@ -501,7 +501,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Managing Trainer Rematches](https://www.pokecommunity.com/showpost.php?p=10210036&postcount=151)|⭐|<span title="Battle">⚔</span>
 📙 [Switch If Specific Pokémon Has Specific Super Effective Revealed Move](https://www.pokecommunity.com/showpost.php?p=10260166&postcount=199)|⭐|<span title="Battle">⚔</span>
 📙 [Prevent Roamers From Fleeing (Emerald / Firered)](https://www.pokecommunity.com/showthread.php?p=10533514#post10533514)|⭐|<span title="Battle">⚔</span>
-📙 [Add Multiple Roamers](https://www.pokecommunity.com/threads/roamersplus-multiple-concurrent-roamers-and-other-roamer-related-features.472080/)|⭐⭐|<span title="Battle">⚔</span>
+📄 [RoamersPlus - Add Multiple Roamers](https://github.com/pret/pokeemerald/wiki/RoamersPlus-%E2%80%90-multiple-Roamers-at-once/)|⭐⭐|<span title="Battle">⚔</span>
 📙 [Set Trainer's Levels Dynamically](https://www.pokecommunity.com/showpost.php?p=10099773)|⭐|<span title="Battle">⚔</span>
 📙 [Set Wild Pokémon's Levels Dynamically](https://www.pokecommunity.com/showpost.php?p=10100138)|⭐|<span title="Battle">⚔</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Alternate Method)](https://www.pokecommunity.com/showpost.php?p=10101967)|⭐|<span title="Battle">⚔</span>
