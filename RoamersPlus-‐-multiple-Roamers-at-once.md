@@ -2,11 +2,8 @@
 
 ## From DarkDown's post:
 
-***Github branch:***  
-https://github.com/Sneed69/pokeemerald/tree/RoamersPlus
-
 ***IMPORTANT:***  
-***If using the RHH expansion, my changes to src/battle_ai_script_commands.c instead go into src/battle_ai_main.c***  
+***If using the RHH expansion, my changes go to src/battle_ai_script_commands.c instead go into src/battle_ai_main.c***  
 
 As most of you already know, in Pokemon Emerald, the player hears about the Eon Pokemon on TV and then chooses one of them to appear in the game.  
 The chosen Pokemon will then roam through certain routes and flee from battles instead of engaging the player in battle.  
@@ -48,29 +45,52 @@ __________
 
 ### How To Use:
 
-pull from these branches (and make the manual changes listed below):
+pull from these updated branches:
 
 Unbound / Terrestrial / Battling Roamers / Stalkers / Respawning / Scaling / Persistant Locations  
-[compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus)
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:roamersplus)
 ```
-git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git
-git pull Sneed69 RoamersPlus
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 roamersplus
 ```
 
 The above, but without Persistant Locations  
-[compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus-No-Persistent-Locations)
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:roamersplus_no_persistent_locations)
 ```
-git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git
-git pull Sneed69 RoamersPlus-No-Persistent-Locations
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 roamersplus_no_persistent_locations
 ```
 
 which ever branch you use, you will need to manually edit a few conflicts in 5 files.
 __________
 
+
+Sneed69's branches kept here for archive purposes:
+
+<details>
+<summary>Sneed69 branches</summary> 
+
+Unbound / Terrestrial / Battling Roamers / Stalkers / Respawning / Scaling / Persistant Locations  
+[compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus)
+
+```
+git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git  
+git pull Sneed69 RoamersPlus
+```
+
+The above, but without Persistant Locations  
+[compare](https://github.com/Sneed69/pokeemerald/tree/RoamersPlus-No-Persistent-Locations)
+
+```
+git remote add Sneed69 https://github.com/Sneed69/pokeemerald.git  
+git pull Sneed69 RoamersPlus-No-Persistent-Locations
+```
+
+
 ## MANUAL CHANGES:
 
-`pokeemerald` has rename a few things since DarkDown posted his branch,  
-after pulling or adding manually, make the following changes:
+`pokeemerald` has renamed a few things since DarkDown posted his branch,  
+the following was renamed
 
 
 ### src/pokedex_area_screen.c
@@ -103,3 +123,5 @@ change to:
 ```
                         || mapNum == MAP_NUM(MAP_UNDEFINED));
 ```
+
+</details>
