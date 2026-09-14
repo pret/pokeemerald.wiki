@@ -64,6 +64,107 @@ git pull tenaya15 roamersplus_no_persistent_locations
 which ever branch you use, you will need to manually edit a few conflicts in 5 files.
 __________
 
+## How To Add Roamers
+
+for each Roamer (or set of Roamers) you want to add, follow these steps
+
+You don't have to have your Roamers all released at the same time.
+
+The example below adds 2 sets of Roamers that will be unlocked at different times.
+
+__________
+
+### your chosen map script
+
+In your map script file (or where you store your custom scripts)  
+however you want to activate it,  
+call the special in your scripts  
+
+```
+	special InitJohtoRoamers
+```
+
+and
+
+```
+	special InitKantoRoamers
+```
+
+__________
+
+### data/specials.inc
+
+Add to end of file
+
+```
+	def_special InitKantoRoamers
+	def_special InitJohtoRoamers
+
+```
+__________
+
+### include/roamer.h
+
+Add to the end of file, before `#endif`
+
+```
+void InitKantoRoamers(void);
+void InitJohtoRoamers(void);
+
+```
+__________
+
+### src/roamer.c
+
+Add your function to the end of the file
+
+In each funtion you should have:  
+at least one line stating the Roamer type  
+(DarkDown's examples)  
+-   TryAddRoamer(SPECIES_LATIAS, 40, FLEES, WEEKLY_RESPAWN);  
+-   TryAddTerrestrialRoamer(SPECIES_PIKACHU, 8, FLEES, DAILY_RESPAWN);  
+-   TryAddTerrestrialRoamer(SPECIES_PIKACHU, 15, DOES_NOT_FLEE, NO_RESPAWN);  
+-   TryAddStalker(SPECIES_WEEDLE, 0, DOES_NOT_FLEE, AMPHIBIOUS, INSTANT_RESPAWN);  
+
+if you want the Roamer to show as seen in the Pokedex (so you can follow where it is)  
+-   GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_LATIAS), FLAG_SET_SEEN);
+
+In each Roamer line you should have:  
+-   the species eg. SPECIES_LATIAS  
+-   the level from 1 to 100, use 0 for scaling levels  
+-   if you want the Roamer to be able to flee, choose from `FLEES` or `DOES_NOT_FLEE`  
+-   for `TryAddStalker` only, choose from `AMPHIBIOUS` or `TERRESTRIAL` depending if you want the Stalker to appear in land and water or just land  
+-   if you want the Roamer to be able to respawn, choose from `NO_RESPAWN`, `DAILY_RESPAWN`, `WEEKLY_RESPAWN` or `INSTANT_RESPAWN`  
+
+
+```
+
+// adds the 3 Kanto Birds but does not add them to pokedex
+void InitKantoRoamers(void)
+{
+    TryAddRoamer(SPECIES_ARTICUNO, 40, FLEES, NO_RESPAWN);
+    TryAddRoamer(SPECIES_ZAPDOS, 40, FLEES, NO_RESPAWN);
+    TryAddRoamer(SPECIES_MOLTRES, 40, FLEES, NO_RESPAWN);
+}
+
+// adds the 3 Johto Beasts and adds them to pokedex to track them
+void InitJohtoRoamers(void)
+{
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_ENTEI), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_RAIKOU), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SUICUNE), FLAG_SET_SEEN);
+    TryAddTerrestrialRoamer(SPECIES_ENTEI, 40, FLEES, NO_RESPAWN);
+    TryAddTerrestrialRoamer(SPECIES_RAIKOU, 40, FLEES, NO_RESPAWN);
+    TryAddTerrestrialRoamer(SPECIES_SUICUNE, 40, FLEES, NO_RESPAWN);
+}
+
+```
+
+__________
+
+end of guide
+
+__________
 
 Sneed69's branches kept here for archive purposes:
 
