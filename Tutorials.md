@@ -286,6 +286,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📙 [Hexorb (for pokeemerald)](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10993830)|⭐⭐|<span title="Items">🎒</span>
 📄 [Hexorb (for expansion only)](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)|⭐⭐|<span title="Items">🎒</span>
 📄 [Infinite Rare Candy Item](https://github.com/pret/pokeemerald/wiki/Infinity-Rare-Candy-Item)|⭐⭐|<span title="Items">🎒</span>
+📄 [Rock Smash Gives Items](https://github.com/pret/pokeemerald/wiki/Rock-Smash-Gives-Items)|⭐⭐|<span title="Items">🎒</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
