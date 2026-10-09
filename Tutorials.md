@@ -288,6 +288,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Hexorb (for expansion only)](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)|⭐⭐|<span title="Items">🎒</span>
 📄 [Infinite Rare Candy Item](https://github.com/pret/pokeemerald/wiki/Infinity-Rare-Candy-Item)|⭐⭐|<span title="Items">🎒</span>
 📄 [Rock Smash Gives Items](https://github.com/pret/pokeemerald/wiki/Rock-Smash-Gives-Items)|⭐⭐|<span title="Items">🎒</span>
+📄 [Shining Ball - a ball to capture a pokemon and make it shiny](https://github.com/pret/pokeemerald/wiki/Shining-Ball-%E2%80%90-a-ball-to-capture-a-pokemon-and-make-it-shiny)|⭐⭐|<span title="Items">🎒</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
