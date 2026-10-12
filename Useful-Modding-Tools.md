@@ -37,6 +37,17 @@ Poryscript is a new scripting language that can be added to your Makefile to aut
 
 The vast majority of background images in pokeemerald use a graphical data file called a **tilemap**, which splits the background images into 8x8 pixel chunks to save space in memory. If you wish to edit these backgrounds, this tool will do the splitting for you and allow you to create the tilemaps to use in your project.
 
+# Porydaw
+
+**Type:** Music Editor  
+**Usefulness:** Useful for anything related to music or sound effects  
+**Maintainer:** huderlem  
+**Download:** [Github Repository](https://github.com/huderlem/porydaw)
+
+![Porydaw](https://github.com/huderlem/porydaw/blob/main/docsrc/img/introduction-porydaw-screen.png)
+
+In Porydaw, load your decomp project directory to load the music-related project data. Then, play, edit, and create music. It sounds just like it does in-game. When saving, Porydaw writes and creates the necessary files directly into the decomp project. It also supports importing MIDI files, making it easy to whip up songs and voicegroups for brand new songs.
+
 # PoryMoves
 
 **Type:** Moveset Editor  
