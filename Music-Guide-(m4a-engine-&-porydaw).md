@@ -4,12 +4,10 @@
 - [Part 1: Introduction](#part-1-introduction)
 - [Part 2: Understanding the GBA M4A Engine](#part-2-understanding-the-gba-m4a-engine)
 - [Part 3: Understanding Voicegroups](#part-3-understanding-voicegroups)
-- [Part 4: Reaper + poryaaaa CLAP Plugin](#part-4-reaper--poryaaaa-clap-plugin)
-- [Part 5: Anvil Studio + poryaaaa](#part-5-anvil-studio--poryaaaa)
-- [Part 6: Create .wav Files or Listen to Existing Songs](#part-6-create-wav-files-or-listen-to-existing-songs)
+- [Part 4: Porydaw](#part-4-porydaw)
 
 ## Part 1: Introduction
-The Pokémon games use an audio engine called m4a (a.k.a. Sappy or MusicPlayer2000/MP2K), which was a very popular engine used in many GBA games.  This guide will cover the capabilities of m4a, as well as how to insert/modify your own songs with a focus on using an audio synthesizer tool called [poryaaaa](https://github.com/huderlem/poryaaaa).
+The Pokémon games use an audio engine called m4a (a.k.a. Sappy or MusicPlayer2000/MP2K), which was a very popular engine used in many GBA games.  This guide will cover the capabilities of m4a, as well as how to insert/modify your own songs using a tool called Porydaw.
 
 ### Who is this guide for?
 This guide assumes you already have a baseline understanding of how to use a Pokémon decomp project (e.g. [pokeemerald](https://github.com/pret/pokeemerald)). Assuming you already know that, then this guide is aimed for people wanting to:
@@ -17,25 +15,12 @@ This guide assumes you already have a baseline understanding of how to use a Pok
 - Import MIDI files into the game, and previewing them with accurate sound.
 - DAW-based music composition and insertion.
 
-### What Is poryaaaa?
-Making/inserting music for pokeemerald requires going through a tedious process of (1) making modifications to midi/voices, (2) recompiling the ROM, and (3) testing the song in-game and see if it sounds right.
+### What Is Porydaw?
+Making/inserting music for pokeemerald used to require going through a tedious process of (1) making modifications to midi/voices, (2) recompiling the ROM, and (3) testing the song in-game and see if it sounds right.
 
-To remove that pain, poryaaaa is an audio synthesizer that emulates the GBA's m4a sound engine and loads audio data directly from your decomp project.  This means you can quickly make edits without needing to repeatedly compile your ROM.
+To remove that pain, Porydaw was created. It's a full digital audio workstation that is integrated directly with the decomp projects.  It uses an audio synthesizer that emulates the GBA's m4a sound engine and loads audio data directly from your decomp project.  This means you can quickly make edits without needing to repeatedly compile your ROM because it sounds just like it does in-game.
 
-`poryaaaa` exists as three separate tools:
-  - **poryaaaa.clap**: CLAP plugin for DAWs (like [Reaper](https://www.reaper.fm/))
-  - **poryaaaa_standalone**: Standalone synthesizer GUI that receives and plays MIDI events from other programs (like [Anvil Studio](https://www.anvilstudio.com/))
-  - **poryaaaa_render**: Command line tool that creates `.wav` files or plays songs through your speakers
-
-If you aren't sure which `poryaaaa` tool you should be using:
-- "I use a DAW to compose/tweak music (e.g. [Reaper](https://www.reaper.fm/))"
-   - `poryaaaa.clap` CLAP plugin
-- "I use a MIDI editor/tracker (e.g. [Anvil Studio](https://www.anvilstudio.com/))"
-   - `poryaaaa_standalone` + virtual midi cable (e.g. [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html))
-- "I have a MIDI file that already exists in the decomp, and I just want to listen to it or create a `.wav`"
-   - `poryaaaa_render`
-
-poryaaaa can be downloaded from its [Releases page on GitHub](https://github.com/huderlem/poryaaaa/releases).
+Porydaw can be downloaded from its [Releases page on GitHub](https://github.com/huderlem/porydaw/releases).
 
 ## Part 2: Understanding the GBA M4A Engine
 Before we get into inserting/editing music with the help of `poryaaaa`, we need to learn about the capabilities of the m4a audio engine. Having a decent grasp on how it works and its limitations are important for making your own music.
@@ -146,7 +131,9 @@ Personally, when I create new songs, I create minimally-sized voice groups, with
 ### Finding Which Voicegroup a Song Uses
 To find or configure which voicegroup a song uses, simply look at [`sound/songs/midi/midi.cfg`](https://github.com/pret/pokeemerald/blob/61674ecd4b7d9bb0395fd7ec988d27af555788f9/sound/songs/midi/midi.cfg#L4). This file controls how `mid2agb` converts each `.mid` file.  The `-G` parameter specifies the voicegroup name.  This is also where things like the master volume (`-V`) and reverb (`-R`) are configured for each song.
 
-### Adding Custom Instrument Samples
+### Adding Custom Instrument Samples the Old Fashioned Way
+(Porydaw is the easiest way to add custom instrument samples, but below is how you'd do it the old fashioned way.)
+
 As described earlier, the "directsound" voice plays a pre-recorded sample (e.g. a short looped recording of a trumpet).  The sample files are all `.wav` files located in [`sound/direct_sound_samples/`](https://github.com/pret/pokeemerald/tree/master/sound/direct_sound_samples).  If a sample is meant to be looped in order to play a held note, then the `.wav` file must contain a loop marker (more on that in a second).
 
 - Prepare/create/obtain your `.wav` file: it should be 8-bit and mono channel.
@@ -167,122 +154,8 @@ Keysplit tables allow mapping different MIDI note ranges to directsound samples.
 
 Rather than going into details here, it's pretty easy to copy those existing examples if you need to make your own.
 
-## Part 4: Reaper + poryaaaa CLAP Plugin
-If your use case is "I use a DAW to compose/tweak music (e.g. [Reaper](https://www.reaper.fm/))", then this section will be helpful!  Below, we walk through how to use poryaaaa with Reaper--a popular DAW.
 
-**Step 0:** Create a new empty project in Reaper.
-- `File -> New Project`
+## Part 4: Porydaw
+As mentioned earlier, Porydaw is an all-in-one digital audio workstation for the gen 3 decompilation projects. You can listen, edit, import, and compose music all within Porydaw.  This page won't go into detail about how to actually use Porydaw.  It's a pretty easy-to-use program, even if you haven't use a DAW before. For help, please see Porydaw's [own documentation ](https://github.com/huderlem/porydaw) or ask in the `#porydaw` discord channel.
 
-**Step 1:** Create an empty track.
-- `Track -> Insert New Track` or `Ctrl + T`
-
-**Step 2:** Name that track to something like "poryaaaa master"
-- Simply click on the area next to the red circle recording button and type the name
-- <img src="https://github.com/user-attachments/assets/95ff3ca6-9dac-4602-9a89-60a0426f0dae" />
-
-**Step 3:** Add the poryaaaa CLAP plugin as an FX to the "poryaaaa master" track.
-- Click on the "FX" button to the right of the track's name. Or, click on the top slot in the track's Mixer view in the bottom left corner of the screen.
-- <img src="https://github.com/user-attachments/assets/c0f3ddcb-232c-40fc-b468-5621789ecbe6" />
-- <img src="https://github.com/user-attachments/assets/4433f8b4-5c13-455b-b9ec-6864029e0552" />
-- If you can't find the poryaaaa CLAP plugin there, it means you haven't installed `poryaaaa.clap` in a location that Reaper knows about.  Copy `poryaaaa.clap` into one of the CLAP plug-in paths in these Reaper settings, and then click "Re-scan".  After re-scanning, you should be able to find the poryaaaa plugin when adding it to the track.
-- <img src="https://github.com/user-attachments/assets/12418c4a-29b7-44f9-856c-f10545c2240c" />
-
-At this point, your project should look like the image below.  One track with the poryaaaa plugin FX, and the poryaaaa GUI should be functional and be editable.
-- <img src="https://github.com/user-attachments/assets/b136a928-5649-478e-8515-fb50e491a705" />
-
-**Step 4:** Create another blank Track.  So now you have two total tracks in the project.
-
-**Step 5:** Drag a `.mid` file from pokeemerald into that newly-created second track.  Import the MIDI with all of the default options checked.
-- <img src="https://github.com/user-attachments/assets/f5b70105-2799-44af-9f53-bee247dc8c24" />
-
-Now, your project should look like this:  one "poryaaaa master" track, and all of the individual tracks with actual midi notes on them.  (Tip, you can do Ctrl + Mouse Scroll to shrink/expand the vertical size of the tracks).
-- <img src="https://github.com/user-attachments/assets/1712c631-9f1a-4fe4-9bdc-2456870981fd" />
-
-If you press Play now, you won't hear any music.  This is because the song's tracks are only producing MIDI notes right now.  No synthesizer is actually listening to those MIDI notes and turning them into audio.  That's where poryaaaa comes in.  We need to *route* each of those tracks into the "poryaaaa master" track, so that it receives their MIDI notes and turns them into audio.
-
-To do that, we click on the "Route" button in the Mixer view.  Let's start with the first song track (which is track #2).
-- <img src="https://github.com/user-attachments/assets/889e7976-159c-4505-83f8-5546d8d4a997" />
-
-Add a new "send" from this track to the "poryaaaa master" track.
-- <img src="https://github.com/user-attachments/assets/61383496-531b-4fbc-9d56-cc047147feb1" />
-
-Configure this new "send" so that it's sending ALL midi events to "poryaaaa master" tracks' MIDI channel 1.
-- <img src="https://github.com/user-attachments/assets/76fbd856-13d2-4079-a5f3-b833f3c87197" />
-
-Now, do that for each of the remaining tracks, but <ins>**send it to the NEXT available midi channel**</ins> on the "poryaaaa master" track.  So, the next track would send to midi channel 2, the next would send to channel 3, and so on.
-
-And that's it!  If you press Play from the start of the song, you should hear the audio.  In the poryaaaa GUI, make sure the currently-loaded voice group matches the song you're playing.
-
-We just went through an example where we imported an existing MIDI file.  However, the same exact steps apply if you're creating a song from scratch (ignoring the part where we imported an existing MIDI file)!
-
-### Assigning Instruments with Program Change
-"PC / Program Change" midi events are how you specify which voice the current track is playing. To view/modify the Program Change events in Reaper, double click on the track.  Then, open the "Event List" view.  The "PC"-type events are the ones that select the voice.  Here it's using voice 48 for Verdanturf's song.  If you open [`sound/voicegroups/verdanturf.inc`](https://github.com/pret/pokeemerald/blob/61674ecd4b7d9bb0395fd7ec988d27af555788f9/sound/voicegroups/verdanturf.inc#L50), you can see that the 48th voice is `voice_keysplit voicegroup_strings_keysplit, keysplit_strings`.  So, for example, you can modify that line to a different instrument, then press the "Reload" button in poryaaaa's GUI to load that modification.
-- <img src="https://github.com/user-attachments/assets/1c37a6fc-cb23-465b-b4e1-e21c163fd4ed" />
-
-Typically, the PC event will be one of the very first MIDI events in a track. It's normal to switch to different voices with a PC event at different parts of the song, so you can get creative. Though, it's most common to just use that same voice for the whole duration of the song. (i.e. A track would just always play "trumpet" or "piano".)
-
-### Adding Loop Markers
-Most songs want to use looping so that they play forever. It would be awkward if the background music in Littleroot Town ended just because it reached the end of the song.  
-
-To specify where the song loops, the resulting MIDI file needs to have a pair of text markers.  The `[` marker is the start of the loop and `]` is the end. To add these markers in Reaper, choose `Insert -> Marker` or right-click on the timeline and select `Insert marker...`.
-- <img src="https://github.com/user-attachments/assets/0274f071-b13e-4b84-ae6b-df2908fe8bc4" />
-
-### Exporting Your Song as a MIDI File
-Once you're happy with your song and want to insert it into the game, we need to export the project as a MIDI file from Reaper.
-
-Choose `File -> Export project MIDI...`, and use the following options:
-- Multitrack MIDI file (type 1 MIDI file)
-- Embed project tempo/time signature changes
-- Export project markers as MIDI: markers
-- <img src="https://github.com/user-attachments/assets/735b8b24-c7a3-4e88-aa79-df94089abae6" />
-
-Add the resulting MIDI to pokeemerald's `sound/songs/midi/` directory. Then, ensure you've updated the following files appropriately with your new song (or if you're replacing an existing song):
-- `sound/songs/midi/midi.cfg`
-- `sound/song_table.inc`
-- `include/constants.songs.h`
-
-## Part 5: Anvil Studio + poryaaaa
-[Anvil Studio](https://www.anvilstudio.com/) has traditionally been a popular tool when preparing MIDI files for ROM hacks, which is why I'm including this section. I don't personally use it, so I'll mainly just be covering how to use poryaaaa with Anvil Studio.
-
-Anvil Studio doesn't support CLAP plugins, so we can't use poryaaaa right out of the box, like in the Reaper guide above. Instead, we'll need to use a "virtual MIDI cable" program to route MIDI events to `poryaaaa_standalone`.
-
-### Installing loopMIDI (Windows)
-The virtual MIDI cable we'll use is called [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html). It's very simple to use with almost no setup.
-- Download loopMIDI: https://www.tobias-erichsen.de/software/loopmidi.html
-- Run loopMIDI, and ensure it has created an actively-running virtual MIDI port. If nothing shows up, click the "+" button in the bottom corner.
-   - <img src="https://github.com/user-attachments/assets/d87dee60-9c89-4a28-9726-6d46587473d3" />
-
-### Configuring Anvil Studio
-With loopMIDI running, open Anvil Studio, and load your MIDI file.  We need to set the "Device" on all the tracks to output their MIDI events to the virtual loopMIDI port.
-- Navigate to `View -> Synthesizers, MIDI + Audio Devices`
-- Double click on `loopMIDI Port` in the "MIDI Out Devices" list.
-   - **Ensure `loopMIDI Port` is DISABLED in the "Enabled MIDI In devices" list!**
-   - <img src="https://github.com/user-attachments/assets/d0ee05e0-8d06-4a51-ab2a-3d2bbbd58d02" />
-   - If you don't see `loopMIDI Port` in the list, try the following:
-     - Close Anvil Studio.
-     - Ensure other MIDI-related programs (e.g. a DAW like Reaper) are closed.
-     - In Windows Services, restart the "Windows MIDI Service"
-        - <img src="https://github.com/user-attachments/assets/322f3b90-144a-4ad8-93bd-34fb4ffa4eac" />
-     - Reopen Anvil Studio and see if it shows up.
-- Return to the Mixer view (`View -> Mixer`). All of your tracks should list list the loopMIDI port in the Device column. This means they are sending their MIDI events to the virtual MIDI port.
-   - <img src="https://github.com/user-attachments/assets/2760e188-25ec-478c-af1a-9e76378181b2" />
-
-At this, point you won't hear any audio if you play the song, which is expected, because nothing is listening to the virtual MIDI port, yet!
-
-### Connecting poryaaaa_standalone
-Now that we've wired up Anvil Studio with the virtual MIDI port, we can use poryaaaa to play the audio.
-
-- Run `poryaaaa_standalone.exe` (e.g. by double clicking on it).  This will show the poryaaaa GUI.
-   - poryaaaa automatically binds to the virtual MIDI port, so it's now ready to play audio from the MIDI events originating from Anvil Studio.
-- In poryaaaa's GUI, set the project path and voice group appropriately and click "Reload".
-- Play the song from Anvil Studio, and you should hear the audio!
-
-## Part 6: Create .wav Files or Listen to Existing Songs
-poryaaaa comes with a tool called `poryaaaa_render`. It's a command-line program that lets you listen to existing MIDI files from the game, or create .wav files for them.
-
-See the official [poryaaaa README for full usage instructions](https://github.com/huderlem/poryaaaa?tab=readme-ov-file#poryaaaa_render----standalone-command-line-midi-renderer).
-
-As an example, if I wanted to create a 5-minute rendered .wav file of Petalburg's theme, this command will accomplish that:
-```
-poryaaaa_render.exe /path/to/pokeemerald petalburg --midi /path/to/petalburg.mid --output petalburg.wav --reverb 50 --song-volume 80 --total-duration-seconds 300
-```
+![Porydaw](https://github.com/huderlem/porydaw/blob/main/docsrc/img/introduction-porydaw-screen.png)
