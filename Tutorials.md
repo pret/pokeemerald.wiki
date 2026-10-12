@@ -563,7 +563,7 @@ Anything involving music. Song insertion, audio engine modifications, etc.
 
 Title|<span title="⭐: Simply removing and adding particular lines OR pulling in a feature branch.⭐⭐: Require a little more understanding of ROM hacking and pokeemerald to use successfully. ⭐⭐⭐: Can be complex and difficult to implement, should be reserved for more experienced developers.">Difficulty</span>|<span>Tags</span>
 --|:-:|:-:
-📄 [Music Guide (m4a engine & poryaaaa)](https://github.com/pret/pokeemerald/wiki/Music-Guide-(m4a-engine-&-poryaaaa))|⭐⭐|<span title="Music">🎹</span>
+📄 [Music Guide (m4a engine & Porydaw)](https://github.com/pret/pokeemerald/wiki/Music-Guide-(m4a-engine-&-porydaw))|⭐⭐|<span title="Music">🎹</span>
 📙 [Adding, Editing, and Replacing Songs, Voices, and Voicegroups](https://www.pokecommunity.com/showthread.php?t=444317)|⭐⭐|<span title="Music">🎹</span>
 📄 [Implementing ipatix's High Quality Audio Mixer](https://github.com/pret/pokeemerald/wiki/Implementing-ipatix's-High-Quality-Audio-Mixer)|⭐⭐|<span title="Music">🎹</span><span title="Code">💻</span>
 📙 [Make Cycling Music not get itself faded when stepping into another map](https://www.pokecommunity.com/threads/simple-modifications-directory.416647/post-10627205)|⭐|<span title="Music">🎒🎹</span><span title="Overworld">🌎</span>
