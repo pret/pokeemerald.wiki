@@ -232,7 +232,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Force Save (rather than ask to save)](https://github.com/pret/pokeemerald/wiki/Force-Save)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Have Only One Starter Pokemon In Birch's Bag](https://github.com/pret/pokeemerald/wiki/Have-Only-One-Starter-Pokemon-In-Birch's-Bag)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Single Mystery Random Starter in Birch's Bag](https://github.com/pret/pokeemerald/wiki/Single-Mystery-Random-Starter)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
-📄 [Add a 4th Random Starter in Birch's Bag](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
+📄 [Add a 4th Random Starter in Birch's Bag](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Random-Starter-in-Birch's-Bag)|⭐|<span title="Battle">⚔📋</span>
 📄 [Reset Legendaries When Beating Elite Four](https://github.com/pret/pokeemerald/wiki/Reset-Legendaries-When-Beating-Elite-Four)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Default Names When Pressing Start On Name Entry Screen](https://github.com/pret/pokeemerald/wiki/Default-Names-on-Name-Entry-Screen)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
