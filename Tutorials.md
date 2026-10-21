@@ -232,6 +232,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Force Save (rather than ask to save)](https://github.com/pret/pokeemerald/wiki/Force-Save)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Have Only One Starter Pokemon In Birch's Bag](https://github.com/pret/pokeemerald/wiki/Have-Only-One-Starter-Pokemon-In-Birch's-Bag)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Single Mystery Random Starter in Birch's Bag](https://github.com/pret/pokeemerald/wiki/Single-Mystery-Random-Starter)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
+📄 [Add a 4th Random Starter in Birch's Bag](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
 📄 [Reset Legendaries When Beating Elite Four](https://github.com/pret/pokeemerald/wiki/Reset-Legendaries-When-Beating-Elite-Four)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Default Names When Pressing Start On Name Entry Screen](https://github.com/pret/pokeemerald/wiki/Default-Names-on-Name-Entry-Screen)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
@@ -546,7 +547,6 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Add Super Effective to Specific Moves](https://github.com/Ashingda/pokeemerald-public/wiki/Add-Super-Effective-to-Specific-Moves)|⭐|<span title="Battle">⚔</span>
 📄 [Change Starter Pokémon](https://github.com/pret/pokeemerald/wiki/Change-Starter-Pok%C3%A9mon)|⭐|<span title="Battle">⚔</span>
 📙 [&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Avara's PokeCommunity version](https://www.pokecommunity.com/showpost.php?p=9962255&postcount=3)|⭐|<span title="Battle">⚔</span>
-📄 [Add a 4th Starter that is a random Pokemon](https://github.com/Ashingda/pokeemerald-public/wiki/Add-a-4th-Starter-that-is-a-random-Pokemon)|⭐|<span title="Battle">⚔📋</span>
 📙 [Make Every Pokemon A Starter](https://www.pokecommunity.com/threads/making-every-pokemon-a-starter.433814/)|⭐⭐⭐|<span title="Battle">⚔</span>
 📙 [Adding A Status Effect (TeamAqua's Asset Repo)](https://docs.google.com/document/d/1P-ZYki7g_0QYFszK5aQfetR3brFhoQEho2isDpo1zdE/edit#heading=h.q559j3b0ywtd)|⭐⭐|<span title="Battle">⚔</span>
 📄 [Make Pokémon animate after a KO (TeamAqua's Asset Repo)](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Make-Pok%C3%A9mon-animate-after-a-KO)|⭐⭐|<span title="Battle">⚔</span>
