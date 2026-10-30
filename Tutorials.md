@@ -290,6 +290,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Infinite Rare Candy Item](https://github.com/pret/pokeemerald/wiki/Infinity-Rare-Candy-Item)|⭐⭐|<span title="Items">🎒</span>
 📄 [Rock Smash Gives Items](https://github.com/pret/pokeemerald/wiki/Rock-Smash-Gives-Items)|⭐⭐|<span title="Items">🎒</span>
 📄 [Shining Ball - a ball to capture a pokemon and make it shiny](https://github.com/pret/pokeemerald/wiki/Shining-Ball-%E2%80%90-a-ball-to-capture-a-pokemon-and-make-it-shiny)|⭐⭐|<span title="Items">🎒</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
+📄 [Add New Pokeballs From Sinnoh / Unova / Alola](https://github.com/pret/pokeemerald/wiki/https://github.com/pret/pokeemerald/wiki/Add-New-Pokeballs-From-Sinnoh)|⭐⭐|<span title="Items">🎒</span><span title="GFX">🎨</span><span title="Battle">⚔</span>
 [⬆️ Back to the top](#list)
 
 ### Scripting
