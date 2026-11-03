@@ -20,9 +20,9 @@ Heal Ball - heals the pokemon on being added to party or sent to box; x1 ball mu
 Dusk Ball - between 8pm and 3am or in a map classed as a cave/underground, ball has x3.5 multiplier; otherwise x1 ball multiplier.  
 Quick Ball - on 1st turn only has x4 ball multiplier; otherwise x1 ball multiplier.  
 Park Ball - will only catch a pokemon when the Map Type = MAP_TYPE_UNKNOWN, otherwise will NOT catch; x1 ball multiplier at all times. (intended to be used in a "Pal Park"-type area or another Safari Zone and not be available anywhere else).  
-Cherish Ball - will NOT catch any pokemon no matter what, ever. (intended to be used as a ball for gift pokemon in a "mystery gift"-type pokemon and not be available anywhere else. change `ballMultiplier = 0;` to any number greater than 0 to make it able to catch pokemon). 
-Dream Ball - if the wild pokemon is asleep, ball has x5 ball catch multiplier; otherwise x1 ball multiplier.
-Beast Ball - if the ultra beasts are added to your decomp, then ball has x5 ball multiplier with a x0.1 multiplier for non-Ultra Beast pokemon. if the ultra beasts are NOT in your decomp, the ball will instead work on Johto Beasts and multiply their catch rate by 30 with a x1.5 ball multiplier, or a x0.1 multiplier for all non-Johto Beast pokemon.
+Cherish Ball - will NOT catch any pokemon no matter what, ever. (intended to be used as a ball for gift pokemon in a "mystery gift"-type pokemon and not be available anywhere else. change `ballMultiplier = 0;` to any number greater than 0 to make it able to catch pokemon).  
+Dream Ball - if the wild pokemon is asleep, ball has x5 ball catch multiplier; otherwise x1 ball multiplier.  
+Beast Ball - if the ultra beasts are added to your decomp, then ball has x5 ball multiplier with a x0.1 multiplier for non-Ultra Beast pokemon. if the ultra beasts are NOT in your decomp, the ball will instead work on Johto Beasts and multiply their catch rate by 30 with a x1.5 ball multiplier, or a x0.1 multiplier for all non-Johto Beast pokemon.  
 
 __________
 
