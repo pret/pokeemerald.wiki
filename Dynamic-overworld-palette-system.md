@@ -260,6 +260,7 @@ replace entire section with
 {
     sPaletteColorMapTypes = sBasePaletteGammaTypes;
 }
+```
 __
 
 add to the very end of file:
