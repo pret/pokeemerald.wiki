@@ -1,780 +1,979 @@
+**original code by ExpoSeed, full credit to them**  
+I only updated the guide and branch
+
 **Goal:** To replace the static overworld palettes with a dynamic system that loads the correct palette slot when you are playing the game, versus the palette slots being hardcoded when the game begins.
 
-This is an updated guide from ExpoSeed's original branch. That was out of date and wouldn't compile if merged into Pret's latest repo (as of 07/05/2026).
+This is an updated guide from ExpoSeed's original branch that wouldn't compile if merged into Pret's latest repo (as of 3rd Nov 2026).
 
-This guide also includes a line change based on `"Remove Expensive and Redundant 'BuildColorMaps()' Function"` at ` https://github.com/pret/pokeemerald/wiki/Optimization-%E2%80%90-Remove-Expensive-and-Redundant-%60BuildColorMaps()%60-Function `
+This guide also includes a line change from `"Remove Expensive and Redundant 'BuildColorMaps()' Function"` at `https://github.com/pret/pokeemerald/wiki/Optimization-%E2%80%90-Remove-Expensive-and-Redundant-%60BuildColorMaps()%60-Function` to enable the dynamic palette code to work.
 
-If you find it easier, pull and merge ExpoSeed's branch into your repo and use the edits listed below to fix the conflicts.
+__________
 
+to use:
 
+pull this branch or make the manual edits as listed below
 ```
-git remote add ExpoSeed https://github.com/ExpoSeed/pokeemerald
-git pull ExpoSeed dynamic-ow-pals
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 dynamic_palettes_2026
 ```
 
+__________
 
-**- Delete these lines**
-
-**+ Add these lines**
-____________________
+> Note: line numbers stated below assume no previous modifications to the file and an up-to-date pret decomp (as of 3rd Nov 2026).  
+> These lines may change if pret code is updated.  
+> Always keep backups when editing large code changes.
+__________
 
 ## 1. include/event_object_movement.h
 
+delete (at line 101):
 ```
-	extern const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[];
--	extern const u8 gReflectionEffectPaletteMap[];
-
-	extern const u16 *const gBerryTreeObjectEventGraphicsIdTablePointers[];
-	extern const struct SpriteFrameImage *const gBerryTreePicTablePointers[];
--	extern const u8 *const gBerryTreePaletteSlotTablePointers[];
-+	extern const u16 *const gBerryTreePaletteSlotTablePointers[];
-
-	void ResetObjectEvents(void);
+extern const u8 gReflectionEffectPaletteMap[];
 ```
-____________________
 
+then change `extern const u8 *const gBerryTreePaletteSlotTablePointers[];` (now at line 104) to:
 ```
-	void CameraObjectFreeze(void);
-+	void LoadObjectEventPalette(u16 paletteTag);
-	u8 GetObjectEventBerryTreeId(u8 objectEventId);
+extern const u16 *const gBerryTreePaletteSlotTablePointers[];
 ```
-____________________
+__
 
-
+add after `void CameraObjectFreeze(void);` (now at line 219)
+```
+void LoadObjectEventPalette(u16 paletteTag);
+```
+__________
 
 ## 2. include/field_effect_helpers.h
 
-Add this line to the end of the file:
+Add this line to the end of the file, but before `#endif //GUARD_FIELD_EFFECT_HELPERS_H`
 ```
-+	void LoadFieldEffectPalette(u8 fieldEffect);
+void LoadFieldEffectPalette(u8 fieldEffect);
 
-	#endif //GUARD_FIELD_EFFECT_HELPERS_H
 ```
-____________________
-
-
+__________
 
 ## 3. include/field_weather.h
 
+add after `extern const u16 gFogPalette[];` (at line 142)
 ```
-	extern const u16 gFogPalette[];
 
-+	enum
-+	{
-+		GAMMA_NONE,
-+		GAMMA_NORMAL,
-+		GAMMA_ALT,
-+	};
-+
-+	void UpdatePaletteGammaType(u8 index, u8 gammaType);
-+
-	// field_weather_effect.c
-	extern const u8 gWeatherFogHorizontalTiles[];
-```
-____________________
+enum
+{
+	GAMMA_NONE,
+	GAMMA_NORMAL,
+	GAMMA_ALT,
+};
+
+void UpdatePaletteGammaType(u8 index, u8 gammaType);
 
 ```
-	void ApplyWeatherColorMapToPal(u8 paletteIndex);
--	void LoadCustomWeatherSpritePalette(const u16 *palette);
-+	void LoadCustomWeatherSpritePalette(const struct SpritePalette *palette);
-	void ResetDroughtWeatherPaletteLoading(void);
+__
+
+change `void LoadCustomWeatherSpritePalette(const u16 *palette);` (now at line 166) to
 ```
-____________________
-
-
+void LoadCustomWeatherSpritePalette(const struct SpritePalette *palette);
+```
+__________
 
 ## 4. src/data/field_effects/field_effect_objects.h
 
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowSmall = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
-    .oam = &gObjectEventBaseOam_8x8,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowMedium = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
-    .oam = &gObjectEventBaseOam_16x8,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowLarge = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
-    .oam = &gObjectEventBaseOam_32x8,
-```
-____________________
+in each of the following 6 functions:  
+`const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowSmall = {` (line 31)  
+`const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowMedium = {` (line 41)  
+`const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowLarge = {` (line 51)  
+`const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowExtraLarge = {` (line 61)  
+`const struct SpriteTemplate gFieldEffectObjectTemplate_Arrow = {` (line 268)  
+`const struct SpriteTemplate gFieldEffectObjectTemplate_Bird = {` (line 1065)  
 
+replace `.paletteTag = TAG_NONE,` with:
 ```
-const struct SpriteTemplate gFieldEffectObjectTemplate_ShadowExtraLarge = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
-    .oam = &gObjectEventBaseOam_64x32,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
 ```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_Arrow = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
-    .oam = &gObjectEventBaseOam_16x16,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_Sparkle = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_NPC_2,
-    .oam = &gObjectEventBaseOam_16x16,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_TreeDisguise = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,
-    .oam = &gObjectEventBaseOam_16x32,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_MountainDisguise = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_NPC_2,
-    .oam = &gObjectEventBaseOam_16x32,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_SandDisguisePlaceholder = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
-    .oam = &gObjectEventBaseOam_16x32,
-```
-____________________
-```
-const struct SpriteTemplate gFieldEffectObjectTemplate_Bird = {
-    .tileTag = TAG_NONE,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
-    .oam = &gObjectEventBaseOam_32x32,
-```
-____________________
+__
 
+in function `const struct SpriteTemplate gFieldEffectObjectTemplate_Sparkle = {` (line 932)  
+replace `.paletteTag = TAG_NONE,` with:
+```
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_2,
+```
+__
+
+in function `const struct SpriteTemplate gFieldEffectObjectTemplate_TreeDisguise = {` (line 976)  
+replace `.paletteTag = TAG_NONE,` with:
+```
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,
+```
+__
+
+in function `const struct SpriteTemplate gFieldEffectObjectTemplate_MountainDisguise = {` (line 1020)  
+replace `.paletteTag = TAG_NONE,` with:
+```
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_2,
+```
+__
+
+in function `const struct SpriteTemplate gFieldEffectObjectTemplate_SandDisguisePlaceholder = {` (line 1040)  
+replace `.paletteTag = TAG_NONE,` with:
+```
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
+```
+__________
 
 ## 5. src/field_effect.c
 
+add after `EWRAM_DATA s32 gFieldEffectArguments[8] = {0};` (line 37)
 ```
-	EWRAM_DATA s32 gFieldEffectArguments[8] = {0};
-+	EWRAM_DATA u16 gReflectionPaletteBuffer[0x10] = {0};
+EWRAM_DATA u16 gReflectionPaletteBuffer[0x10] = {0};
 
-	// Static type declarations
 ```
-____________________
+__
 
-in section: `void FieldEffectScript_LoadFadedPalette(u8 **script)`
-```{
+in section: `void FieldEffectScript_LoadFadedPalette(u8 **script)` (now line 782)  
+replace everything with:
+```
+{
     struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
     LoadSpritePalette(palette);
-+   UpdatePaletteGammaType(IndexOfSpritePaletteTag(palette->tag), GAMMA_NORMAL);	
+    UpdatePaletteGammaType(IndexOfSpritePaletteTag(palette->tag), GAMMA_NORMAL);
     UpdateSpritePaletteWithWeather(IndexOfSpritePaletteTag(palette->tag));
+    (*script) += 4;
+}
 ```
-____________________
-```
-u8 FldEff_NPCFlyOut(void)
-{
--   u8 spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0x78, 0, 1);
--   struct Sprite *sprite = &gSprites[spriteId];
-+    u8 spriteId;
-+    struct Sprite *sprite;
-+
-+    LoadFieldEffectPalette(FLDEFFOBJ_BIRD);
-+    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0x78, 0, 1);
-+    sprite = &gSprites[spriteId];
+__
 
-    sprite->oam.paletteNum = 0;
-    sprite->oam.priority = 1;
-```
-____________________
-
-in section: `static u8 CreateFlyBirdSprite(void)'
+in function `u8 FldEff_NPCFlyOut(void)` (now line 3120)  
+replace everything with:
 ```
 {
     u8 spriteId;
     struct Sprite *sprite;
-+	
-+    LoadFieldEffectPalette(FLDEFFOBJ_BIRD);	
+
+    LoadFieldEffectPalette(FLDEFFOBJ_BIRD);
+    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0x78, 0, 1);
+    sprite = &gSprites[spriteId];
+
+    sprite->oam.paletteNum = 0;
+    sprite->oam.priority = 1;
+    sprite->callback = SpriteCB_NPCFlyOut;
+    sprite->data[1] = gFieldEffectArguments[0];
+    PlaySE(SE_M_FLY);
+    return spriteId;
+}
+```
+__
+
+in section: `static u8 CreateFlyBirdSprite(void)' (now line 3305)  
+replace everything with:
+```
+{
+    u8 spriteId;
+    struct Sprite *sprite;
+
+    LoadFieldEffectPalette(FLDEFFOBJ_BIRD);
+
     spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0xff, 0xb4, 0x1);
     sprite = &gSprites[spriteId];
--   sprite->oam.paletteNum = 0;
     sprite->oam.priority = 1;
+    sprite->callback = SpriteCB_FlyBirdLeaveBall;
+    return spriteId;
+}
 ```
-____________________
-
-
+__________
 
 ## 6. src\field_weather.c
 
-in section: `void (*const gWeatherPalStateFuncs[])(void) =`
+find function `static const u8 ALIGNED(2) sBasePaletteColorMapTypes[32] =` (line 114)  
+and rename it to:
 ```
-	// This table specifies which of the color maps should be
-	// applied to each of the background and sprite palettes.
--	static const u8 ALIGNED(2) sBasePaletteColorMapTypes[32] =
-+	EWRAM_DATA u8 ALIGNED(2) sBasePaletteGammaTypes[32] =
+EWRAM_DATA u8 ALIGNED(2) sBasePaletteGammaTypes[32] =
+```
+__
+
+in function `void StartWeather(void)` (line 154)  
+replace all with:
+```
 {
-    // background palettes
-```
-____________________
-```
-void StartWeather(void)
-{
-+	u16 i;
     if (!FuncIsActiveTask(Task_WeatherMain))
     {
--       u8 index = AllocSpritePalette(PALTAG_WEATHER);
-+       u8 index = 15;
+        u16 i;
+        u8 index = 15;
         CpuCopy32(gFogPalette, &gPlttBufferUnfaded[OBJ_PLTT_ID(index)], PLTT_SIZE_4BPP);
--       sPaletteColorMapTypes = sBasePaletteColorMapTypes;
-+        for (i = 0; i < 13; i++)
-+            sBasePaletteGammaTypes[i] = GAMMA_NORMAL;
-+        sPaletteColorMapTypes = sBasePaletteGammaTypes;
+        BuildColorMaps();
+        for (i = 0; i < 13; i++)
+            sBasePaletteGammaTypes[i] = GAMMA_NORMAL;
+        sPaletteColorMapTypes = sBasePaletteGammaTypes;		
         gWeatherPtr->contrastColorMapSpritePalIndex = index;
--       gWeatherPtr->weatherPicSpritePalIndex = AllocSpritePalette(PALTAG_WEATHER_2);
         gWeatherPtr->rainSpriteCount = 0;
+        gWeatherPtr->curRainSpriteIndex = 0;
+        gWeatherPtr->cloudSpritesCreated = 0;
+        gWeatherPtr->snowflakeSpriteCount = 0;
+        gWeatherPtr->ashSpritesCreated = 0;
+        gWeatherPtr->fogHSpritesCreated = 0;
+        gWeatherPtr->fogDSpritesCreated = 0;
+        gWeatherPtr->sandstormSpritesCreated = 0;
+        gWeatherPtr->sandstormSwirlSpritesCreated = 0;
+        gWeatherPtr->bubblesSpritesCreated = 0;
+        gWeatherPtr->lightenedFogSpritePalsCount = 0;
+        Weather_SetBlendCoeffs(16, 0);
+        gWeatherPtr->currWeather = 0;
+        gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
+        gWeatherPtr->readyForInit = FALSE;
+        gWeatherPtr->weatherChangeComplete = TRUE;
+        gWeatherPtr->taskId = CreateTask(Task_WeatherInit, 80);
+    }
+}
 ```
-____________________
+__
 
-in section: `static bool8 UNUSED IsFirstFrameOfWeatherFadeIn(void)`
+in function `static void BuildColorMaps(void)` (now line 274)  
+change line `sPaletteColorMapTypes = sBasePaletteColorMapTypes;` (line 285) to  
 ```
-        return FALSE;
-	}
+    sPaletteColorMapTypes = sBasePaletteGammaTypes;
+```
+__
 
--	void LoadCustomWeatherSpritePalette(const u16 *palette)
-+	void LoadCustomWeatherSpritePalette(const struct SpritePalette *palette)
+delete entire function `void LoadCustomWeatherSpritePalette(const u16 *palette)` (now line 863)  
+and replace it with
+```
+void LoadCustomWeatherSpritePalette(const struct SpritePalette *palette)
 {
--   LoadPalette(palette, OBJ_PLTT_ID(gWeatherPtr->weatherPicSpritePalIndex), PLTT_SIZE_4BPP);
--   UpdateSpritePaletteWithWeather(gWeatherPtr->weatherPicSpritePalIndex);
-+   LoadSpritePalette(palette);
-+   UpdateSpritePaletteWithWeather(IndexOfSpritePaletteTag(palette->tag));
+   LoadSpritePalette(palette);
+   UpdateSpritePaletteWithWeather(IndexOfSpritePaletteTag(palette->tag));
 }
 
-	static void LoadDroughtWeatherPalette(u8 *palsIndex, u8 *palsOffset)
 ```
-____________________
+__
 
-in section: `void SetWeatherPalStateIdle(void)`
+in function `void PreservePaletteInWeather(u8 preservedPalIndex)` (line 1097)  
+replace entire section with
 ```
-	void PreservePaletteInWeather(u8 preservedPalIndex)
-	{
--   CpuCopy16(sBasePaletteColorMapTypes, sFieldEffectPaletteColorMapTypes, 32);
--   sFieldEffectPaletteColorMapTypes[preservedPalIndex] = COLOR_MAP_NONE;
-+   CpuCopy16(sBasePaletteGammaTypes, sFieldEffectPaletteColorMapTypes, 32);
-+   sFieldEffectPaletteColorMapTypes[preservedPalIndex] = GAMMA_NONE;
+{
+    CpuCopy16(sBasePaletteGammaTypes, sFieldEffectPaletteColorMapTypes, 32);
+    sFieldEffectPaletteColorMapTypes[preservedPalIndex] = GAMMA_NONE;
     sPaletteColorMapTypes = sFieldEffectPaletteColorMapTypes;
-	}
-
-	void ResetPreservedPalettesInWeather(void)
-	{
--   sPaletteColorMapTypes = sBasePaletteColorMapTypes;
-+   sPaletteColorMapTypes = sBasePaletteGammaTypes;
-+	}
-
-+	void UpdatePaletteGammaType(u8 index, u8 gammaType)
-+	{
-+   if (index != 0xFF)
-+       sBasePaletteGammaTypes[index + 16] = gammaType;
 }
 ```
-____________________
+
+in function `void ResetPreservedPalettesInWeather(void)` (line 1104)  
+replace entire section with
+```
+{
+    sPaletteColorMapTypes = sBasePaletteGammaTypes;
+}
+__
+
+add to the very end of file:
+```
+
+void UpdatePaletteGammaType(u8 index, u8 gammaType)
+{
+    if (index != 0xFF)
+        sBasePaletteGammaTypes[index + 16] = gammaType;
+}
+
+```
+__________
 
 ## 7 . src/field_weather_effect.c
-```
-	const u8 gWeatherSandstormTiles[] = INCGFX_U8("graphics/weather/sandstorm.png", ".4bpp");
 
-+	const struct SpritePalette sFogSpritePalette = {gFogPalette, 0x1201};
-+	const struct SpritePalette sCloudsSpritePalette = {gCloudsWeatherPalette, 0x1207};
-+	const struct SpritePalette sSandstormSpritePalette = {gSandstormWeatherPalette, 0x1204};
-+
-//------------------------------------------------------------------------------
-// WEATHER_SUNNY_CLOUDS
+add after `const u8 gWeatherSandstormTiles[] = INCGFX_U8("graphics/weather/sandstorm.png", ".4bpp");` (line 30)
 ```
-____________________
+
+const struct SpritePalette sFogSpritePalette = {gFogPalette, 0x1201};
+const struct SpritePalette sCloudsSpritePalette = {gCloudsWeatherPalette, 0x1207};
+const struct SpritePalette sSandstormSpritePalette = {gSandstormWeatherPalette, 0x1204};
+
 ```
-static const struct SpriteTemplate sCloudSpriteTemplate =
+__
+
+in function `static const struct SpriteTemplate sCloudSpriteTemplate =` (now line 89)  
+replace `.paletteTag = PALTAG_WEATHER_2,` with
+```
+    .paletteTag = 0x1207,
+```
+__
+
+in function `static void CreateCloudSprites(void)` (now line 178)  
+replace `LoadCustomWeatherSpritePalette(gCloudsWeatherPalette);` with
+```
+    LoadCustomWeatherSpritePalette(&sCloudsSpritePalette);
+```
+__
+
+in function `static void DestroyCloudSprites(void)` (now line 208)  
+replace `FreeSpriteTilesByTag(GFXTAG_CLOUD);` with
+```
+    FreeSpriteTilesByTag(0x1207);
+```
+__
+
+in section: `static void CreateFogHorizontalSprites(void)` (now line 1467)  
+replace entire section with
+```
 {
-    .tileTag = GFXTAG_CLOUD,
--   .paletteTag = PALTAG_WEATHER_2,
-+   .paletteTag = 0x1207,
-    .oam = &sCloudSpriteOamData,
-```
-____________________
+    u16 i;
+    u8 spriteId;
+    struct Sprite *sprite;
 
-in section: `static void CreateCloudSprites(void)`
-```
-    LoadSpriteSheet(&sCloudSpriteSheet);
--   LoadCustomWeatherSpritePalette(gCloudsWeatherPalette);
-+   LoadCustomWeatherSpritePalette(&sCloudsSpritePalette);
-    for (i = 0; i < NUM_CLOUD_SPRITES; i++)
-```
-____________________
-
-in section: `static void DestroyCloudSprites(void)`
-```
-            DestroySprite(gWeatherPtr->sprites.s1.cloudSprites[i]);
-    }
-
--   FreeSpriteTilesByTag(GFXTAG_CLOUD);
-+   FreeSpriteTilesByTag(0x1207);
-    gWeatherPtr->cloudSpritesCreated = FALSE;
-```
-____________________
-
-in section: `static void CreateFogHorizontalSprites(void)`
-```
+    if (!gWeatherPtr->fogHSpritesCreated)
+    {
+        struct SpriteSheet fogHorizontalSpriteSheet = {
+            .data = gWeatherFogHorizontalTiles,
+            .size = sizeof(gWeatherFogHorizontalTiles),
+            .tag = GFXTAG_FOG_H,
+        };
+        LoadSpriteSheet(&fogHorizontalSpriteSheet);
+        for (i = 0; i < NUM_FOG_HORIZONTAL_SPRITES; i++)
+        {
+            spriteId = CreateSpriteAtEnd(&sFogHorizontalSpriteTemplate, 0, 0, 0xFF);
+            if (spriteId != MAX_SPRITES)
+            {
+                sprite = &gSprites[spriteId];
+                sprite->tSpriteColumn = i % 5;
+                sprite->x = (i % 5) * 64 + 32;
+                sprite->y = (i / 5) * 64 + 32;
                 gWeatherPtr->sprites.s2.fogHSprites[i] = sprite;
-+				sprite->oam.paletteNum = gWeatherPtr->contrastColorMapSpritePalIndex;
+				sprite->oam.paletteNum = gWeatherPtr->contrastColorMapSpritePalIndex;
+
             }
             else
-```
-____________________
-```
-static const struct SpriteTemplate sAshSpriteTemplate =
-{
-    .tileTag = GFXTAG_ASH,
--   .paletteTag = PALTAG_WEATHER,
-+   .paletteTag = 0x1201,
-    .oam = &sAshSpriteOamData,
-```
-____________________
+            {
+                gWeatherPtr->sprites.s2.fogHSprites[i] = NULL;
+            }
+        }
 
-in section: `static void CreateAshSprites(void)`
+        gWeatherPtr->fogHSpritesCreated = TRUE;
+    }
+}
 ```
+__
+
+in function `static const struct SpriteTemplate sAshSpriteTemplate =` (now line 1648)  
+replace `.paletteTag = PALTAG_WEATHER,` with
+```
+    .paletteTag = 0x1201,
+```
+__
+
+in section: `static void CreateAshSprites(void)` (now line 1664)  
+replace entire section with
+```
+{
+    u8 i;
+    u8 spriteId;
+    struct Sprite *sprite;
+
     if (!gWeatherPtr->ashSpritesCreated)
     {
-+		LoadCustomWeatherSpritePalette(&sFogSpritePalette);
+        LoadCustomWeatherSpritePalette(&sFogSpritePalette);
+
         for (i = 0; i < NUM_ASH_SPRITES; i++)
         {
             spriteId = CreateSpriteAtEnd(&sAshSpriteTemplate, 0, 0, 0x4E);
-```
-____________________
-```
-static const struct SpriteTemplate sFogDiagonalSpriteTemplate =
-{
-    .tileTag = GFXTAG_FOG_D,
--   .paletteTag = PALTAG_WEATHER,
-+   .paletteTag = 0x1201,
-    .oam = &sFogDiagonalSpriteOamData,
-```
-____________________
-```
-static const struct SpriteTemplate sSandstormSpriteTemplate =
-{
-    .tileTag = GFXTAG_SANDSTORM,
--   .paletteTag = PALTAG_WEATHER_2,
-+   .paletteTag = 0x1204,
-    .oam = &sSandstormSpriteOamData,
-```
-____________________
+            if (spriteId != MAX_SPRITES)
+            {
+                sprite = &gSprites[spriteId];
+                sprite->tCounterY = 0;
+                sprite->tSpriteColumn = (u8)(i % 5);
+                sprite->tSpriteRow = (u8)(i / 5);
+                sprite->tOffsetY = sprite->tSpriteRow * 64 + 32;
+                gWeatherPtr->sprites.s2.ashSprites[i] = sprite;
+            }
+            else
+            {
+                gWeatherPtr->sprites.s2.ashSprites[i] = NULL;
+            }
+        }
 
-in section: `static void CreateSandstormSprites(void)`
+        gWeatherPtr->ashSpritesCreated = TRUE;
+    }
+}
 ```
+__
+
+in function `static const struct SpriteTemplate sFogDiagonalSpriteTemplate =` (now line 1867)  
+replace `.paletteTag = PALTAG_WEATHER,` with
+```
+    .paletteTag = 0x1201,
+```
+__
+
+in function `static const struct SpriteTemplate sSandstormSpriteTemplate =` (now line 2114)  
+replace `.paletteTag = PALTAG_WEATHER_2,` with
+```
+    .paletteTag = 0x1204,
+```
+__
+
+in section `static void CreateSandstormSprites(void)` (now line 2142)  
+replace entire section with
+```
+{
+    u16 i;
+    u8 spriteId;
+
     if (!gWeatherPtr->sandstormSpritesCreated)
     {
         LoadSpriteSheet(&sSandstormSpriteSheet);
--       LoadCustomWeatherSpritePalette(gSandstormWeatherPalette);
-+       LoadCustomWeatherSpritePalette(&sSandstormSpritePalette);
+        LoadCustomWeatherSpritePalette(&sSandstormSpritePalette);
         for (i = 0; i < NUM_SANDSTORM_SPRITES; i++)
+        {
+            spriteId = CreateSpriteAtEnd(&sSandstormSpriteTemplate, 0, (i / 5) * 64, 1);
+            if (spriteId != MAX_SPRITES)
+            {
+                gWeatherPtr->sprites.s2.sandstormSprites1[i] = &gSprites[spriteId];
+                gWeatherPtr->sprites.s2.sandstormSprites1[i]->tSpriteColumn = i % 5;
+                gWeatherPtr->sprites.s2.sandstormSprites1[i]->tSpriteRow = i / 5;
+            }
+            else
+            {
+                gWeatherPtr->sprites.s2.sandstormSprites1[i] = NULL;
+            }
+        }
+
+        gWeatherPtr->sandstormSpritesCreated = TRUE;
+    }
+}
 ```
-____________________
+__________
 
 ## 8. src/overworld.c
 
-in section: `static void ResumeMap(bool32 a1)`
+in function `static void ResumeMap(bool32 a1)` (line 2131)  
+replace entire section with
 ```
+{
+    ResetTasks();
+    ResetSpriteData();
+    ResetPaletteFade();
+    ScanlineEffect_Clear();
+    ResetAllPicSprites();
+    ResetCameraUpdateInfo();
     InstallCameraPanAheadCallback();
--   if (!a1)
--       InitObjectEventPalettes(0);
--   else
--       InitObjectEventPalettes(1);
-+   FreeAllSpritePalettes();
+    FreeAllSpritePalettes();
 
     FieldEffectActiveListClear();
+    StartWeather();
+    ResumePausedWeather();
+    if (!a1)
+        SetUpFieldTasks();
+    RunOnResumeMapScript();
+    TryStartMirageTowerPulseBlendEffect();
+}
 ```
-____________________
-
+__________
 
 
 ## 9. src/rotating_gate.c
-```
-	#include "fieldmap.h"
-+	#include "field_weather.h"
-	#include "rotating_gate.h"
-```
-____________________
 
-in section: `static const struct OamData sOamData_RotatingGateLarge =`
+in the `#include` section at the top of the file  
+add
 ```
-    .priority = 2,
--   .paletteNum = 2,
-    .affineParam = 0;
+#include "field_weather.h"
 ```
-____________________
+__
 
-in section: `static const struct OamData sOamData_RotatingGateRegular =`
+in function `static const struct OamData sOamData_RotatingGateLarge =` (now line 238)  
+delete line `.paletteNum = 2,`  
+so the section is
 ```
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_NORMAL,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
     .priority = 2,
--   .paletteNum = 2,
     .affineParam = 0,
+};
 ```
-____________________
-```
-static const struct SpriteTemplate sSpriteTemplate_RotatingGateLarge =
-{
-    .tileTag = ROTATING_GATE_TILE_TAG,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = 0x1103, // OBJ_EVENT_PAL_TAG_NPC_1
-    .oam = &sOamData_RotatingGateLarge,
-```
-____________________
-```
-static const struct SpriteTemplate sSpriteTemplate_RotatingGateRegular =
-{
-    .tileTag = ROTATING_GATE_TILE_TAG,
--   .paletteTag = TAG_NONE,
-+   .paletteTag = 0x1103, // OBJ_EVENT_PAL_TAG_NPC_1
-    .oam = &sOamData_RotatingGateRegular,
-```
-____________________
+__
 
-in section: `static u8 RotatingGate_CreateGate(u8 gateId, s16 deltaX, s16 deltaY)`
+in function `static const struct OamData sOamData_RotatingGateRegular =` (now line 254)  
+delete line `.paletteNum = 2,`  
+so the section is
 ```
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_NORMAL,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 2,
+    .affineParam = 0,
+};
+```
+__
+
+in function `static const struct SpriteTemplate sSpriteTemplate_RotatingGateLarge =` (now line 465)  
+replace `.paletteTag = TAG_NONE,` with
+```
+    .paletteTag = 0x1103, // OBJ_EVENT_PAL_TAG_NPC_1
+```
+__
+
+in function `static const struct SpriteTemplate sSpriteTemplate_RotatingGateRegular =` (now line 476)  
+replace `.paletteTag = TAG_NONE,` with
+```
+{
+    .paletteTag = 0x1103, // OBJ_EVENT_PAL_TAG_NPC_1
+```
+__
+
+in function `static u8 RotatingGate_CreateGate(u8 gateId, s16 deltaX, s16 deltaY)` (now line 727)  
+replace whole section with
+```
+{
+    struct Sprite *sprite;
+    struct SpriteTemplate template;
+    u8 spriteId;
+    s16 x, y;
+
+    const struct RotatingGatePuzzle *gate = &sRotatingGate_PuzzleConfig[gateId];
+
+    if (gate->shape == GATE_SHAPE_L1 || gate->shape == GATE_SHAPE_T1)
+        template = sSpriteTemplate_RotatingGateRegular;
+    else
+        template = sSpriteTemplate_RotatingGateLarge;
+
+    template.tileTag = gate->shape + ROTATING_GATE_TILE_TAG;
+
+    spriteId = CreateSprite(&template, 0, 0, 0x94);
+    if (spriteId == MAX_SPRITES)
+        return MAX_SPRITES;
+
+    x = gate->x + MAP_OFFSET;
     y = gate->y + MAP_OFFSET;
 
-+   if (template.paletteTag != 0xFFFF)
-+   {
-+       LoadObjectEventPalette(template.paletteTag);
-+       UpdatePaletteGammaType(IndexOfSpritePaletteTag(template.paletteTag), GAMMA_ALT);
-+   }
-+
-+
+    if (template.paletteTag != 0xFFFF)
+    {
+        LoadObjectEventPalette(template.paletteTag);
+        UpdatePaletteGammaType(IndexOfSpritePaletteTag(template.paletteTag), GAMMA_ALT);
+    }
+
     sprite = &gSprites[spriteId];
     sprite->data[0] = gateId;
     sprite->coordOffsetEnabled = 1;
-+   sprite->oam.paletteNum = IndexOfSpritePaletteTag(template.paletteTag);
+    sprite->oam.paletteNum = IndexOfSpritePaletteTag(template.paletteTag);
 
     GetMapCoordsFromSpritePos(x + deltaX, y + deltaY, &sprite->x, &sprite->y);
+    RotatingGate_HideGatesOutsideViewport(sprite);
+    StartSpriteAffineAnim(sprite, RotatingGate_GetGateOrientation(gateId));
+
+    return spriteId;
+}
 ```
-____________________
-
-
+__________
 
 ## 10. src/trainer_see.c
-```
-	#include "field_player_avatar.h"
-+	#include "field_weather.h"
-	#include "pokemon.h"
-```
-____________________
-```
-#include "constants/trainer_types.h"
 
-+	extern const struct SpritePalette sObjectEventSpritePalettes[];
-+	extern const struct SpritePalette gObjectEventPal_Npc1;
-
-// this file's functions
-static u8 CheckTrainer(u8 objectEventId);
+in the `#include` section at the top of the file  
+add
 ```
-____________________
+#include "field_weather.h"
 
+extern const struct SpritePalette sObjectEventSpritePalettes[];
+extern const struct SpritePalette gObjectEventPal_Npc1;
 
+```
+__________
 
 ## 11. src/field_effect_helpers.c
+
+add to the `#include` section at the top of the file
 ```
-	#include "fieldmap.h"
-	#include "gpu_regs.h"
-	#include "metatile_behavior.h"
-+	#include "palette.h"
-	#include "sound.h"
-	#include "sprite.h"
-	#include "trig.h"
-	#include "constants/field_effects.h"
-	#include "constants/songs.h"
-+	#include "constants/rgb.h"
+#include "palette.h"
+#include "constants/rgb.h"
 
-#define OBJ_EVENT_PAL_TAG_NONE 0x11FF // duplicate of define in event_object_movement.c
-
-	static void UpdateObjectReflectionSprite(struct Sprite *);
-	static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *sprite);
-+	static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *, u8);
-+	static void LoadObjectRegularReflectionPalette(struct ObjectEvent *, u8);
-	static void UpdateGrassFieldEffectSubpriority(struct Sprite *, u8, u8);
+#define OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION 0x1102
 ```
-____________________
+__
 
-in section: `static void SynchronizeSurfAnim(struct ObjectEvent *, struct Sprite *);`
+delete function header `static u32 ShowDisguiseFieldEffect(u8, u8, u8);` (now at line 36)  
+and replace it with:
 ```
-	static void SpriteCB_UnderwaterSurfBlob(struct Sprite *);
--	static u32 ShowDisguiseFieldEffect(u8, u8, u8);
-+	static u32 ShowDisguiseFieldEffect(u8, u8);
-+	static void LoadFieldEffectPalette_(u8 fieldEffect, bool8 updateGammaType);
-+
-+	void LoadSpecialReflectionPalette(struct Sprite *sprite);
+static u32 ShowDisguiseFieldEffect(u8, u8);
+static void LoadFieldEffectPalette_(u8 fieldEffect, bool8 updateColorMapType);
+void LoadSpecialReflectionPalette(struct Sprite *sprite);
+extern u16 gReflectionPaletteBuffer[];
 
-+	extern u16 gReflectionPaletteBuffer[];
-
-	// Data used by all the field effects that share UpdateJumpImpactEffect
-	#define sJumpElevation  data[0]
 ```
-____________________
+__
 
-in section: `void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo`
+in function `void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, bool8 stillReflection)` (now at line 53)  
+delete `reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];`  
+so the section should now be:
 ```
+{
+    struct Sprite *reflectionSprite;
+
+    reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->x, sprite->y, 152)];
+    reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
--   reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];
     reflectionSprite->usingSheet = TRUE;
-```
-____________________
+    reflectionSprite->anims = gDummySpriteAnimTable;
+    StartSpriteAnim(reflectionSprite, 0);
+    reflectionSprite->affineAnims = gDummySpriteAffineAnimTable;
+    reflectionSprite->affineAnimBeginning = TRUE;
+    reflectionSprite->subspriteMode = SUBSPRITES_OFF;
+    reflectionSprite->sReflectionObjEventId = sprite->data[0];
+    reflectionSprite->sReflectionObjEventLocalId = objectEvent->localId;
+    reflectionSprite->sIsStillReflection = stillReflection;
+    LoadObjectReflectionPalette(objectEvent, reflectionSprite);
 
-in section: `static s16 GetReflectionVerticalOffset(struct ObjectEvent *objectEvent)`
-```
-    return GetObjectEventGraphicsInfo(objectEvent->graphicsId)->height - 2;
+    if (!stillReflection)
+        reflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
 }
-
-+	#define OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION 0x1102
-+
-	static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *reflectionSprite)
 ```
-____________________
+__________
 
-in section: `static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct`
+in function `static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *reflectionSprite)` (now at line 80)  
+replace entire section with
 ```
-
+{
+    u8 bridgeType;
+    u16 bridgeReflectionVerticalOffsets[] = {
+        [BRIDGE_TYPE_POND_LOW - 1] = 12,
+        [BRIDGE_TYPE_POND_MED - 1] = 28,
+        [BRIDGE_TYPE_POND_HIGH - 1] = 44
+    };
+    reflectionSprite->sReflectionVerticalOffset = 0;
+    if (!GetObjectEventGraphicsInfo(objectEvent->graphicsId)->disableReflectionPaletteLoad
+     && ((bridgeType = MetatileBehavior_GetBridgeType(objectEvent->previousMetatileBehavior))
       || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior))))
     {
-+       // When walking on a bridge high above water (Route 120), the reflection is a solid dark blue color.
-+       // This is so the sprite blends in with the dark water metatile underneath the bridge.
+        // When walking on a bridge high above water (Route 120), the reflection is a solid dark blue color.
+        // This is so the sprite blends in with the dark water metatile underneath the bridge.
         reflectionSprite->sReflectionVerticalOffset = bridgeReflectionVerticalOffsets[bridgeType - 1];
--       LoadObjectHighBridgeReflectionPalette(objectEvent, reflectionSprite->oam.paletteNum);
-+       LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION);
-+       reflectionSprite->oam.paletteNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION);
-+       UpdatePaletteGammaType(reflectionSprite->oam.paletteNum, GAMMA_NORMAL);
-+       UpdateSpritePaletteWithWeather(reflectionSprite->oam.paletteNum);
-		}
-		else
-		{
--       LoadObjectRegularReflectionPalette(objectEvent, reflectionSprite->oam.paletteNum);
-+       LoadSpecialReflectionPalette(reflectionSprite);
-		}
-	}
-
--	static void LoadObjectRegularReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteIndex)
-+	void LoadSpecialReflectionPalette(struct Sprite *sprite)
-	{
--   const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
--   if (graphicsInfo->reflectionPaletteTag != OBJ_EVENT_PAL_TAG_NONE)
--   	{
--       if (graphicsInfo->paletteSlot == PALSLOT_PLAYER)
--           LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag, paletteIndex);
--       else if (graphicsInfo->paletteSlot == PALSLOT_NPC_SPECIAL)
--           LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, paletteIndex);
--       else
--           PatchObjectPalette(GetObjectPaletteTag(paletteIndex), paletteIndex);
--       UpdateSpritePaletteWithWeather(paletteIndex);
--   	}
--	}
-+   u32 R, G, B, i;
-+	u16 color;
-+	u16* pal;
-+	struct SpritePalette reflectionPalette;
-
--	// When walking on a bridge high above water (Route 120), the reflection is a solid dark blue color.
--	// This is so the sprite blends in with the dark water metatile underneath the bridge.
-static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteNum)
--	{
--   const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
--   if (graphicsInfo->reflectionPaletteTag != OBJ_EVENT_PAL_TAG_NONE)
--   {
--       PatchObjectPalette(graphicsInfo->reflectionPaletteTag, paletteNum);
--       UpdateSpritePaletteWithWeather(paletteNum);
--   }
-+	CpuCopy16(&gPlttBufferUnfaded[0x100 + sprite->oam.paletteNum * 16], gReflectionPaletteBuffer, 32);
-+	pal = gReflectionPaletteBuffer;
-+	for (i = 0; i < 16; ++i)
-+	{
-+		color = pal[i];
-+		R = GET_R(color) + 8;
-+		G = GET_G(color) + 8;
-+		B = GET_B(color) + 16;
-+		if (R > 31) R = 31;
-+		if (G > 31) G = 31;
-+		if (B > 31) B = 31;
-+		pal[i] = RGB(R, G, B);
-+	}
-+	reflectionPalette.data = gReflectionPaletteBuffer;
-+	reflectionPalette.tag = GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) + 0x1000;
-+	LoadSpritePalette(&reflectionPalette);
-+	sprite->oam.paletteNum = IndexOfSpritePaletteTag(reflectionPalette.tag);
-+	UpdatePaletteGammaType(sprite->oam.paletteNum, GAMMA_ALT);
-+	UpdateSpritePaletteWithWeather(sprite->oam.paletteNum);
-	}
-
-static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
-```
-____________________
-
-in section: `static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)`
-```
+        LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION);
+        reflectionSprite->oam.paletteNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION);
+        UpdatePaletteGammaType(reflectionSprite->oam.paletteNum, GAMMA_NORMAL);
+        UpdateSpritePaletteWithWeather(reflectionSprite->oam.paletteNum);
     }
     else
     {
--       reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[mainSprite->oam.paletteNum];
+        LoadSpecialReflectionPalette(reflectionSprite);
+    }
+}
+```
+__
+
+delete the following sections/lines from just underneath the above function (lines 107 to 132)
+```
+static void LoadObjectRegularReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteIndex)
+{
+    const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
+    if (graphicsInfo->reflectionPaletteTag != OBJ_EVENT_PAL_TAG_NONE)
+    {
+        if (graphicsInfo->paletteSlot == PALSLOT_PLAYER)
+            LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag, paletteIndex);
+        else if (graphicsInfo->paletteSlot == PALSLOT_NPC_SPECIAL)
+            LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, paletteIndex);
+        else
+            PatchObjectPalette(GetObjectPaletteTag(paletteIndex), paletteIndex);
+        UpdateSpritePaletteWithWeather(paletteIndex);
+    }
+}
+
+// When walking on a bridge high above water (Route 120), the reflection is a solid dark blue color.
+// This is so the sprite blends in with the dark water metatile underneath the bridge.
+static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteNum)
+{
+    const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
+    if (graphicsInfo->reflectionPaletteTag != OBJ_EVENT_PAL_TAG_NONE)
+    {
+        PatchObjectPalette(graphicsInfo->reflectionPaletteTag, paletteNum);
+        UpdateSpritePaletteWithWeather(paletteNum);
+    }
+}
+```
+
+and then replace it with:
+```
+void LoadSpecialReflectionPalette(struct Sprite *sprite)
+{
+    u32 R, G, B, i;
+    u16 color;
+    u16* pal;
+    struct SpritePalette reflectionPalette;
+
+//    static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteNum)
+
+    CpuCopy16(&gPlttBufferUnfaded[0x100 + sprite->oam.paletteNum * 16], gReflectionPaletteBuffer, 32);
+    pal = gReflectionPaletteBuffer;
+    for (i = 0; i < 16; ++i)
+    {
+        color = pal[i];
+        R = GET_R(color) + 8;
+        G = GET_G(color) + 8;
+        B = GET_B(color) + 16;
+        if (R > 31) R = 31;
+        if (G > 31) G = 31;
+        if (B > 31) B = 31;
+        pal[i] = RGB(R, G, B);
+    }
+
+    reflectionPalette.data = gReflectionPaletteBuffer;
+    reflectionPalette.tag = GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) + 0x1000;
+    LoadSpritePalette(&reflectionPalette);
+    sprite->oam.paletteNum = IndexOfSpritePaletteTag(reflectionPalette.tag);
+    UpdatePaletteGammaType(sprite->oam.paletteNum, GAMMA_ALT);
+    UpdateSpritePaletteWithWeather(sprite->oam.paletteNum);
+}
+```
+__
+
+in function `static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)` (now at line 138)  
+delete line `reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[mainSprite->oam.paletteNum];` (line 148)  
+so the whole function should be
+```
+{
+    struct ObjectEvent *objectEvent = &gObjectEvents[reflectionSprite->sReflectionObjEventId];
+    struct Sprite *mainSprite = &gSprites[objectEvent->spriteId];
+    if (!objectEvent->active || !objectEvent->hasReflection || objectEvent->localId != reflectionSprite->sReflectionObjEventLocalId)
+    {
+        reflectionSprite->inUse = FALSE;
+    }
+    else
+    {
         reflectionSprite->oam.shape = mainSprite->oam.shape;
-```
-____________________
-```
-	u8 CreateWarpArrowSprite(void)
-	{
--   u8 spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ARROW], 0, 0, 82);
-+   u8 spriteId;
-+   struct Sprite *sprite;
-+
-+   LoadFieldEffectPalette_(FLDEFFOBJ_ARROW, FALSE);
-+   spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ARROW], 0, 0, 0x52);
-    if (spriteId != MAX_SPRITES)
-```
-____________________
-```
-	u32 FldEff_Shadow(void)
-	{
--   u8 objectEventId = GetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
--   const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[objectEventId].graphicsId);
--   u8 spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[sShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, 148);
-+   u8 objectEventId;
-+   const struct ObjectEventGraphicsInfo *graphicsInfo;
-+   u8 spriteId;
+        reflectionSprite->oam.size = mainSprite->oam.size;
+        reflectionSprite->oam.matrixNum = mainSprite->oam.matrixNum | ST_OAM_VFLIP;
+        reflectionSprite->oam.tileNum = mainSprite->oam.tileNum;
+        reflectionSprite->subspriteTables = mainSprite->subspriteTables;
+        reflectionSprite->subspriteTableNum = mainSprite->subspriteTableNum;
+        reflectionSprite->invisible = mainSprite->invisible;
+        reflectionSprite->x = mainSprite->x;
+        reflectionSprite->y = mainSprite->y + GetReflectionVerticalOffset(objectEvent) + reflectionSprite->sReflectionVerticalOffset;
+        reflectionSprite->centerToCornerVecX = mainSprite->centerToCornerVecX;
+        reflectionSprite->centerToCornerVecY = mainSprite->centerToCornerVecY;
+        reflectionSprite->x2 = mainSprite->x2;
+        reflectionSprite->y2 = -mainSprite->y2;
+        reflectionSprite->coordOffsetEnabled = mainSprite->coordOffsetEnabled;
 
-+   objectEventId = GetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
-+   graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[objectEventId].graphicsId);
-+   LoadFieldEffectPalette_(sShadowEffectTemplateIds[graphicsInfo->shadowSize], FALSE);
-+   spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[sShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, 148);
-    if (spriteId != MAX_SPRITES)
-```
-____________________
+        if (objectEvent->hideReflection == TRUE)
+            reflectionSprite->invisible = TRUE;
 
-in section: `u32 FldEff_JumpLongGrass(void)`
+        if (reflectionSprite->sIsStillReflection == FALSE)
+        {
+            // Sets the reflection sprite's rot/scale matrix to the appropriate
+            // matrix based on whether or not the main sprite is horizontally flipped.
+            // If the sprite is facing to the east, then it is flipped, and its matrixNum is 8.
+            reflectionSprite->oam.matrixNum = 0;
+            if (mainSprite->oam.matrixNum & ST_OAM_HFLIP)
+                reflectionSprite->oam.matrixNum = 1;
+        }
+    }
+}
 ```
+__
+
+in function `u8 CreateWarpArrowSprite(void)` (now at line 188)  
+replace whole section with
+```
+{
+    u8 spriteId;
+    struct Sprite *sprite;
+
+    LoadFieldEffectPalette_(FLDEFFOBJ_ARROW, FALSE);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ARROW], 0, 0, 0x52);
+
+    if (spriteId != MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
+        sprite->oam.priority = 1;
+        sprite->coordOffsetEnabled = TRUE;
+        sprite->invisible = TRUE;
+    }
+    return spriteId;
+}
+```
+__
+
+in function `u32 FldEff_Shadow(void)` (now at line 251)  
+replace entire section with
+```
+{
+    u8 objectEventId;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+    u8 spriteId;
+
+    objectEventId = GetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[objectEventId].graphicsId);
+    LoadFieldEffectPalette_(sShadowEffectTemplateIds[graphicsInfo->shadowSize], FALSE);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[sShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, 148);
+
+    if (spriteId != MAX_SPRITES)
+    {
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].sLocalId = gFieldEffectArguments[0];
+        gSprites[spriteId].sMapNum = gFieldEffectArguments[1];
+        gSprites[spriteId].sMapGroup = gFieldEffectArguments[2];
+        gSprites[spriteId].sYOffset = (graphicsInfo->height >> 1) - gShadowVerticalOffsets[graphicsInfo->shadowSize];
+    }
+    return 0;
+}
+```
+__
+
+in function `u32 FldEff_JumpLongGrass(void)` (now at line 492)  
+replace entire function with
+```
+{
     u8 spriteId;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-+   LoadFieldEffectPalette(FLDEFFOBJ_SURF_BLOB);
+    LoadFieldEffectPalette(FLDEFFOBJ_SURF_BLOB);
     spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_JUMP_LONG_GRASS], gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
-```
-____________________
-
-in section: `u32 FldEff_SurfBlob(void)`
-```
+    if (spriteId != MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
--       sprite->oam.paletteNum = 0;
-        sprite->sPlayerObjId = gFieldEffectArguments[2];
+        sprite->oam.priority = gFieldEffectArguments[3];
+        sprite->sJumpElevation = gFieldEffectArguments[2];
+        sprite->sJumpFldEff = FLDEFF_JUMP_LONG_GRASS;
+    }
+    return 0;
+}
 ```
-____________________
+__
 
-in section: `u32 FldEff_BerryTreeGrowthSparkle(void)`
+in function `u32 FldEff_SurfBlob(void)` (now at line 1024)  
+delete line `sprite->oam.paletteNum = 0;`  
+so the section should now be
 ```
+{
+    u8 spriteId;
+
+    SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
+    if (spriteId != MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
+        sprite->coordOffsetEnabled = TRUE;
+        sprite->sPlayerObjId = gFieldEffectArguments[2];
+        sprite->sVelocity = -1;
+        sprite->sPrevX = -1;
+        sprite->sPrevY = -1;
+    }
+    FieldEffectActiveListRemove(FLDEFF_SURF_BLOB);
+    return spriteId;
+}
+```
+__
+
+in function `u32 FldEff_BerryTreeGrowthSparkle(void)` (now at line 1311)  
+replace everything with
+```
+{
+    u8 spriteId;
+
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 4);
-+   LoadFieldEffectPalette(FLDEFFOBJ_SPARKLE);	
+    LoadFieldEffectPalette(FLDEFFOBJ_SPARKLE);	
     spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SPARKLE], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->oam.priority = gFieldEffectArguments[3];
--       sprite->oam.paletteNum = 5;
         sprite->sWaitFldEff = FLDEFF_BERRY_TREE_GROWTH_SPARKLE;
+    }
+    return 0;
+}
 ```
-____________________
+__
+
+in function `u32 ShowTreeDisguiseFieldEffect(void)` (now at line 1336)  
+replace `return ShowDisguiseFieldEffect(FLDEFF_TREE_DISGUISE, FLDEFFOBJ_TREE_DISGUISE, 4);`  
+with
 ```
-	u32 ShowTreeDisguiseFieldEffect(void)
-	{
--   return ShowDisguiseFieldEffect(FLDEFF_TREE_DISGUISE, FLDEFFOBJ_TREE_DISGUISE, 4);
-+   return ShowDisguiseFieldEffect(FLDEFF_TREE_DISGUISE, FLDEFFOBJ_TREE_DISGUISE);
-	}
-
-	u32 ShowMountainDisguiseFieldEffect(void)
-	{
--	return ShowDisguiseFieldEffect(FLDEFF_MOUNTAIN_DISGUISE, FLDEFFOBJ_MOUNTAIN_DISGUISE, 3);
-+   return ShowDisguiseFieldEffect(FLDEFF_MOUNTAIN_DISGUISE, FLDEFFOBJ_MOUNTAIN_DISGUISE);
-	}
-
-	u32 ShowSandDisguiseFieldEffect(void)
-	{
--   return ShowDisguiseFieldEffect(FLDEFF_SAND_DISGUISE, FLDEFFOBJ_SAND_DISGUISE, 2);
-+   return ShowDisguiseFieldEffect(FLDEFF_SAND_DISGUISE, FLDEFFOBJ_SAND_DISGUISE);
-	}
-
--	static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 fldEffObj, u8 paletteNum)
-+	static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 templateIdx)
-	{
-		u8 spriteId;
+    return ShowDisguiseFieldEffect(FLDEFF_TREE_DISGUISE, FLDEFFOBJ_TREE_DISGUISE);
 ```
-____________________
+__
 
-in section: `static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 fldEffObj, u8 paletteNum)`
+in function `u32 ShowMountainDisguiseFieldEffect(void)` (now at line 1341)  
+replace `return ShowDisguiseFieldEffect(FLDEFF_MOUNTAIN_DISGUISE, FLDEFFOBJ_MOUNTAIN_DISGUISE, 3);`  
+with
 ```
+    return ShowDisguiseFieldEffect(FLDEFF_MOUNTAIN_DISGUISE, FLDEFFOBJ_MOUNTAIN_DISGUISE);
+```
+__
+
+in function `u32 ShowSandDisguiseFieldEffect(void)` (now at line 1346)  
+replace `return ShowDisguiseFieldEffect(FLDEFF_SAND_DISGUISE, FLDEFFOBJ_SAND_DISGUISE, 2);`  
+with
+```
+    return ShowDisguiseFieldEffect(FLDEFF_SAND_DISGUISE, FLDEFFOBJ_SAND_DISGUISE);
+```
+__
+
+delete entire function `static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 fldEffObj, u8 paletteNum)` (now at level 1353)  
+and replace it with
+```
+static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 templateIdx)
+{
+    u8 spriteId;
+    u8 paletteNum;
+
+    if (TryGetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2], &spriteId))
+    {
+        FieldEffectActiveListRemove(fldEff);
         return MAX_SPRITES;
     }
--   spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[fldEffObj], 0, 0, 0);
-+   LoadFieldEffectPalette(templateIdx);
-+   spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[templateIdx], 0, 0, 0);
+    LoadFieldEffectPalette(templateIdx);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[templateIdx], 0, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled ++;
--       sprite->oam.paletteNum = paletteNum;
+        sprite->oam.paletteNum = paletteNum;
         sprite->sFldEff = fldEff;
+        sprite->sLocalId = gFieldEffectArguments[0];
+        sprite->sMapNum = gFieldEffectArguments[1];
+        sprite->sMapGroup = gFieldEffectArguments[2];
+    }
+    return spriteId;
+}
 ```
-____________________
+__
 
-in section: `static void UpdateGrassFieldEffectSubpriority(struct Sprite *sprite, u8 elevatio`
+add the following AFTER the function `static void UpdateGrassFieldEffectSubpriority(struct Sprite *sprite, u8 elevation, u8 subpriority)` (now at line 1686)
 ```
-		}
-	}
 
-+	static void LoadFieldEffectPalette_(u8 fieldEffect, bool8 updateGammaType)
-+	{
-+		const struct SpriteTemplate *spriteTemplate;
+static void LoadFieldEffectPalette_(u8 fieldEffect, bool8 updateGammaType)
+{
+    const struct SpriteTemplate *spriteTemplate;
 
-+		spriteTemplate = gFieldEffectObjectTemplatePointers[fieldEffect];
-+    if (spriteTemplate->paletteTag != 0xffff)
-+	    {
-+        LoadObjectEventPalette(spriteTemplate->paletteTag);
-+        if (updateGammaType)
-+            UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate->paletteTag), GAMMA_NORMAL);
-+	    }
-+	}
+    spriteTemplate = gFieldEffectObjectTemplatePointers[fieldEffect];
+    if (spriteTemplate->paletteTag != 0xffff)
+    {
+        LoadObjectEventPalette(spriteTemplate->paletteTag);
+        if (updateGammaType)
+        UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate->paletteTag), GAMMA_NORMAL);
+    }
+}
 
-+	void LoadFieldEffectPalette(u8 fieldEffect)
-+	{
-+		LoadFieldEffectPalette_(fieldEffect, TRUE);
-+	}
+void LoadFieldEffectPalette(u8 fieldEffect)
+{
+    LoadFieldEffectPalette_(fieldEffect, TRUE);
+}
 
-// Unused, duplicates of data in event_object_movement.c
-static const s8 sFigure8XOffsets[FIGURE_8_LENGTH] = {
 ```
-____________________
+__________
 
 ## 12. src/data/object_events/berry_tree_graphics_tables.h
 
 **DELETE EVERYTHING IN THIS FILE AND REPLACE WITH THE BELOW**
-
-**This should be 866 lines**
-
 
 ```
 static const struct SpriteFrameImage sPicTable_CheriBerryTree[] = {
@@ -1642,136 +1841,124 @@ const u16 *const gBerryTreeObjectEventGraphicsIdTablePointers[] = {
     [ITEM_ENIGMA_BERRY - FIRST_BERRY_INDEX] = gBerryTreeObjectEventGraphicsIdTable,
 #endif
 };
+
 ```
-____________________
+__________
 
 
 ## 13. src\event_object_movement.c
 
+add to the `#include` section at the top of the file
+```
+#include "field_weather.h"
+```
+__
+
+delete the following two lines (now at lines 90 and 91):
+```
+static EWRAM_DATA u8 sCurrentReflectionType = 0;
+static EWRAM_DATA u16 sCurrentSpecialObjectPaletteTag = 0;
+```
+__
+
+delete this line (now at line 147)
 
 ```
-	#include "field_player_avatar.h"
-+	#include "field_weather.h"
-	#include "fieldmap.h"
+static void LoadObjectEventPalette(u16);
 ```
-____________________
+__
+
+delete this entire section (now at line 180 to 194)
+```
+const u8 gReflectionEffectPaletteMap[16] = {
+        [PALSLOT_PLAYER]                 = PALSLOT_PLAYER_REFLECTION,
+        [PALSLOT_PLAYER_REFLECTION]      = PALSLOT_PLAYER_REFLECTION,
+        [PALSLOT_NPC_1]                  = PALSLOT_NPC_1_REFLECTION,
+        [PALSLOT_NPC_2]                  = PALSLOT_NPC_2_REFLECTION,
+        [PALSLOT_NPC_3]                  = PALSLOT_NPC_3_REFLECTION,
+        [PALSLOT_NPC_4]                  = PALSLOT_NPC_4_REFLECTION,
+        [PALSLOT_NPC_1_REFLECTION]       = PALSLOT_NPC_1_REFLECTION,
+        [PALSLOT_NPC_2_REFLECTION]       = PALSLOT_NPC_2_REFLECTION,
+        [PALSLOT_NPC_3_REFLECTION]       = PALSLOT_NPC_3_REFLECTION,
+        [PALSLOT_NPC_4_REFLECTION]       = PALSLOT_NPC_4_REFLECTION,
+        [PALSLOT_NPC_SPECIAL]            = PALSLOT_NPC_SPECIAL_REFLECTION,
+        [PALSLOT_NPC_SPECIAL_REFLECTION] = PALSLOT_NPC_SPECIAL_REFLECTION
+};
 
 ```
--	static EWRAM_DATA u8 sCurrentReflectionType = 0;
--	static EWRAM_DATA u16 sCurrentSpecialObjectPaletteTag = 0;
-	static EWRAM_DATA struct LockedAnimObjectEvents *sLockedAnimObjectEvents = {0};
-```
-____________________
+__
 
+For the following, delete the entire functions  
+(only the function name listed here for brevity)
+(now lines 508 to 688)
 ```
-	const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
--	static void LoadObjectEventPalette(u16);
-	static void RemoveObjectEventIfOutsideView(struct ObjectEvent *);
+	static const u16 sReflectionPaletteTags_Brendan[] = {
+	static const u16 sReflectionPaletteTags_May[] = {
+	static const u16 sReflectionPaletteTags_PlayerUnderwater[] = {
+	static const struct PairedPalettes sPlayerReflectionPaletteSets[] = {
+	static const u16 sReflectionPaletteTags_QuintyPlump[] = {
+	static const u16 sReflectionPaletteTags_Truck[] = {
+	static const u16 sReflectionPaletteTags_VigorothMover[] = {
+	static const u16 sReflectionPaletteTags_MovingBox[] = {
+	static const u16 sReflectionPaletteTags_CableCar[] = {
+	static const u16 sReflectionPaletteTags_SSTidal[] = {
+	static const u16 sReflectionPaletteTags_SubmarineShadow[] = {
+	static const u16 sReflectionPaletteTags_Kyogre[] = {
+	static const u16 sReflectionPaletteTags_Groudon[] = {
+	static const u16 sReflectionPaletteTags_Npc3[] = { // Only used by the Route 120 bridge Kecleon
+	static const u16 sReflectionPaletteTags_RedLeaf[] = {
+	static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] = {
+	static const u16 sObjectPaletteTags0[] = {
+	static const u16 sObjectPaletteTags1[] = {
+	static const u16 sObjectPaletteTags2[] = {
+	static const u16 sObjectPaletteTags3[] = {
+	static const u16 *const sObjectPaletteTagSets[] = {
 ```
-____________________
+__
 
-DELETE ENTIRE SECTION
+in function `static void RemoveObjectEventInternal(struct ObjectEvent *objectEvent)` (now line 1201)  
+replace the entire section with
 ```
--	const u8 gReflectionEffectPaletteMap[16] = {
--        [PALSLOT_PLAYER]                 = PALSLOT_PLAYER_REFLECTION,
--        [PALSLOT_PLAYER_REFLECTION]      = PALSLOT_PLAYER_REFLECTION,
--        [PALSLOT_NPC_1]                  = PALSLOT_NPC_1_REFLECTION,
--        [PALSLOT_NPC_2]                  = PALSLOT_NPC_2_REFLECTION,
--        [PALSLOT_NPC_3]                  = PALSLOT_NPC_3_REFLECTION,
--        [PALSLOT_NPC_4]                  = PALSLOT_NPC_4_REFLECTION,
--        [PALSLOT_NPC_1_REFLECTION]       = PALSLOT_NPC_1_REFLECTION,
--        [PALSLOT_NPC_2_REFLECTION]       = PALSLOT_NPC_2_REFLECTION,
--        [PALSLOT_NPC_3_REFLECTION]       = PALSLOT_NPC_3_REFLECTION,
--        [PALSLOT_NPC_4_REFLECTION]       = PALSLOT_NPC_4_REFLECTION,
--        [PALSLOT_NPC_SPECIAL]            = PALSLOT_NPC_SPECIAL_REFLECTION,
--        [PALSLOT_NPC_SPECIAL_REFLECTION] = PALSLOT_NPC_SPECIAL_REFLECTION
--};
--
-```
-____________________
-
-after
-`	#define OBJ_EVENT_PAL_TAG_NONE                    0x11FF`
-
-```
--	#include "data/object_events/object_event_graphics_info_pointers.h"
-	#include "data/field_effects/field_effect_object_template_pointers.h"
-	#include "data/object_events/object_event_pic_tables.h"
-	#include "data/object_events/object_event_anims.h"
-	#include "data/object_events/base_oam.h"
-	#include "data/object_events/object_event_subsprites.h"
-	#include "data/object_events/object_event_graphics_info.h"
-+	#include "data/object_events/object_event_graphics_info_pointers.h"
-```
-____________________
-
-DELETE WHOLE SECTIONS FOR THE FOLLOWING:
-```
--	static const u16 sReflectionPaletteTags_Brendan[] = {
--	static const u16 sReflectionPaletteTags_May[] = {
--	static const u16 sReflectionPaletteTags_PlayerUnderwater[] = {
--	static const struct PairedPalettes sPlayerReflectionPaletteSets[] = {
--	static const u16 sReflectionPaletteTags_QuintyPlump[] = {
--	static const u16 sReflectionPaletteTags_Truck[] = {
--	static const u16 sReflectionPaletteTags_VigorothMover[] = {
--	static const u16 sReflectionPaletteTags_MovingBox[] = {
--	static const u16 sReflectionPaletteTags_CableCar[] = {
--	static const u16 sReflectionPaletteTags_SSTidal[] = {
--	static const u16 sReflectionPaletteTags_SubmarineShadow[] = {
--	static const u16 sReflectionPaletteTags_Kyogre[] = {
--	static const u16 sReflectionPaletteTags_Groudon[] = {
--	static const u16 sReflectionPaletteTags_Npc3[] = { // Only used by the Route 120 bridge Kecleon
--	static const u16 sReflectionPaletteTags_RedLeaf[] = {
--	static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] = {
--	static const u16 sObjectPaletteTags0[] = {
--	static const u16 sObjectPaletteTags1[] = {
--	static const u16 sObjectPaletteTags2[] = {
--	static const u16 sObjectPaletteTags3[] = {
--	static const u16 *const sObjectPaletteTagSets[] = {
-```
-____________________
-
-```
-static void RemoveObjectEventInternal(struct ObjectEvent *objectEvent)
 {
-+	u8 paletteNum;
-+	
+    u8 paletteNum;
+
     struct SpriteFrameImage image;
     image.size = GetObjectEventGraphicsInfo(objectEvent->graphicsId)->size;
     gSprites[objectEvent->spriteId].images = &image;
-+	paletteNum = gSprites[objectEvent->spriteId].oam.paletteNum;
+    paletteNum = gSprites[objectEvent->spriteId].oam.paletteNum;
     DestroySprite(&gSprites[objectEvent->spriteId]);
-+	FieldEffectFreePaletteIfUnused(paletteNum);
+    FieldEffectFreePaletteIfUnused(paletteNum);
 }
 ```
-____________________
+__
 
-in section: `static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven`
+in function `static u8 TrySetupObjectEventSprite(const struct` (title edited for brevity) (now at line 1240)  
+replace entire section with
 ```
+{
+    u8 spriteId;
+    u8 paletteSlot;
+    u8 objectEventId;
+    struct Sprite *sprite;
+    struct ObjectEvent *objectEvent;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+
+    objectEventId = InitObjectEventStateFromTemplate(objectEventTemplate, mapNum, mapGroup);
+    if (objectEventId == OBJECT_EVENTS_COUNT)
+        return OBJECT_EVENTS_COUNT;
+
     objectEvent = &gObjectEvents[objectEventId];
     graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
     paletteSlot = graphicsInfo->paletteSlot;
--   if (paletteSlot == PALSLOT_PLAYER)
--   {
--       LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag, paletteSlot);
--   }
--   else if (paletteSlot == PALSLOT_NPC_SPECIAL)
-+	if (spriteTemplate->paletteTag != 0xFFFF)
+    if (spriteTemplate->paletteTag != 0xFFFF)
     {
--       LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, paletteSlot);
--   }
--   else if (paletteSlot >= 16)
--   {
--       paletteSlot -= 16;
--       _PatchObjectPalette(graphicsInfo->paletteTag, paletteSlot);
-+       LoadObjectEventPalette(spriteTemplate->paletteTag);
-+       UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate->paletteTag), GAMMA_ALT);
+        LoadObjectEventPalette(spriteTemplate->paletteTag);
+        UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate->paletteTag), GAMMA_ALT);
     }
 
     if (objectEvent->movementType == MOVEMENT_TYPE_INVISIBLE)
         objectEvent->invisible = TRUE;
 
--   *(u16 *)&spriteTemplate->paletteTag = TAG_NONE;
     spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
     if (spriteId == MAX_SPRITES)
     {
@@ -1785,21 +1972,38 @@ in section: `static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplat
     sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
     sprite->x += 8;
     sprite->y += 16 + sprite->centerToCornerVecY;
--   sprite->oam.paletteNum = paletteSlot;
-+	sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate->paletteTag);
+    sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate->paletteTag);
     sprite->coordOffsetEnabled = TRUE;
-```
-____________________
+    sprite->sObjEventId = objectEventId;
+    objectEvent->spriteId = spriteId;
+    objectEvent->inanimate = graphicsInfo->inanimate;
+    if (!objectEvent->inanimate)
+        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
 
-in section: `CreateVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevati`
+    SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
+    UpdateObjectEventVisibility(objectEvent, sprite);
+    return objectEventId;
+}
 ```
+__
+
+in function `u8 CreateVirtualObject(u8 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevation, u8 direction)` (now at line 1397)  
+replace entire section with
+```
+{
+    u8 spriteId;
+    struct Sprite *sprite;
+    struct SpriteTemplate spriteTemplate;
+    const struct SubspriteTable *subspriteTables;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+
+    graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, SpriteCB_VirtualObject, &spriteTemplate, &subspriteTables);
--   *(u16 *)&spriteTemplate.paletteTag = TAG_NONE;
-+   if (spriteTemplate.paletteTag != 0xFFFF)
-+   {
-+       LoadObjectEventPalette(spriteTemplate.paletteTag);
-+       UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate.paletteTag), GAMMA_ALT);
-+    }
+    if (spriteTemplate.paletteTag != 0xFFFF)
+    {
+        LoadObjectEventPalette(spriteTemplate.paletteTag);
+        UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate.paletteTag), GAMMA_ALT);
+    }
     x += MAP_OFFSET;
     y += MAP_OFFSET;
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 16);
@@ -1810,51 +2014,59 @@ in section: `CreateVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, 
         sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
         sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
         sprite->y += sprite->centerToCornerVecY;
--       sprite->oam.paletteNum = graphicsInfo->paletteSlot;
--		if (sprite->oam.paletteNum >= 16)
--           sprite->oam.paletteNum -= 16;
--
-+       sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate.paletteTag);
+        sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate.paletteTag);
         sprite->coordOffsetEnabled = TRUE;
         sprite->sVirtualObjId = virtualObjId;
         sprite->sVirtualObjElev = elevation;
--       if (graphicsInfo->paletteSlot == PALSLOT_NPC_SPECIAL)
--           LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
--       else if (graphicsInfo->paletteSlot >= 16)
--           _PatchObjectPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot | 0xf0);
--
-        if (subspriteTables != NULL)
-```
-____________________
 
-in section: `static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)`
+        if (subspriteTables != NULL)
+        {
+            SetSubspriteTables(sprite, subspriteTables);
+            sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+        }
+        InitObjectPriorityByElevation(sprite, elevation);
+        SetObjectSubpriorityByElevation(elevation, sprite, 1);
+        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(direction));
+    }
+    return spriteId;
+}
 ```
+__
+
+in function `static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)` (now line 1522)  
+replace everything with
+```
+{
+    u8 i;
+    u8 paletteSlot;
+    struct Sprite *sprite;
+    struct ObjectEvent *objectEvent;
+    struct SpriteTemplate spriteTemplate;
+    struct SpriteFrameImage spriteFrameImage;
+    const struct SubspriteTable *subspriteTables;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+
+    for (i = 0; i < ARRAY_COUNT(gLinkPlayerObjectEvents); i++)
+    {
+        if (gLinkPlayerObjectEvents[i].active && objectEventId == gLinkPlayerObjectEvents[i].objEventId)
+            return;
+    }
+
+    objectEvent = &gObjectEvents[objectEventId];
+    subspriteTables = NULL;
+    graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
     spriteFrameImage.size = graphicsInfo->size;
     CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(objectEvent->graphicsId, objectEvent->movementType, &spriteTemplate, &subspriteTables);
     spriteTemplate.images = &spriteFrameImage;
--
--   *(u16 *)&spriteTemplate.paletteTag = TAG_NONE;
--   paletteSlot = graphicsInfo->paletteSlot;
--   if (paletteSlot == PALSLOT_PLAYER)
-+   if (spriteTemplate.paletteTag != 0xFFFF)
+
+    if (spriteTemplate.paletteTag != 0xFFFF)
     {
--       LoadPlayerObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
-+       LoadObjectEventPalette(spriteTemplate.paletteTag);
-+       UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate.paletteTag), GAMMA_ALT);
+        LoadObjectEventPalette(spriteTemplate.paletteTag);
+        UpdatePaletteGammaType(IndexOfSpritePaletteTag(spriteTemplate.paletteTag), GAMMA_ALT);
     }
--   else if (paletteSlot == PALSLOT_NPC_SPECIAL)
--   {
--       LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
--   }
--   else if (paletteSlot >= 16)
--   {
--       paletteSlot -= 16;
--       _PatchObjectPalette(graphicsInfo->paletteTag, paletteSlot);
--   }
--   *(u16 *)&spriteTemplate.paletteTag = TAG_NONE;
 
     i = CreateSprite(&spriteTemplate, 0, 0, 0);
-	if (i != MAX_SPRITES)
+    if (i != MAX_SPRITES)
     {
         sprite = &gSprites[i];
         GetMapCoordsFromSpritePos(x + objectEvent->currentCoords.x, y + objectEvent->currentCoords.y, &sprite->x, &sprite->y);
@@ -1871,89 +2083,114 @@ in section: `static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x
         if (subspriteTables != NULL)
             SetSubspriteTables(sprite, subspriteTables);
 
--       sprite->oam.paletteNum = paletteSlot;
-+       sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate.paletteTag);
+        sprite->oam.paletteNum = IndexOfSpritePaletteTag(spriteTemplate.paletteTag);
         sprite->coordOffsetEnabled = TRUE;
-```
-____________________
+        sprite->sObjEventId = objectEventId;
+        objectEvent->spriteId = i;
+        if (!objectEvent->inanimate && objectEvent->movementType != MOVEMENT_TYPE_PLAYER)
+            StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
 
-in section: `void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u16 graphicsId)`
+        ResetObjectEventFldEffData(objectEvent);
+        SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
+    }
+}
 ```
+__
+
+in function `void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u16 graphicsId)` (now at 1603)  
+replace everything with
+```
+{
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+    struct Sprite *sprite;
+    u8 paletteSlot;
+
+    graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     sprite = &gSprites[objectEvent->spriteId];
--   paletteSlot = graphicsInfo->paletteSlot;
--   if (paletteSlot == PALSLOT_PLAYER)
--    {
--       PatchObjectPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
--   }
--   else if (paletteSlot == PALSLOT_NPC_SPECIAL)
--   {
--       LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
--   }
--   else if (paletteSlot >= 16)
-+   if (graphicsInfo->paletteTag != 0xFFFF)
+	
+    if (graphicsInfo->paletteTag != 0xFFFF)
     {
--       paletteSlot -= 16;
--       _PatchObjectPalette(graphicsInfo->paletteTag, paletteSlot);
-+       LoadObjectEventPalette(graphicsInfo->paletteTag);
-+       UpdatePaletteGammaType(IndexOfSpritePaletteTag(graphicsInfo->paletteTag), GAMMA_ALT);
+        LoadObjectEventPalette(graphicsInfo->paletteTag);
+        UpdatePaletteGammaType(IndexOfSpritePaletteTag(graphicsInfo->paletteTag), GAMMA_ALT);
     }
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
     sprite->images = graphicsInfo->images;
     sprite->anims = graphicsInfo->anims;
     sprite->subspriteTables = graphicsInfo->subspriteTables;
--   sprite->oam.paletteNum = paletteSlot;
-+   sprite->oam.paletteNum = IndexOfSpritePaletteTag(graphicsInfo->paletteTag);
+    sprite->oam.paletteNum = IndexOfSpritePaletteTag(graphicsInfo->paletteTag);
     objectEvent->inanimate = graphicsInfo->inanimate;
+    objectEvent->graphicsId = graphicsId;
+    SetSpritePosToMapCoords(objectEvent->currentCoords.x, objectEvent->currentCoords.y, &sprite->x, &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
+    if (objectEvent->trackedByCamera)
+        CameraObjectReset();
+}
 ```
-____________________
+__
 
-in section: `static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite`
+in function `static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite *sprite)` (now at line 1665)  
+replace everything with
 ```
+{
+    u8 berryStage;
+    u8 berryId;
+
+    objectEvent->invisible = TRUE;
+    sprite->invisible = TRUE;
+    berryStage = GetStageByBerryTreeId(objectEvent->trainerRange_berryTreeId);
+    if (berryStage != BERRY_STAGE_NO_BERRY)
+    {
+        objectEvent->invisible = FALSE;
+        sprite->invisible = FALSE;
+        berryId = GetBerryTypeByBerryTreeId(objectEvent->trainerRange_berryTreeId) - 1;
+        berryStage--;
         if (berryId > ITEM_TO_BERRY(LAST_BERRY_INDEX))
             berryId = 0;
+        LoadObjectEventPalette(gBerryTreePaletteTagTablePointers[berryId][berryStage]);
 
-+       LoadObjectEventPalette(gBerryTreePaletteTagTablePointers[berryId][berryStage]);
         ObjectEventSetGraphicsId(objectEvent, gBerryTreeObjectEventGraphicsIdTablePointers[berryId][berryStage]);
         sprite->images = gBerryTreePicTablePointers[berryId];
--       sprite->oam.paletteNum = gBerryTreePaletteSlotTablePointers[berryId][berryStage];
-+       sprite->oam.paletteNum = IndexOfSpritePaletteTag(gBerryTreePaletteTagTablePointers[berryId][berryStage]);
-+       UpdatePaletteGammaType(sprite->oam.paletteNum, GAMMA_ALT);
+        sprite->oam.paletteNum = IndexOfSpritePaletteTag(gBerryTreePaletteTagTablePointers[berryId][berryStage]);
+        UpdatePaletteGammaType(sprite->oam.paletteNum, GAMMA_ALT);
         StartSpriteAnim(sprite, berryStage);
+    }
+}
 ```
-____________________
+__
 
-in section: `void FreeAndReserveObjectSpritePalettes(void)`
+delete entire function `static void LoadObjectEventPalette(u16 paletteTag)` (now at line 1801)  
+and replace it with
 ```
-		gReservedSpritePaletteCount = OBJ_PALSLOT_COUNT;
-	}
+void LoadObjectEventPalette(u16 paletteTag)
+{
+    u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
 
--	static void LoadObjectEventPalette(u16 paletteTag)
-+	void LoadObjectEventPalette(u16 paletteTag)
-	{
-		u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
+    if (i != 0xFF)
+        LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+}
 ```
-____________________
+__
 
-in section: `static u8 FindObjectEventPaletteIndexByTag(u16 tag)`
+delete entire functions  
+`void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)`  
+and  
+`void LoadSpecialObjectReflectionPalette(u16 tag, u8 slot)`
+(lines 1845 to 1874)  
+__
 
-DELETE WHOLE SECTION FOR THESE TWO
-```
--	void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
--	void LoadSpecialObjectReflectionPalette(u16 tag, u8 slot)
+delete entire functions  
+`void InitObjectEventPalettes(u8 reflectionType)`  
+and  
+`u16 GetObjectPaletteTag(u8 palSlot)`  
+(now lines 2269 to 2298)
 
-static void _PatchObjectPalette(u16 tag, u8 slot)
-```
-____________________
+__________
 
-in section: `void OverrideSecretBaseDecorationSpriteScript(u8 localId, u8 mapNum, u8 mapGroup`
+end of guide
 
-DELETE WHOLE SECTION FOR THESE TWO
-```
--	void InitObjectEventPalettes(u8 reflectionType)
--	u16 GetObjectPaletteTag(u8 palSlot)
-
-movement_type_empty_callback(MovementType_None)
-movement_type_def(MovementType_WanderAround, gMovementTypeFuncs_WanderAround)
-```
+run `make clean` to clear out any potential artifacts/glitches before running `make`
 
