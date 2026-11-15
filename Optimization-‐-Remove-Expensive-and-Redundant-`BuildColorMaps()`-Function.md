@@ -1,6 +1,21 @@
+Full credit to Deokishisu for this tutorial
+
+
 In [src/field_weather.c](../blob/master/src/field_weather.c), the `BuildColorMaps()` function does a lot of expensive computations to create color maps used to transform palette colors for weather effects. This function is called every time a new map is loaded. This would be useful, if it didn't generate the exact same arrays every time!
 
 In this tutorial, we will save the wasted computation by precomputing these color maps and removing the function altogether.
+__________
+
+### How to use:  
+Follow Deokishisu's guide below or pull using this branch
+
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:remove_build_color_maps)
+
+```
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 remove_build_color_maps
+```
+__________
 
 First, open [include/field_weather.h](../blob/master/include/field_weather.h). We're in here to remove the color maps from `struct Weather`, since they will be const data in ROM now. As a bonus, this frees up 1216 bytes in EWRAM! That's 0.46%!
 
