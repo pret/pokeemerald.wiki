@@ -1,10 +1,10 @@
-### credit:  
+### credit:
 graphics from pokeemerald-expansion by [RHH](https://github.com/rh-hideout/pokeemerald-expansion/)  
 code from Pokemon R.O.W.E. by [BelialClover](https://github.com/BelialClover/PokemonROWE)
 
 This guide adds a working Shiny Charm item to your hack. It grants extra "rolls" (personality value checks) when the game generates a Pokémon, with the amount of extra rolls configurable by a `#define`.
 
-<img width="240" height="160" alt="shiny_in_bag" src="https://github.com/user-attachments/assets/02423d15-1d84-45dd-8b30-6f10b27b31c9" />
+
 
 This code also adds an optional `SHINY_ODDS` change to bring it up to current Gen 9 odds of 1 in 4096 that can be used in tandem with the Shiny Charm.
 
@@ -29,6 +29,26 @@ Starting in Generation VI, the base encounter rate for Shiny Pokémon was increa
 ```
 
 > For this guide, we will replace the unused item `ITEM_034`. If you have already added items and used this number, change it to another unused item.
+__________
+
+### How To Use
+
+pull from the branch or add manually using the guide below
+
+```
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 add_shiny_charm
+```
+
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:add_shiny_charm)
+
+__________
+
+first, extract the graphics folder from the zip and copy it to your decomp
+
+[shiny_charm_graphics.zip](https://github.com/user-attachments/files/35297206/shiny_charm_graphics.zip)
+
+
 __________
 
 ### include/constants/items.h
@@ -193,7 +213,6 @@ move line (now 2221)
     SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
 ```
 to BEFORE `SetBoxMonData(boxMon, MON_DATA_OT_ID, &value);` (now line 2245)
-
 __
 
 in the `else //Player is the OT` section
@@ -331,6 +350,3 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
 }
 ```
 
-__________
-
-end of guide
