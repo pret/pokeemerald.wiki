@@ -7,7 +7,7 @@ This tutorial will display the icons in the summary screen as seen on the gif. M
 Download this [image](https://github.com/Ashingda/Gif/blob/main/split_icons_summary.png) and place it in the **graphics/summary_screen** folder.
 
 <p align="center">
- <img src="https://github.com/Ashingda/pokeemerald-public/blob/main/graphics/summary_screen/split_icons_summary.png" />
+ <img src="https://github.com/Ashingda/Gif/blob/main/split_icons_summary.png" />
 </p>
 
 ## 2. Open the file
