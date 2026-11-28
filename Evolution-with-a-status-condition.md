@@ -1,6 +1,4 @@
 
-Evolution with a status condition
-
 This code allows a pokemon to evolve when it reaches a specified level and has a status condition
 
 An example of use could be a branched evolution to a fire pokemon when the first stage mon is burned.
@@ -11,6 +9,18 @@ Torchic evolving at level 8 when poisoned|Torchic not evolving at level 8 when n
 :-:|:-:
 <img width="240" height="160" alt="psn" src="https://github.com/user-attachments/assets/9da3679f-5417-4066-af56-30ba8148b502" />|<img width="240" height="160" alt="notpoisoned" src="https://github.com/user-attachments/assets/c1decacd-c8fa-43ab-9c78-b1255ce7fc91" />
 
+__________
+
+### How To Use
+
+pull from the branch or add manually using the guide below
+
+```
+git remote add tenaya15 https://github.com/tenaya15/tenaya15emerald.git
+git pull tenaya15 evo_with_status_condition
+```
+
+[compare](https://github.com/pret/pokeemerald/compare/master...tenaya15:tenaya15emerald:evo_with_status_condition)
 __________
 
 ### include/pokemon.h
