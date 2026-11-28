@@ -355,6 +355,7 @@ Title|<span title="⭐: Simply removing and adding particular lines OR pulling i
 📄 [Rewards For Beating Elite Four With And Owning Specific Pokemon (AKA Living Dex) by scolandrea](https://github.com/pret/pokeemerald/wiki/Rewards-For-Beating-Elite-Four-With-And-Owning-Specific-Pokemon-by-scolandrea)|⭐⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
 📄 [Shiny Random Egg](https://github.com/pret/pokeemerald/wiki/Shiny-Random-Egg)|⭐|<span title="UI">📋</span><span title="Code">💻</span>
 📄 [Evolution Based On Caught Pokeball](https://github.com/pret/pokeemerald/wiki/Evolution-Based-On-Caught-Pokeball)|⭐⭐|<span title="Script">📝</span><span title="Code">💻</span>
+📄 [Evolution With A Status Condition](https://github.com/pret/pokeemerald/wiki/Evolution-with-a-status-condition)|⭐|<span title="Script">📝</span><span title="Code">💻</span>
 [⬆️ Back to the top](#list)
 
 ### Overworld
